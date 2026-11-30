@@ -4,16 +4,15 @@
       class="rounded-2xl border border-gray-default bg-white p-6 text-right"
     >
       <AdSectionTitle title="درباره سازمان:" />
-
       <div
         v-if="company?.intro"
         class="prose mt-4 max-w-none text-right text-base leading-[1.7] text-text-secondary prose-p:mb-5 prose-li:marker:text-text-secondary"
         v-html="company.intro"
       />
       <div
-        v-else-if="company?.id == 1"
+        v-else-if="company?.id == 1 && listingDescription"
         class="prose mt-4 max-w-none text-right text-base leading-[1.7] text-text-secondary prose-p:mb-5 prose-li:marker:text-text-secondary"
-        v-html="ad?.company_description"
+        v-html="listingDescription"
       />
       <p
         v-else-if="!company?.culture && !company?.advantages"
@@ -123,15 +122,26 @@
 <script setup lang="ts">
 import type { Ad } from "~/types/ad";
 import type { Company } from "~/types/company";
+import type { Project } from "~/types/project";
 import AdSectionTitle from "./AdSectionTitle.vue";
 import AdRequirementStat from "./AdRequirementStat.vue";
 
 const props = defineProps<{
   ad?: Ad;
+  project?: Project;
   company?: Company | null;
 }>();
 
-const company = computed(() => props.company ?? props.ad?.company);
+const company = computed(
+  () => props.company ?? props.ad?.company ?? props.project?.company,
+);
+
+const listingDescription = computed(
+  () =>
+    props.ad?.company_description?.trim() ||
+    props.project?.company_description?.trim() ||
+    "",
+);
 
 const { items: lookupItems } = useLookups("industries,company_sizes");
 const industryOptions = lookupItems("industries");
@@ -188,8 +198,14 @@ const companyStats = computed(() => {
 
 const fullAddress = computed(() => {
   const c = company.value;
-  if (!c) return "";
-  return [c.address].filter(Boolean).join("، ");
+  const listingAddress =
+    props.project?.company_address?.trim() ||
+    props.ad?.company_address?.trim() ||
+    "";
+
+  if (c?.id == 1 && listingAddress) return listingAddress;
+  if (c?.address?.trim()) return c.address.trim();
+  return listingAddress;
 });
 
 const galleryDialogRef = ref<HTMLDialogElement | null>(null);

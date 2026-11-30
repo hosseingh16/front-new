@@ -86,7 +86,7 @@
       </template>
 
       <template v-else-if="activeTab === 'company'">
-        <AdCompanyProfile :company="project.company" />
+        <AdCompanyProfile :project="project" />
       </template>
     </main>
 
