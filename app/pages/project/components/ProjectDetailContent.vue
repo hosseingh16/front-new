@@ -34,7 +34,7 @@
 
       <template v-if="activeTab === 'about'">
         <section
-          v-if="descriptionHtml || scopeLabels.length"
+          v-if="descriptionHtml || scopeLabels.length || isPublicProject"
           class="rounded-2xl border border-gray-default bg-white p-5 text-right md:p-6"
         >
           <AdSectionTitle title="جزئیات پروژه:" />
@@ -72,6 +72,17 @@
               :icon="item.icon"
             />
           </div>
+
+          <p
+            v-if="isPublicProject && ownerCellphone"
+            class="mt-5 text-sm leading-8 text-text-secondary"
+          >
+            برای اطلاعات بیشتر در رابطه با نحوه همکاری و یا ارسال رزومه با شماره
+            <span dir="ltr" class="inline-block font-semibold">{{
+              ownerCellphone
+            }}</span>
+            تماس حاصل فرمایید.
+          </p>
         </section>
 
         <section
@@ -154,6 +165,20 @@
             ارسال درخواست برای کارفرمایان امکان‌پذیر نیست.
           </p>
         </div>
+        <div
+          v-else-if="isPublicProject"
+          class="mt-6 flex items-center gap-3 rounded-xl border border-primary-200 bg-primary-50 p-4"
+        >
+          <div
+            class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white"
+            aria-hidden="true"
+          >
+            <Icon name="lucide:info" size="20" class="text-primary-500" />
+          </div>
+          <p class="text-sm leading-7 text-text-secondary">
+            برای ارسال درخواست با شماره تماس موجود در پروژه تماس بگیرید
+          </p>
+        </div>
         <button
           v-else
           type="button"
@@ -206,6 +231,12 @@ const emit = defineEmits<{
 }>();
 
 const { isEmployer } = useCurrentUser();
+
+const isPublicProject = computed(() => props.project.company?.id == 1);
+
+const ownerCellphone = computed(
+  () => props.project.owner_cellphone?.trim() || "",
+);
 
 const activeTab = ref<ProjectTab>("about");
 
