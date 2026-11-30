@@ -47,16 +47,16 @@
           </p>
 
           <NoResult
-            v-else-if="initialized && !paginatedAds.length"
+            v-else-if="initialized && !opportunities.length"
             wrapper-class="col-span-full"
           />
 
           <ItemBox
-            v-for="ad in paginatedAds"
+            v-for="opportunity in opportunities"
             v-else
-            :key="ad.id"
-            variant="ad"
-            :item="ad"
+            :key="`${opportunity.type}-${opportunity.item.id}`"
+            :variant="opportunity.type === 'project' ? 'project' : 'ad'"
+            :item="opportunity.item"
           />
         </div>
 
@@ -79,14 +79,12 @@ import NoResult from "~/components/Elements/NoResult.vue";
 import Pagination from "~/components/Elements/Pagination.vue";
 import { toPersianDigits } from "~/composables/useCountUp";
 import AdsSortToggle from "./components/AdsSortToggle.vue";
-import type { AdList } from "~/types/ad";
 import {
   adsFiltersToRouteQuery,
   routeQueryToAdsFilters,
   type AdsSort,
 } from "~/utils/ads-filters-query";
 import { areRouteQueriesEqual } from "~/utils/job-filters-query";
-import { sortAds } from "~/utils/sort-ads";
 import {
   useJobFilterProvinceOptions,
   useResolveProvinceFiltersFromRoute,
@@ -120,16 +118,9 @@ const { opportunities, lastPage, total, loading, initialized, error } = useJobAd
 let urlSyncTimer: ReturnType<typeof setTimeout> | null = null;
 let syncingFromRoute = false;
 
-const ads = computed(() =>
-  opportunities.value
-    .filter((opportunity) => opportunity.type === "ad")
-    .map((opportunity) => opportunity.item),
+const totalCount = computed(
+  () => total.value || opportunities.value.length,
 );
-
-const sortedAds = computed(() => sortAds(ads.value, sort.value));
-
-const paginatedAds = computed<AdList[]>(() => sortedAds.value);
-const totalCount = computed(() => total.value || sortedAds.value.length);
 
 function syncRouteQuery() {
   if (syncingFromRoute) return;
