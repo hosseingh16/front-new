@@ -3,8 +3,11 @@
   <Field v-if="name" :name="name" v-slot="{ value, setValue, errorMessage }">
     <div
       :data-field="name"
-      class="gap-1 rounded-xl border border-gray-default bg-surface-soft p-1 [&>.btn]:h-8 [&>.btn]:text-sm"
-      :class="sameWidth ? 'grid' : 'flex'"
+      class="gap-1 rounded-xl p-1 [&>.btn]:h-8 [&>.btn]:text-sm"
+      :class="[
+        trackClass,
+        sameWidth ? 'grid' : 'flex',
+      ]"
       :style="sameWidth ? gridStyle : ''"
     >
       <button
@@ -12,11 +15,7 @@
         :key="item.value"
         type="button"
         class="btn btn-ghost text-caption"
-        :class="
-          value === item.value
-            ? 'border border-gray-default bg-white text-text-tertiary shadow-sm'
-            : 'text-text-passive hover:text-text-secondary'
-        "
+        :class="optionClass(value === item.value)"
         @click="setValue(item.value)"
       >
         {{ item.title }}
@@ -37,8 +36,8 @@
   <!-- STANDALONE MODE -->
   <div
     v-else
-    class="gap-1 rounded-xl border border-gray-default bg-surface-soft p-1 [&>.btn]:h-8 [&>.btn]:text-sm"
-    :class="sameWidth ? 'grid' : 'flex'"
+    class="gap-1 rounded-xl p-1 [&>.btn]:h-8 [&>.btn]:text-sm"
+    :class="[trackClass, sameWidth ? 'grid' : 'flex']"
     :style="sameWidth ? gridStyle : ''"
   >
     <button
@@ -46,11 +45,7 @@
       :key="item.value"
       type="button"
       class="btn btn-ghost text-caption"
-      :class="
-        model === item.value
-          ? 'border border-gray-default bg-white text-text-tertiary shadow-sm'
-          : 'text-text-passive hover:text-text-secondary'
-      "
+      :class="optionClass(model === item.value)"
       @click="model = item.value"
     >
       {{ item.title }}
@@ -71,7 +66,28 @@ const props = defineProps({
     required: true,
   },
   sameWidth: Boolean,
+  tone: {
+    type: String as () => "default" | "brand",
+    default: "default",
+  },
 });
+
+const trackClass = computed(() =>
+  props.tone === "brand"
+    ? "border border-transparent bg-white"
+    : "border border-gray-default bg-surface-soft",
+);
+
+function optionClass(selected: boolean) {
+  if (props.tone === "brand") {
+    return selected
+      ? "border-transparent bg-brand-primary-hover text-brand-secondary shadow-none hover:bg-brand-primary-hover"
+      : "text-brand-text-passive hover:text-text-secondary";
+  }
+  return selected
+    ? "border border-gray-default bg-white text-text-tertiary shadow-sm"
+    : "text-text-passive hover:text-text-secondary";
+}
 
 const gridStyle = computed(() =>
   props.sameWidth ? `grid-template-columns: repeat(${props.items.length}, 1fr)` : '',

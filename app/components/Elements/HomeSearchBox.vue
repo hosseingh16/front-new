@@ -9,15 +9,18 @@
     "
   >
     <div
-      class="flex h-16 shrink-0 items-center rounded-lg border-4 border-surface-100 bg-surface-50 p-2 transition-colors hover:border-primary-100 focus-within:border-primary-100"
-      :class="showDropdown ? 'max-md:h-12 max-md:gap-2' : ''"
+      class="shrink-0 rounded-lg bg-brand-primary-16 p-1 transition-colors focus-within:bg-brand-primary"
     >
-      <icons-search-2 color="#D1D1D1" class="shrink-0" />
+      <div
+        class="flex h-14 items-center rounded-md bg-white p-2"
+        :class="showDropdown ? 'max-md:h-10 max-md:gap-2' : ''"
+      >
+      <icons-search-2 color="#AFAFAF" class="shrink-0" />
       <input
         ref="inputRef"
         v-model="keyword"
         type="text"
-        class="mx-1 grow py-3 text-text-tertiary focus:outline-none placeholder:text-text-muted"
+        class="mx-1 grow py-3 text-text-tertiary focus:outline-none placeholder:text-brand-text-passive"
         placeholder="جستجوی عنوان‌ شغلی، سازمان یا نوع فعالیت ..."
         autocomplete="off"
         @focus="openDropdown"
@@ -44,13 +47,14 @@
       <button
         type="button"
         class="btn max-md:hidden"
-        :class="hasKeyword ? 'btn-success' : 'btn-disabled'"
+        :class="hasKeyword ? 'btn-success' : 'btn-disabled !text-brand-text-passive'"
         :disabled="!hasKeyword"
         @click="submitSearch"
       >
-        <icons-search-2 :color="hasKeyword ? '#FFFFFF' : '#D1D1D1'" />
+        <icons-search-2 :color="hasKeyword ? '#FFFFFF' : '#AFAFAF'" />
         جستجو
       </button>
+      </div>
     </div>
 
     <div
@@ -177,11 +181,11 @@
         <button
           type="button"
           class="btn btn-success w-full"
-          :class="{ 'btn-disabled': !hasKeyword }"
+          :class="hasKeyword ? '' : 'btn-disabled !text-brand-text-passive'"
           :disabled="!hasKeyword"
           @click="submitSearch"
         >
-          <icons-search-2 :color="hasKeyword ? '#FFFFFF' : '#D1D1D1'" />
+          <icons-search-2 :color="hasKeyword ? '#FFFFFF' : '#AFAFAF'" />
           جستجو
         </button>
       </div>

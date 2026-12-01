@@ -1,11 +1,7 @@
 <template>
   <header
     class="sticky top-0 z-50 w-full transition-[background-color,box-shadow,border-color,backdrop-filter] duration-300"
-    :class="
-      isScrolled
-        ? 'border-b border-gray-default/80 bg-white/95 shadow-[0_4px_20px_rgba(15,23,42,0.06)] backdrop-blur-md'
-        : 'border-b border-transparent bg-transparent max-md:border-b-2 max-md:border-gray-default'
-    "
+    :class="headerClass"
   >
     <div
       class="custom-pad mx-auto flex max-w-384 items-center justify-between px-5 py-4"
@@ -14,12 +10,19 @@
         <div class="flex items-center gap-2">
           <button
             type="button"
-            class="flex h-9 w-9 items-center justify-center rounded-lg text-text-tertiary lg:hidden"
+            class="flex h-9 w-9 items-center justify-center rounded-lg lg:hidden"
+            :class="
+              isHome && !isScrolled ? 'text-white' : 'text-text-tertiary'
+            "
             aria-label="باز کردن منو"
             :aria-expanded="isDrawerOpen"
             @click="openDrawer"
           >
-            <Icon name="svg:menu" size="20" />
+            <Icon
+              name="svg:menu"
+              size="20"
+              :class="isHome && !isScrolled ? 'brightness-0 invert' : ''"
+            />
           </button>
           <NuxtLink to="/" class="flex items-center">
             <NuxtImg
@@ -29,8 +32,18 @@
             />
 
             <div class="max-lg:hidden">
-              <div class="font-semibold text-text-tertiary">های‌حساب</div>
-              <div class="text-caption text-text-secondary">
+              <div
+                class="font-semibold"
+                :class="isHome && !isScrolled ? 'text-white' : 'text-text-tertiary'"
+              >
+                های‌حساب
+              </div>
+              <div
+                class="text-caption"
+                :class="
+                  isHome && !isScrolled ? 'text-white' : 'text-text-secondary'
+                "
+              >
                 خانه حسابداران با تجربه
               </div>
             </div>
@@ -44,6 +57,7 @@
             :target="link.blank ? '_blank' : undefined"
             :rel="link.blank ? 'noopener noreferrer' : undefined"
             class="relative whitespace-nowrap text-sm hover:opacity-80"
+            :class="isHome && !isScrolled ? 'text-white' : ''"
           >
             {{ link.label }}
             <span
@@ -72,7 +86,7 @@
         -->
 
         <NuxtLink v-if="canAccessDashboard" to="/dashboard">
-          <button class="btn btn-primary">
+          <button :class="authButtonClass">
             <Icon name="lucide:home" size="16" />
             پیشخوان
           </button>
@@ -82,15 +96,25 @@
           v-else-if="needsRoleSelection"
           :to="{ path: '/login', query: { step: '5' } }"
         >
-          <button class="btn btn-primary">
-            <Icon name="svg:user-plus-white" size="16" />
+          <button :class="authButtonClass">
+            <Icon
+              name="svg:user-plus-white"
+              size="16"
+              :mode="isHome ? 'svg' : 'css'"
+              :class="isHome ? 'text-brand-secondary [&_path]:stroke-current' : ''"
+            />
             تکمیل ثبت‌نام
           </button>
         </NuxtLink>
 
         <NuxtLink v-else to="/login">
-          <button class="btn btn-primary">
-            <Icon name="svg:user-plus-white" size="16" />
+          <button :class="authButtonClass">
+            <Icon
+              name="svg:user-plus-white"
+              size="16"
+              :mode="isHome ? 'svg' : 'css'"
+              :class="isHome ? 'text-brand-secondary [&_path]:stroke-current' : ''"
+            />
             ورود | ثبت نام
           </button>
         </NuxtLink>
@@ -195,6 +219,27 @@ const navLinks: {
 
 const isDrawerOpen = ref(false);
 const isScrolled = ref(false);
+const isHome = computed(() => route.path === "/");
+
+const headerClass = computed(() => {
+  if (isScrolled.value) {
+    const scrolled =
+      "border-b border-gray-default/80 bg-white/95 shadow-[0_4px_20px_rgba(15,23,42,0.06)] backdrop-blur-md";
+    return isHome.value ? `${scrolled} bg-none` : scrolled;
+  }
+  if (isHome.value) {
+    return "border-b border-brand-border bg-[linear-gradient(91.84deg,var(--color-brand-gradient-from)_0%,var(--color-brand-gradient-to)_145.63%)]";
+  }
+  return "border-b border-transparent bg-transparent max-md:border-b-2 max-md:border-gray-default";
+});
+
+const authButtonClass = computed(() => {
+  if (!isHome.value) return "btn btn-primary";
+  const shape = "btn bg-white text-brand-secondary";
+  return isScrolled.value
+    ? `${shape} border-2 border-brand-secondary`
+    : `${shape} border-none`;
+});
 
 const canAccessDashboard = computed(
   () => isAuthenticated.value && resolvePrimaryRole(user.value) !== null,

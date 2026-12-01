@@ -14,10 +14,10 @@
     />
 
     <div class="relative z-10 flex flex-col items-center">
-      <h2 class="text-center font-yb-bold text-xl text-text-tertiary md:text-2xl">
+      <h2 :class="headingClass">
         {{ title }}
       </h2>
-      <p class="mt-3 text-center text-sm text-text-passive md:text-base">
+      <p :class="subtitleClass">
         {{ subtitle }}
       </p>
     </div>
@@ -31,9 +31,7 @@
         :key="category.id"
         class="btn"
         :class="
-          faqType === category.id
-            ? 'btn-primary'
-            : 'btn-outline border-primary-200 bg-surface-50 text-primary-500'
+          faqType === category.id ? selectedTabClass : unselectedTabClass
         "
         @click="selectCategory(category.id)"
       >
@@ -48,13 +46,18 @@
       <div
         v-for="(item, index) in filteredItems"
         :key="item.question"
-        class="cursor-pointer rounded-lg bg-surface-200 px-4 py-4 text-sm text-text-tertiary"
+        :class="itemClass"
         @click="toggleItem(index)"
       >
         <div class="flex items-center justify-between gap-4">
           <div class="flex items-center gap-3">
-            <Icon name="svg:plus" size="16" />
-            <p class="font-light text-text-tertiary">{{ item.question }}</p>
+            <Icon
+              name="svg:plus"
+              size="16"
+              :mode="isBrand ? 'svg' : 'css'"
+              :class="isBrand ? 'text-brand-secondary [&_path]:stroke-current' : ''"
+            />
+            <p :class="questionClass">{{ item.question }}</p>
           </div>
           <icons-chevron
             color="currentColor"
@@ -95,6 +98,7 @@ const props = withDefaults(
     tabsClass?: string
     listClass?: string
     showPatterns?: boolean
+    tone?: 'default' | 'brand'
   }>(),
   {
     title: 'سوالی دارید؟ ما پاسخگو هستیم',
@@ -103,7 +107,46 @@ const props = withDefaults(
     tabsClass: '',
     listClass: '',
     showPatterns: true,
+    tone: 'default',
   },
+)
+
+const isBrand = computed(() => props.tone === 'brand')
+
+const headingClass = computed(() =>
+  isBrand.value
+    ? 'text-center font-yb-bold text-xl text-brand-text-secondary md:text-2xl'
+    : 'text-center font-yb-bold text-xl text-text-tertiary md:text-2xl',
+)
+
+const subtitleClass = computed(() =>
+  isBrand.value
+    ? 'mt-3 text-center text-sm text-brand-text-tertiary md:text-base'
+    : 'mt-3 text-center text-sm text-text-passive md:text-base',
+)
+
+const selectedTabClass = computed(() =>
+  isBrand.value
+    ? 'border-t-0 border-x-0 border-b-2 border-brand-secondary bg-brand-secondary-16 text-brand-secondary'
+    : 'btn-primary',
+)
+
+const unselectedTabClass = computed(() =>
+  isBrand.value
+    ? 'border-0 bg-brand-gray-medium text-brand-text-tertiary'
+    : 'btn-outline border-primary-200 bg-surface-50 text-primary-500',
+)
+
+const itemClass = computed(() =>
+  isBrand.value
+    ? 'cursor-pointer rounded-lg bg-brand-gray-hover px-4 py-4 text-sm text-brand-secondary'
+    : 'cursor-pointer rounded-lg bg-surface-200 px-4 py-4 text-sm text-text-tertiary',
+)
+
+const questionClass = computed(() =>
+  isBrand.value
+    ? 'font-light text-brand-secondary'
+    : 'font-light text-text-tertiary',
 )
 
 const faqType = ref(props.categories[0]?.id ?? 1)

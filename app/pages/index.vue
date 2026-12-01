@@ -5,34 +5,43 @@
     >
       <div class="custom-pad flex flex-col items-center gap-4">
         <div
-          class="text-primary-500 font-semibold text-sm flex justify-center items-center p-2 bg-[#4864E114] rounded-xl mt-12 md:mt-28"
+          class="text-brand-primary font-semibold text-sm flex justify-center items-center p-2 bg-brand-primary-8 rounded-xl mt-12 md:mt-28"
         >
           پلتفرم تخصصی حسابداری
         </div>
-        <h1 class="font-yb-bold text-[23px] lg:text-h1 text-center">
-          های‌حساب؛ نقطه اتصال حسابداران و کسب‌وکارها
+        <h1
+          class="font-yb-bold text-[23px] lg:text-h1 text-center text-brand-secondary"
+        >
+          های‌حساب؛ نقطه اتصال
+          <span class="text-brand-primary-focus">حسابداران</span>
+          و کسب‌وکارها
         </h1>
-        <p class="font-semibold text-lg text-center">
+        <p class="font-semibold text-lg text-center text-brand-text-tertiary">
           از فرصت‌های شغلی و پروژه‌های جدید برای حسابداران تا تأمین نیروی متخصص
           و خدمات مالی موردنیاز کسب‌وکارها.
         </p>
         <div class="flex flex-wrap gap-2 mt-5 justify-center">
           <div class="flex flex-col items-center justify-center">
-            <span class="text-sm text-text-muted py-2">برای کسب و کارها</span>
+            <span class="text-sm text-brand-text-passive py-2">برای کسب و کارها</span>
             <IntentLink
             :to="paths.employer.adsCreate"
             role="employer"
-            class="btn btn-success btn-block min-w-42"
+            class="btn btn-block min-w-42 border-none text-white bg-[linear-gradient(124deg,var(--color-brand-gradient-from)_0%,var(--color-brand-gradient-to)_130.89%)]"
           >
             <Icon name="svg:user-plus-white" size="24" />
             ثبت آگهی
           </IntentLink>
           </div>
           <div class="flex flex-col items-center justify-center">
-            <span class="text-sm text-text-muted py-2">برای حسابداران</span>
+            <span class="text-sm text-brand-text-passive py-2">برای حسابداران</span>
             <NuxtLink to="/jobs">
-            <button class="btn btn-primary btn-block min-w-42">
-              <Icon name="svg:user-plus-white" size="24" />
+            <button class="btn btn-block min-w-42 border-2 border-brand-secondary bg-white text-brand-secondary">
+              <Icon
+                name="svg:user-plus-white"
+                mode="svg"
+                size="24"
+                class="text-brand-secondary [&_path]:stroke-current"
+              />
               فرصت های شغلی
             </button>
           </NuxtLink>
@@ -44,21 +53,15 @@
 
     <!-- [START] Jobs -->
     <section class="custom-pad mt-28">
-      <div class="flex items-center gap-2">
-        <Icon name="svg:bag-1" size="24" />
-        <h2 class="text-text-tertiary font-semibold text-xl">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <h2 class="text-brand-secondary font-semibold text-xl">
           جدیدترین فرصت‌های شغلی حسابداری
         </h2>
-      </div>
-      <div class="mt-6 flex items-center justify-between">
-        <m-toggle v-model="jobType" :items="HOME_JOB_TYPE_OPTIONS" />
-        <button
-          class="btn btn-outline text-primary-500 max-sm:hidden"
-          @click="navigateTo('/jobs')"
-        >
-          مشاهده همه
-          <icons-arrow color="#4864e1" :size="15" class="mr-1" />
-        </button>
+        <m-toggle
+          v-model="jobType"
+          tone="brand"
+          :items="HOME_JOB_TYPE_OPTIONS"
+        />
       </div>
       <div class="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         <template v-if="opportunitiesLoading">
@@ -66,6 +69,7 @@
             v-for="n in 12"
             :key="`skeleton-${n}`"
             variant="ad"
+            appearance="brand"
             loading
           />
         </template>
@@ -73,13 +77,19 @@
           <ItemBox
             v-for="opportunity in opportunities"
             :key="`${opportunity.type}-${opportunity.item.id}`"
+            appearance="brand"
             :variant="opportunity.type === 'project' ? 'project' : 'ad'"
             :item="opportunity.item"
           />
         </template>
-        <button class="btn btn-outline text-primary-500 sm:hidden">
+      </div>
+      <div class="mt-6 flex justify-center">
+        <button
+          class="btn border-2 border-brand-secondary bg-transparent text-brand-secondary"
+          @click="navigateTo('/jobs')"
+        >
           مشاهده همه
-          <icons-arrow color="#4864e1" :size="15" class="mr-1" />
+          <icons-arrow color="#00115b" :size="15" class="mr-1" />
         </button>
       </div>
     </section>
@@ -113,24 +123,18 @@
         </div>
         <div class="lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div
-            v-for="(item, index) in services"
-            class="p-6 bg-white rounded-lg flex flex-col items-start"
+            v-for="item in services"
+            class="p-6 bg-brand-gray-surface rounded-2xl border border-brand-primary-16 flex flex-col items-start"
           >
             <div
-              class="font-semibold text-sm flex justify-center items-center py-1 px-4 rounded-lg"
-              :class="{
-                'bg-[#0098E714] text-info-500': index === 0,
-                'bg-[#0EA97214] text-accent-500': index === 1,
-                'bg-[#B95C0414] text-warning-500': index === 2,
-                'bg-[#4864E114] text-primary-500': index === 3,
-              }"
+              class="font-semibold text-sm flex justify-center items-center py-1 px-4 rounded-lg bg-brand-info-bg text-brand-info"
             >
               {{ item.title1 }}
             </div>
-            <h3 class="mt-2 font-yb-bold text-[18px]">
+            <h3 class="mt-2 font-yb-bold text-[18px] text-brand-secondary">
               {{ item.title2 }}
             </h3>
-            <p class="mt-4 text-sm">
+            <p class="mt-4 text-sm text-brand-text-tertiary">
               {{ item.text }}
             </p>
             <IntentLink
@@ -138,7 +142,7 @@
               :to="item.to"
               :role="item.role"
               :query="item.query"
-              class="btn btn-ghost-primary mt-6 w-full text-sm"
+              class="btn mt-6 w-full text-sm border border-brand-secondary bg-transparent text-brand-secondary hover:bg-white dark:hover:bg-surface-200"
             >
               <Icon :name="item.icon" />
               {{ item.btnText }}
@@ -146,12 +150,12 @@
             <NuxtLink
               v-else-if="item.to"
               :to="item.to"
-              class="btn btn-ghost-primary mt-6 w-full text-sm"
+              class="btn mt-6 w-full text-sm border border-brand-secondary bg-transparent text-brand-secondary hover:bg-white dark:hover:bg-surface-200"
             >
               <Icon :name="item.icon" />
               {{ item.btnText }}
             </NuxtLink>
-            <button v-else class="btn btn-ghost-primary mt-6 w-full text-sm">
+            <button v-else class="btn mt-6 w-full text-sm border border-brand-secondary bg-transparent text-brand-secondary hover:bg-white dark:hover:bg-surface-200">
               <Icon :name="item.icon" />
               {{ item.btnText }}
             </button>
@@ -186,6 +190,7 @@
     <!-- [START] FAQ -->
     <FaqSection
       class="mt-12"
+      tone="brand"
       title="پاسخ به رایج‌ترین سوالات درباره خدمات های‌حساب"
       subtitle="برای یافتن پاسخ، می‌توانید از دسته‌بندی‌های زیر استفاده کنید"
       :categories="faqCategories"
@@ -199,19 +204,19 @@
 
     <section class="custom-pad mt-8 pb-8">
       <h2
-        class="text-xl lg:text-2xl text-text-tertiary font-yb-bold text-center"
+        class="text-xl lg:text-2xl text-brand-secondary font-yb-bold text-center"
       >
         مقالات آموزشی و تخصصی حسابداری های‌حساب
       </h2>
       <p
-        class="mt-3 text-text-tertiary font-semibold text-center text-sm lg:text-base"
+        class="mt-3 text-brand-text-tertiary font-semibold text-center text-sm lg:text-base"
       >
         آموزشی -خبری - مسیرشغلی
       </p>
       <div class="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div
           v-if="posts[0]"
-          class="rounded-lg bg-primary-900 text-white p-4 lg:p-6 flex flex-col justify-between"
+          class="rounded-lg bg-brand-secondary text-white p-4 lg:p-6 flex flex-col justify-between"
         >
           <div>
             <NuxtLink
@@ -222,7 +227,7 @@
               {{ posts[0].title }}
             </NuxtLink>
             <p
-              class="mt-3 text-caption text-text-muted line-clamp-3 lg:line-clamp-none"
+              class="mt-3 text-caption text-brand-gray-light line-clamp-3 lg:line-clamp-none"
               v-html="posts[0].excerpt"
             ></p>
           </div>
@@ -234,7 +239,9 @@
             />
             <div class="text-left mt-2">
               <NuxtLink :to="posts[0].link" target="_blank">
-                <button class="btn btn-success text-text-secondary h-8 px-6">
+                <button
+                  class="btn border-none bg-transparent text-brand-primary h-8 px-6 hover:bg-[#0b8f60] active:bg-[#097a52]"
+                >
                   ادامه مطلب
                   <icons-arrow
                     color="#121212"
@@ -263,21 +270,23 @@
                   v-if="post.link"
                   :to="post.link"
                   target="_blank"
-                  class="text-sm font-semibold text-text-primay hover:opacity-80"
+                  class="text-sm font-semibold text-brand-text hover:opacity-80"
                 >
                   {{ post.title }}
                 </NuxtLink>
-                <p v-else class="text-sm font-semibold text-text-primay">
+                <p v-else class="text-sm font-semibold text-brand-text">
                   {{ post.title }}
                 </p>
                 <p
-                  class="mt-2 lg:mt-4 text-caption text-text-passive line-clamp-2"
+                  class="mt-2 lg:mt-4 text-caption text-brand-text-tertiary line-clamp-2"
                   v-html="post.excerpt"
                 ></p>
               </div>
               <div class="text-left mt-2">
                 <NuxtLink :to="post.link" target="_blank" v-if="post.link">
-                  <button class="btn btn-success text-text-secondary h-8 px-6">
+                  <button
+                    class="btn border-none bg-transparent text-brand-primary h-8 px-6 hover:bg-[#0b8f60] active:bg-[#097a52]"
+                  >
                     ادامه مطلب
                     <icons-arrow
                       color="#121212"

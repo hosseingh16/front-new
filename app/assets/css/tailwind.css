@@ -77,6 +77,53 @@
   --color-gray-600: rgba(123, 130, 144, 1);
   --color-gray-700: rgba(72, 75, 91, 1);
   --color-gray-800: rgba(47, 50, 65, 1);
+
+  /* New brand identity. Opt-in only: these do not replace primary-*,
+     secondary-*, or text-* because those tokens are shared site-wide. */
+  --color-brand-primary: #00b0e0;
+  --color-brand-primary-hover: #24bbec;
+  --color-brand-primary-focus: #007da8;
+  --color-brand-primary-8: #00b0e014;
+  --color-brand-primary-16: #24bbec29;
+  --color-brand-secondary: #00115b;
+  --color-brand-secondary-hover: #041e67;
+  --color-brand-secondary-8: #00115b14;
+  --color-brand-secondary-16: #00115b29;
+  --color-brand-gradient-from: #2b2f44;
+  --color-brand-gradient-to: #0faae2;
+
+  --color-brand-text: #0a0a0a;
+  --color-brand-text-secondary: #1c1c1c;
+  --color-brand-text-tertiary: #484848;
+  --color-brand-text-passive: #afafaf;
+
+  --color-brand-border: #e8e8e8;
+  --color-brand-gray-light: #f7f7f7;
+  --color-brand-gray-surface: #f2f2f2;
+  --color-brand-gray-hover: #f0f0f0;
+  --color-brand-gray-medium: #e6e6e6;
+
+  --color-brand-info: #0098e7;
+  --color-brand-info-bg: #0098e714;
+  --color-brand-warning-bg: #fcf7f3;
+
+  --radius-brand-none: 0px;
+  --radius-brand-md: 6px;
+  --radius-brand-lg: 8px;
+  --radius-brand-xl: 12px;
+  --radius-brand-2xl: 16px;
+  --radius-brand-3xl: 24px;
+  --radius-brand-full: 9999px;
+
+  --spacing-brand-3xs: 2px;
+  --spacing-brand-2xs: 4px;
+  --spacing-brand-xs: 8px;
+  --spacing-brand-sm: 12px;
+  --spacing-brand-md: 16px;
+  --spacing-brand-lg: 24px;
+  --spacing-brand-xl: 32px;
+  --spacing-brand-2xl: 40px;
+  --spacing-brand-4xl: 64px;
 }
 
 .text-gray {

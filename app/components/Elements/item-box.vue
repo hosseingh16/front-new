@@ -42,12 +42,7 @@
         :to="itemUrl"
         class="block rounded-lg transition-opacity hover:opacity-95"
       >
-        <div
-          :class="[
-            'rounded-lg p-3',
-            variant === 'project' ? 'bg-[#FCF7F3] ' : 'bg-surface-soft',
-          ]"
-        >
+        <div :class="panelClass">
           <div class="flex justify-between items-center">
             <div class="flex items-center gap-2">
               <div
@@ -62,7 +57,7 @@
                 />
               </div>
               <div class="text-sm">
-                <p class="font-semibold">
+                <p class="font-semibold" :class="titleClass">
                   {{
                     variant === "project" ? `پروژه ${project.type}` : ad.title
                   }}
@@ -70,7 +65,7 @@
                 <div class="flex flex-wrap items-center mt-2">
                   <!-- <Icon name="svg:buildings-4" /> -->
                   <p
-                    class="text-[#1D1F4E]"
+                    :class="companyClass"
                     :title="companyName.length > 24 ? companyName : undefined"
                   >
                     {{ truncatedCompanyName }}
@@ -92,7 +87,8 @@
               />
               <p
                 v-if="variant === 'ad' && ad.publish_date"
-                class="text-xs text-text-passive"
+                class="text-xs"
+                :class="dateClass"
               >
                 {{ formatRelativeDate(ad.publish_date) }}
               </p>
@@ -105,14 +101,14 @@
           >
             <div
               v-if="variant === 'project'"
-              class="shrink-0 rounded-full border border-gray-default bg-surface-50 py-1 px-3 flex items-center gap-2 text-text-tertiary"
+              :class="chipClass"
             >
               <Icon name="tabler:file-text" class="ma-auto text-[#B95C04]" />
               پروژه حسابداری
             </div>
             <div
               v-if="activityLabel"
-              class="shrink-0 rounded-full border border-gray-default bg-surface-50 py-1 px-3 flex items-center gap-2 text-text-tertiary"
+              :class="chipClass"
             >
               <Icon name="ph:suitcase-simple-light" class="ma-auto" />
               {{ activityLabel }}
@@ -120,20 +116,20 @@
             <template v-if="variant === 'ad'">
               <div
                 v-if="ad.category"
-                class="shrink-0 rounded-full border border-gray-default bg-surface-50 py-1 px-3 flex items-center gap-2 text-text-tertiary"
+                :class="chipClass"
               >
                 {{ ad.category }}
               </div>
               <div
                 v-if="ad.province_name || ad.city_name"
-                class="shrink-0 rounded-full border border-gray-default bg-surface-50 py-1 px-3 flex items-center gap-2 text-text-tertiary"
+                :class="chipClass"
               >
                 <Icon name="svg:location-4" class="ma-auto" />
                 {{ ad.province_name }}، {{ ad.city_name }}
               </div>
               <div
                 v-if="ad.gender"
-                class="shrink-0 rounded-full border border-gray-default bg-surface-50 py-1 px-3 flex items-center gap-2 text-text-tertiary"
+                :class="chipClass"
               >
                 <Icon name="lucide:user" class="ma-auto" />
                 {{ ad.gender }}
@@ -144,16 +140,14 @@
 
         <div class="flex items-center justify-between mt-2 px-2">
           <div>
-            <p class="text-sm text-text-secondary">
+            <p class="text-sm" :class="footerLabelClass">
               {{ variant === "project" ? "پروژه" : ad.employment_type }}
             </p>
-            <p class="font-semibold text-text-tertiary">{{ footerValue }}</p>
+            <p class="font-semibold" :class="footerValueClass">{{ footerValue }}</p>
           </div>
-          <span
-            class="btn border-none px-2 h-8 text-sm text-primary-500 bg-[#4864E114]"
-          >
+          <span :class="viewClass">
             مشاهده
-            <icons-chevron class="rotate-90" color="#4864e1" />
+            <icons-chevron class="rotate-90" :color="viewIconColor" />
           </span>
         </div>
       </NuxtLink>
@@ -182,11 +176,60 @@ const props = withDefaults(
     variant: "ad" | "project";
     item?: AdList | ProjectList;
     loading?: boolean;
+    appearance?: "default" | "brand";
   }>(),
   {
     loading: false,
+    appearance: "default",
   },
 );
+
+const isBrand = computed(() => props.appearance === "brand");
+
+const panelClass = computed(() => {
+  if (isBrand.value && props.variant === "project") {
+    return "rounded-lg p-3 bg-brand-warning-bg";
+  }
+  if (isBrand.value) {
+    return "rounded-lg p-3 bg-brand-primary-8 shadow-[inset_0_0_0_2px_var(--color-brand-primary-16)]";
+  }
+  if (props.variant === "project") {
+    return "rounded-lg p-3 bg-[#FCF7F3]";
+  }
+  return "rounded-lg p-3 bg-surface-soft";
+});
+
+const titleClass = computed(() => (isBrand.value ? "text-brand-text" : ""));
+
+const companyClass = computed(() =>
+  isBrand.value ? "text-brand-text-tertiary" : "text-[#1D1F4E]",
+);
+
+const dateClass = computed(() =>
+  isBrand.value ? "text-brand-text-passive" : "text-text-passive",
+);
+
+const chipClass = computed(() =>
+  isBrand.value
+    ? "shrink-0 rounded-full border border-brand-border bg-surface-50 py-1 px-3 flex items-center gap-2 text-brand-text-secondary"
+    : "shrink-0 rounded-full border border-gray-default bg-surface-50 py-1 px-3 flex items-center gap-2 text-text-tertiary",
+);
+
+const footerLabelClass = computed(() =>
+  isBrand.value ? "text-brand-text-secondary" : "text-text-secondary",
+);
+
+const footerValueClass = computed(() =>
+  isBrand.value ? "text-brand-text" : "text-text-tertiary",
+);
+
+const viewClass = computed(() =>
+  isBrand.value
+    ? "btn border-none px-2 h-8 text-sm text-brand-secondary bg-brand-secondary-8"
+    : "btn border-none px-2 h-8 text-sm text-primary-500 bg-[#4864E114]",
+);
+
+const viewIconColor = computed(() => (isBrand.value ? "#00115b" : "#4864e1"));
 
 const emit = defineEmits<{
   bookmarkChange: [id: number | string, bookmarked: boolean];

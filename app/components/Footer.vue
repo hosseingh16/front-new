@@ -2,11 +2,29 @@
   <footer class="bg-surface-100">
     <div class="max-w-384 w-full m-auto">
       <section class="custom-pad mt-16 bg-surface-100 pt-4">
-        <div class="bg-primary-500 p-6 rounded-lg text-white">
-          <h2 class="text-2xl font-yb-bold max-sm:text-center">
+        <div
+          :class="
+            isHome
+              ? 'p-6 rounded-brand-3xl bg-[linear-gradient(262.96deg,var(--color-brand-secondary)_12.966%,var(--color-brand-gradient-to)_135.18%)]'
+              : 'bg-primary-500 p-6 rounded-lg text-white'
+          "
+        >
+          <h2
+            :class="
+              isHome
+                ? 'text-2xl font-yb-bold max-sm:text-center text-brand-primary'
+                : 'text-2xl font-yb-bold max-sm:text-center'
+            "
+          >
             های‌حساب؛ اولین شبکه تخصصی حسابداران ایران
           </h2>
-          <p class="mt-5 text-surface-50 leading-8">
+          <p
+            :class="
+              isHome
+                ? 'mt-5 text-brand-gray-light leading-8'
+                : 'mt-5 text-surface-50 leading-8'
+            "
+          >
             های‌حساب فراتر از یک سایت استخدام، فضایی برای شکل‌گیری هویت حرفه‌ای
             حسابداران و همکاری‌های تخصصی با کسب‌وکارهاست. جایی که سوابق و تخصص
             حسابداران دیده می‌شود و کسب‌وکارها نیروی متناسب با نیاز خود را پیدا
@@ -31,6 +49,7 @@
               :to="link.to"
               :role="link.role"
               :query="link.query"
+              :class="isHome ? 'text-brand-text-tertiary' : undefined"
             >
               {{ link.label }}
             </IntentLink>
@@ -40,6 +59,7 @@
               :target="link.blank ? '_blank' : undefined"
               :rel="link.blank ? 'noopener noreferrer' : undefined"
               :external="link.blank || undefined"
+              :class="isHome ? 'text-brand-text-tertiary' : undefined"
             >
               {{ link.label }}
             </NuxtLink>
@@ -47,19 +67,24 @@
         </div>
 
         <div class="flex flex-col items-start gap-3">
-          <p>راه های ارتباطی</p>
+          <p :class="isHome ? 'text-brand-secondary' : undefined">
+            راه های ارتباطی
+          </p>
           <a
             v-for="phone in contactPhones"
             :key="phone"
             :href="phoneHref(phone)"
             dir="ltr"
+            :class="isHome ? 'text-brand-text-tertiary' : undefined"
           >
             {{ phone }}
           </a>
         </div>
 
         <div class="flex flex-col items-start gap-3">
-          <p>شبکه های اجتماعی</p>
+          <p :class="isHome ? 'text-brand-secondary' : undefined">
+            شبکه های اجتماعی
+          </p>
           <div class="flex items-center gap-1">
             <NuxtLink
               v-for="item in socials"
@@ -107,7 +132,15 @@
             <div class="flex items-center justify-between gap-4">
               <div class="flex items-center gap-3">
                 <Icon name="svg:plus" size="16" />
-                <p class="font-semibold">{{ section.title }}</p>
+                <p
+                  :class="
+                    isHome
+                      ? 'font-semibold text-brand-secondary'
+                      : 'font-semibold'
+                  "
+                >
+                  {{ section.title }}
+                </p>
               </div>
               <icons-chevron
                 color="currentColor"
@@ -127,7 +160,9 @@
                   :to="link.to"
                   :role="link.role"
                   :query="link.query"
-                  class="text-text-passive"
+                  :class="
+                    isHome ? 'text-brand-text-tertiary' : 'text-text-passive'
+                  "
                   @click.stop
                 >
                   {{ link.label }}
@@ -135,7 +170,9 @@
                 <NuxtLink
                   v-else
                   :to="link.to"
-                  class="text-text-passive"
+                  :class="
+                    isHome ? 'text-brand-text-tertiary' : 'text-text-passive'
+                  "
                   :target="link.blank ? '_blank' : undefined"
                   :rel="link.blank ? 'noopener noreferrer' : undefined"
                   :external="link.blank || undefined"
@@ -149,7 +186,13 @@
         </div>
 
         <div class="mt-10 flex flex-col items-center gap-3">
-          <p class="text-sm font-semibold text-text-tertiary">
+          <p
+            :class="
+              isHome
+                ? 'text-sm font-semibold text-brand-secondary'
+                : 'text-sm font-semibold text-text-tertiary'
+            "
+          >
             شبکه های اجتماعی
           </p>
           <div class="flex items-center justify-center gap-2">
@@ -200,11 +243,14 @@ interface FooterLink {
   blank?: boolean;
 }
 
+const route = useRoute();
+const isHome = computed(() => route.path === "/");
+
 const { contactPhones } = useSettings();
 
 const jobseekerLinks: FooterLink[] = [
   { label: "جستجوی فرصت‌های شغلی", to: paths.jobs.root },
-  { label: "جستجوی پروژه‌های حسابداری", to: "/projects/list" },
+  { label: "جستجوی پروژه‌های حسابداری", to: "/projects" },
   { label: "ساخت رزومه حسابداری", to: "/resume-builder" },
 ];
 
