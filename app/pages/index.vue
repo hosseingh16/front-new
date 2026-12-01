@@ -17,20 +17,26 @@
           و خدمات مالی موردنیاز کسب‌وکارها.
         </p>
         <div class="flex flex-wrap gap-2 mt-5 justify-center">
-          <IntentLink
+          <div class="flex flex-col items-center justify-center">
+            <span class="text-sm text-text-muted py-2">برای کسب و کارها</span>
+            <IntentLink
             :to="paths.employer.adsCreate"
             role="employer"
-            class="btn btn-success"
+            class="btn btn-success btn-block min-w-42"
           >
             <Icon name="svg:user-plus-white" size="24" />
-            استخدام حسابدار
+            ثبت آگهی
           </IntentLink>
-          <NuxtLink to="/jobs">
-            <button class="btn btn-primary">
+          </div>
+          <div class="flex flex-col items-center justify-center">
+            <span class="text-sm text-text-muted py-2">برای حسابداران</span>
+            <NuxtLink to="/jobs">
+            <button class="btn btn-primary btn-block min-w-42">
               <Icon name="svg:user-plus-white" size="24" />
-              مشاهده فرصت های شغلی
+              فرصت های شغلی
             </button>
           </NuxtLink>
+          </div>
         </div>
         <HomeSearchBox />
       </div>
