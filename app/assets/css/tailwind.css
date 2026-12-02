@@ -92,6 +92,22 @@
   --color-brand-gradient-from: #2b2f44;
   --color-brand-gradient-to: #0faae2;
 
+  /* Official website buttons. Opt-in via btn-brand-primary / btn-brand-secondary-outline.
+     Primary default/hover: Figma 11392:159034 / 11392:159035.
+     Secondary Outline default/hover: Figma 11392:159008 / 11392:159009.
+     Homepage hero CTA pair width: Figma 11392:159038 / 11392:159012. */
+  --background-image-brand-primary-button: linear-gradient(
+    124deg,
+    var(--color-brand-gradient-from) 0%,
+    var(--color-brand-gradient-to) 130.89%
+  );
+  --background-image-brand-primary-button-hover: linear-gradient(
+    124deg,
+    var(--color-brand-gradient-to) 0%,
+    var(--color-brand-gradient-from) 130.89%
+  );
+  --width-brand-hero-cta: 275.5px;
+
   --color-brand-text: #0a0a0a;
   --color-brand-text-secondary: #1c1c1c;
   --color-brand-text-tertiary: #484848;

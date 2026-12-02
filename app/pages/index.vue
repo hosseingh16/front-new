@@ -4,47 +4,44 @@
       class="bg-[url('/images/bg-6.png')] md:bg-[url('/images/bg-5.png')] bg-no-repeat bg-top md:bg-position-[center_-150px]"
     >
       <div class="custom-pad flex flex-col items-center gap-4">
-        <div
-          class="text-brand-primary font-semibold text-sm flex justify-center items-center p-2 bg-brand-primary-8 rounded-xl mt-12 md:mt-28"
-        >
-          پلتفرم تخصصی حسابداری
-        </div>
         <h1
-          class="font-yb-bold text-[23px] lg:text-h1 text-center text-brand-secondary"
+          class="font-yb-bold text-[23px] lg:text-[46px] lg:leading-[1.7] text-center text-brand-secondary mt-12 md:mt-28"
         >
           های‌حساب؛ نقطه اتصال
           <span class="text-brand-primary-focus">حسابداران</span>
           و کسب‌وکارها
         </h1>
-        <p class="font-semibold text-lg text-center text-brand-text-tertiary">
-          از فرصت‌های شغلی و پروژه‌های جدید برای حسابداران تا تأمین نیروی متخصص
-          و خدمات مالی موردنیاز کسب‌وکارها.
+        <p class="font-semibold text-[18px] leading-[1.7] text-center text-brand-text-tertiary">
+          از جذب حسابدار متخصص و دریافت خدمات مالی تا فرصت‌های شغلی و پروژه‌های حسابداری
         </p>
         <div class="flex flex-wrap gap-2 mt-5 justify-center">
-          <div class="flex flex-col items-center justify-center">
+          <div class="flex w-brand-hero-cta max-w-full flex-col items-center justify-center">
             <span class="text-sm text-brand-text-passive py-2">برای کسب و کارها</span>
             <IntentLink
             :to="paths.employer.adsCreate"
             role="employer"
-            class="btn btn-block min-w-42 border-none text-white bg-[linear-gradient(124deg,var(--color-brand-gradient-from)_0%,var(--color-brand-gradient-to)_130.89%)]"
+            class="btn btn-brand-primary w-full"
           >
-            <Icon name="svg:user-plus-white" size="24" />
+            <Icon
+              name="svg:work-history-2"
+              mode="svg"
+              size="24"
+              class="[&_path]:stroke-white"
+            />
             ثبت آگهی
           </IntentLink>
           </div>
-          <div class="flex flex-col items-center justify-center">
+          <div class="flex w-brand-hero-cta max-w-full flex-col items-center justify-center">
             <span class="text-sm text-brand-text-passive py-2">برای حسابداران</span>
-            <NuxtLink to="/jobs">
-            <button class="btn btn-block min-w-42 border-2 border-brand-secondary bg-white text-brand-secondary">
+            <m-button variant="secondary-outline" to="/jobs" class="w-full">
               <Icon
-                name="svg:user-plus-white"
+                name="svg:search-1"
                 mode="svg"
                 size="24"
-                class="text-brand-secondary [&_path]:stroke-current"
+                class="[&_path]:stroke-current"
               />
               فرصت های شغلی
-            </button>
-          </NuxtLink>
+            </m-button>
           </div>
         </div>
         <HomeSearchBox />
@@ -95,7 +92,7 @@
     </section>
     <!-- [END] Jobs -->
 
-    <m-divider class="mt-16" />
+    <UiSeparator class="mt-16" />
 
     <!-- [START] Services -->
     <section
@@ -185,7 +182,7 @@
     />
     -->
 
-    <m-divider class="mt-12" />
+    <UiSeparator class="mt-12" />
 
     <!-- [START] FAQ -->
     <FaqSection
@@ -200,7 +197,7 @@
     />
     <!-- [END] FAQ -->
 
-    <m-divider class="mt-12" />
+    <UiSeparator class="mt-12" />
 
     <section class="custom-pad mt-8 pb-8">
       <h2
