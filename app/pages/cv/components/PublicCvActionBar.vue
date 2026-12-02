@@ -11,10 +11,9 @@
           class="flex shrink-0 items-center gap-2 transition-opacity hover:opacity-80"
         >
           <NuxtImg src="/images/logo.png" alt="های‌حساب" class="h-9 w-9" />
-          <div class="hidden text-right sm:block">
-            <p class="font-yb-bold text-sm text-text-tertiary">های‌حساب</p>
-            <p class="text-[11px] text-text-passive">خانه حسابداران با تجربه</p>
-          </div>
+          <p class="hidden font-yb-bold text-sm text-text-tertiary sm:block">
+            های‌حساب
+          </p>
         </NuxtLink>
 
         <span

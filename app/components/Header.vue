@@ -26,26 +26,24 @@
           </button>
           <NuxtLink to="/" class="flex items-center">
             <NuxtImg
-              src="/images/logo.png"
-              alt="Logo"
-              class="lg:h-12 lg:w-10"
+              :src="
+                isHome && !isScrolled
+                  ? '/images/brand/logo-white.svg'
+                  : '/images/logo.png'
+              "
+              :alt="isHome && !isScrolled ? 'های‌حساب' : 'Logo'"
+              :class="
+                isHome && !isScrolled
+                  ? 'h-5 w-auto max-w-none shrink-0 min-[380px]:h-8'
+                  : 'lg:h-12 lg:w-10'
+              "
             />
 
-            <div class="max-lg:hidden">
-              <div
-                class="font-semibold"
-                :class="isHome && !isScrolled ? 'text-white' : 'text-text-tertiary'"
-              >
-                های‌حساب
-              </div>
-              <div
-                class="text-caption"
-                :class="
-                  isHome && !isScrolled ? 'text-white' : 'text-text-secondary'
-                "
-              >
-                خانه حسابداران با تجربه
-              </div>
+            <div
+              v-if="!(isHome && !isScrolled)"
+              class="max-lg:hidden font-semibold text-text-tertiary"
+            >
+              های‌حساب
             </div>
           </NuxtLink>
         </div>
@@ -145,12 +143,7 @@
           >
             <div class="flex items-center gap-2">
               <NuxtImg src="/images/logo.png" alt="" class="h-10 w-8" />
-              <div>
-                <p class="font-semibold text-sm">های‌حساب</p>
-                <p class="text-caption text-text-passive">
-                  خانه حسابداران با تجربه
-                </p>
-              </div>
+              <p class="font-semibold text-sm">های‌حساب</p>
             </div>
             <button
               type="button"

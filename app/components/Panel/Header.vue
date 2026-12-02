@@ -7,12 +7,9 @@
         <NuxtLink to="/" class="flex items-center">
           <NuxtImg src="/images/logo.png" alt="Logo" class="lg:w-10 lg:h-12" />
 
-          <div class="max-lg:hidden">
-            <h1 class="font-semibold text-text-tertiary">های‌حساب</h1>
-            <h2 class="text-caption text-text-secondary">
-              خانه حسابداران با تجربه
-            </h2>
-          </div>
+          <h1 class="max-lg:hidden font-semibold text-text-tertiary">
+            های‌حساب
+          </h1>
         </NuxtLink>
         <div class="flex items-center gap-2 max-lg:hidden mr-8">
           <button
