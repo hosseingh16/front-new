@@ -1,230 +1,151 @@
 <template>
-  <footer class="bg-surface-100">
-    <div class="max-w-384 w-full m-auto">
-      <section class="custom-pad mt-16 bg-surface-100 pt-4">
-        <div
-          :class="
-            isHome
-              ? 'p-6 rounded-brand-3xl bg-[linear-gradient(262.96deg,var(--color-brand-secondary)_12.966%,var(--color-brand-gradient-to)_135.18%)]'
-              : 'bg-primary-500 p-6 rounded-lg text-white'
-          "
+  <footer class="relative">
+    <!-- Light band starts below the blue card so the card sits higher and overflows it. -->
+    <div
+      class="pointer-events-none absolute inset-x-0 top-[137px] bottom-0 bg-[#e0e0e2]"
+      aria-hidden="true"
+    />
+    <div
+      class="pointer-events-none absolute inset-x-0 top-[137px] h-[479px] bg-linear-to-t from-[#e0e0e2] to-[#f4f4f5] to-[67.823%]"
+      aria-hidden="true"
+    />
+
+    <div
+      class="relative mx-auto w-full max-w-[1536px] px-5 pt-[45px] pb-8 min-[1536px]:px-0 min-[1536px]:pb-[25px]"
+    >
+      <div
+        class="mx-auto flex w-full max-w-[1130px] flex-col items-center gap-6 min-[1536px]:mx-0 min-[1536px]:me-[186px] min-[1536px]:ms-auto min-[1536px]:w-[1130px]"
+      >
+        <section
+          class="flex w-full flex-col items-end gap-4 rounded-brand-3xl bg-[linear-gradient(262.96deg,var(--color-brand-secondary)_12.966%,var(--color-brand-gradient-to)_135.18%)] px-4 py-6 lg:min-h-[193px]"
         >
           <h2
-            :class="
-              isHome
-                ? 'text-2xl font-yb-bold max-sm:text-center text-brand-primary'
-                : 'text-2xl font-yb-bold max-sm:text-center'
-            "
+            class="w-full text-center font-yb-extraBold text-[22px] leading-normal text-brand-primary sm:text-[28px] lg:text-[34px]"
           >
             های‌حساب؛ اولین شبکه تخصصی حسابداران ایران
           </h2>
           <p
-            :class="
-              isHome
-                ? 'mt-5 text-brand-gray-light leading-8'
-                : 'mt-5 text-surface-50 leading-8'
-            "
+            class="w-full text-right text-[18px] leading-[1.7] text-brand-gray-light lg:px-2.5"
           >
-            های‌حساب فراتر از یک سایت استخدام، فضایی برای شکل‌گیری هویت حرفه‌ای
-            حسابداران و همکاری‌های تخصصی با کسب‌وکارهاست. جایی که سوابق و تخصص
-            حسابداران دیده می‌شود و کسب‌وکارها نیروی متناسب با نیاز خود را پیدا
-            می‌کنند؛ شبکه‌ای که با حضور هر عضو، فرصت‌های بیشتری برای همه شکل
-            می‌گیرد.
+            های حساب بستری تخصصی برای استخدام حسابدار، خدمات مالی و مالیاتی، پروژه های حسابداری، اظهارنامه مالیاتی الکترونیکی و همکاری میان حسابداران و کسب وکارهاست.
           </p>
-        </div>
-      </section>
+        </section>
 
-      <!-- Desktop footer -->
-      <div
-        class="custom-pad bg-surface-100 pt-12 text-sm font-semibold grid md:grid-cols-6 gap-8 pb-20 max-md:hidden"
-      >
-        <div
-          v-for="column in columns"
-          :key="column.title"
-          class="flex flex-col gap-3"
+        <nav
+          class="flex w-full max-w-[810px] flex-col items-start gap-8 px-2 py-4 md:flex-row md:justify-between md:gap-6"
+          aria-label="پیوندهای پاورقی"
         >
-          <template v-for="link in column.links" :key="link.label">
-            <IntentLink
-              v-if="link.role"
-              :to="link.to"
-              :role="link.role"
-              :query="link.query"
-              :class="isHome ? 'text-brand-text-tertiary' : undefined"
-            >
-              {{ link.label }}
-            </IntentLink>
-            <NuxtLink
-              v-else
-              :to="link.to"
-              :target="link.blank ? '_blank' : undefined"
-              :rel="link.blank ? 'noopener noreferrer' : undefined"
-              :external="link.blank || undefined"
-              :class="isHome ? 'text-brand-text-tertiary' : undefined"
-            >
-              {{ link.label }}
-            </NuxtLink>
-          </template>
-        </div>
-
-        <div class="flex flex-col items-start gap-3">
-          <p :class="isHome ? 'text-brand-secondary' : undefined">
-            راه های ارتباطی
-          </p>
-          <a
-            v-for="phone in contactPhones"
-            :key="phone"
-            :href="phoneHref(phone)"
-            dir="ltr"
-            :class="isHome ? 'text-brand-text-tertiary' : undefined"
-          >
-            {{ phone }}
-          </a>
-        </div>
-
-        <div class="flex flex-col items-start gap-3">
-          <p :class="isHome ? 'text-brand-secondary' : undefined">
-            شبکه های اجتماعی
-          </p>
-          <div class="flex items-center gap-1">
-            <NuxtLink
-              v-for="item in socials"
-              :key="item.name"
-              :to="item.href"
-              :aria-label="item.name"
-              target="_blank"
-              rel="noopener noreferrer"
-              external
-              class="h-8 w-8 flex justify-center items-center bg-white rounded-lg"
-            >
-              <Icon :name="`svg:${item.name}`" />
-            </NuxtLink>
-          </div>
-        </div>
-
-        <div class="min-w-0">
-          <div class="flex gap-2 w-full">
-            <NuxtLink
-              v-for="img in badgeImages"
-              :key="img.src"
-              to="/licenses"
-              class="min-w-0 flex-1"
-              :aria-label="img.alt"
-            >
-              <NuxtImg
-                :src="img.src"
-                :alt="img.alt"
-                class="h-auto w-full object-contain"
-              />
-            </NuxtLink>
-          </div>
-        </div>
-      </div>
-
-      <!-- Mobile footer -->
-      <div class="custom-pad bg-surface-100 pt-8 pb-16 md:hidden">
-        <div class="space-y-2">
           <div
-            v-for="(section, index) in mobileSections"
-            :key="section.title"
-            class="cursor-pointer rounded-lg bg-surface-200 px-4 py-4 text-sm text-text-tertiary"
-            @click="toggleSection(index)"
+            v-for="column in columns"
+            :key="column.title"
+            class="flex flex-col items-start gap-2"
           >
-            <div class="flex items-center justify-between gap-4">
-              <div class="flex items-center gap-3">
-                <Icon name="svg:plus" size="16" />
-                <p
-                  :class="
-                    isHome
-                      ? 'font-semibold text-brand-secondary'
-                      : 'font-semibold'
-                  "
-                >
-                  {{ section.title }}
-                </p>
-              </div>
-              <icons-chevron
-                color="currentColor"
-                class="shrink-0 transition-transform"
-                :class="expandedIndex === index ? 'rotate-180' : ''"
-              />
-            </div>
-            <div
-              class="flex flex-col gap-3 font-semibold leading-7 transition-all"
-              :class="
-                expandedIndex === index ? 'mt-4 h-fit' : 'h-0 overflow-hidden'
-              "
+            <h3
+              class="font-yb-bold text-[21px] leading-[1.7] text-brand-secondary"
             >
-              <template v-for="link in section.links" :key="link.label">
+              {{ column.title }}
+            </h3>
+            <div class="flex flex-col items-start gap-2">
+              <template v-for="link in column.links" :key="link.label">
                 <IntentLink
                   v-if="link.role"
                   :to="link.to"
                   :role="link.role"
                   :query="link.query"
-                  :class="
-                    isHome ? 'text-brand-text-tertiary' : 'text-text-passive'
-                  "
-                  @click.stop
+                  :class="linkClass"
                 >
                   {{ link.label }}
                 </IntentLink>
                 <NuxtLink
                   v-else
                   :to="link.to"
-                  :class="
-                    isHome ? 'text-brand-text-tertiary' : 'text-text-passive'
-                  "
                   :target="link.blank ? '_blank' : undefined"
                   :rel="link.blank ? 'noopener noreferrer' : undefined"
                   :external="link.blank || undefined"
-                  @click.stop
+                  :class="linkClass"
                 >
                   {{ link.label }}
                 </NuxtLink>
               </template>
             </div>
           </div>
-        </div>
+        </nav>
 
-        <div class="mt-10 flex flex-col items-center gap-3">
-          <p
-            :class="
-              isHome
-                ? 'text-sm font-semibold text-brand-secondary'
-                : 'text-sm font-semibold text-text-tertiary'
-            "
-          >
-            شبکه های اجتماعی
-          </p>
-          <div class="flex items-center justify-center gap-2">
+        <div class="h-px w-full max-w-[1112.5px] bg-brand-primary-hover" />
+
+        <div
+          class="flex w-full max-w-[810px] flex-col items-start gap-8 md:flex-row md:items-center md:justify-between"
+        >
+          <div class="flex flex-col items-start gap-2">
+            <h3
+              class="font-yb-bold text-[21px] leading-[1.7] text-brand-secondary"
+            >
+              راه های ارتباطی
+            </h3>
+            <div class="flex flex-col">
+              <a
+                v-for="phone in contactPhones"
+                :key="phone"
+                :href="phoneHref(phone)"
+                class="text-right text-[18px] leading-[1.7] text-brand-text-secondary transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+              >
+                {{ formatPhone(phone) }}
+              </a>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2" dir="ltr">
             <NuxtLink
               v-for="item in socials"
               :key="item.name"
               :to="item.href"
-              :aria-label="item.name"
+              :aria-label="item.label"
               target="_blank"
               rel="noopener noreferrer"
               external
-              class="flex h-10 w-10 items-center justify-center rounded-lg bg-white"
+              class="transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+              :class="
+                item.button
+                  ? 'flex size-[42px] items-center justify-center rounded-brand-lg bg-white drop-shadow-[0_0_2px_rgba(16,185,129,0.15)]'
+                  : '-ms-1 shrink-0'
+              "
             >
-              <Icon :name="`svg:${item.name}`" />
+              <img
+                :src="item.src"
+                alt=""
+                :width="item.width"
+                :height="item.height"
+              />
             </NuxtLink>
           </div>
-        </div>
 
-        <div class="mt-8 flex gap-2 justify-center">
-          <NuxtLink
-            v-for="img in badgeImages"
-            :key="img.src"
-            to="/licenses"
-            class="flex h-20 w-20 items-center justify-center rounded-xl bg-white p-2"
-            :aria-label="img.alt"
-          >
-            <NuxtImg
-              :src="img.src"
-              :alt="img.alt"
-              class="h-full w-full object-contain"
-            />
-          </NuxtLink>
+          <div class="flex items-center gap-[11px]" dir="ltr">
+            <NuxtLink
+              v-for="badge in badges"
+              :key="badge.src"
+              to="/licenses"
+              :aria-label="badge.alt"
+              class="shrink-0 rounded-brand-xl transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+            >
+              <span
+                v-if="badge.framed"
+                class="flex h-[92px] w-[84.459px] items-center justify-center rounded-brand-xl bg-white"
+              >
+                <img
+                  :src="badge.src"
+                  alt=""
+                  class="h-[67.037px] w-[58.82px] object-contain"
+                />
+              </span>
+              <img
+                v-else
+                :src="badge.src"
+                alt=""
+                class="h-[92px] rounded-brand-xl object-cover"
+                :class="badge.widthClass"
+              />
+            </NuxtLink>
+          </div>
         </div>
       </div>
     </div>
@@ -232,87 +153,131 @@
 </template>
 
 <script setup lang="ts">
-import type { AccountRole } from "~/features/account/types";
-import { paths } from "~/routes";
+import type { AccountRole } from "~/features/account/types"
+import { paths } from "~/routes"
 
 interface FooterLink {
-  label: string;
-  to: string;
-  role?: AccountRole;
-  query?: Record<string, string>;
-  blank?: boolean;
+  label: string
+  to: string
+  role?: AccountRole
+  query?: Record<string, string>
+  blank?: boolean
 }
 
-const route = useRoute();
-const isHome = computed(() => route.path === "/");
+const { contactPhones } = useSettings()
 
-const { contactPhones } = useSettings();
+const linkClass =
+  "text-[16px] font-semibold leading-[1.7] text-brand-text-tertiary transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary md:whitespace-nowrap"
 
-const jobseekerLinks: FooterLink[] = [
-  { label: "جستجوی فرصت‌های شغلی", to: paths.jobs.root },
-  { label: "جستجوی پروژه‌های حسابداری", to: "/projects" },
-  { label: "ساخت رزومه حسابداری", to: "/resume-builder" },
-];
-
-const businessLinks: FooterLink[] = [
+const columns: { title: string; links: FooterLink[] }[] = [
   {
-    label: "ثبت آگهی استخدام",
-    to: paths.employer.adsCreate,
-    role: "employer",
+    title: "حسابداران",
+    links: [
+      { label: "جستجوی پروژه های شغلی", to: "/projects" },
+      { label: "جست‌وجوی فرصت‌های‌ شغلی", to: paths.jobs.root },
+      { label: "ساخت رزومه حسابداری", to: "/resume-builder" },
+    ],
   },
   {
-    label: "ثبت پروژه حسابداری",
-    to: paths.employer.projectsCreate,
-    role: "employer",
+    title: "کارفرمایان",
+    links: [
+      {
+        label: "ثبت آگهی استخدام",
+        to: paths.employer.adsCreate,
+        role: "employer",
+      },
+      {
+        label: "ثبت پروژه حسابداری",
+        to: paths.employer.projectsCreate,
+        role: "employer",
+      },
+      { label: "تنظیم و ارسال اظهارنامه مالیاتی", to: paths.taxReturn.root },
+    ],
   },
-  { label: "تنظیم و ارسال اظهارنامه مالیاتی", to: paths.taxReturn.root },
-];
+  {
+    title: "های حساب",
+    links: [
+      { label: "درباره ما", to: "/about-us" },
+      { label: "وبلاگ", to: "/blog/", blank: true },
+      { label: "سوالات متداول", to: "/faq" },
+      { label: "تماس با ما", to: "/contact" },
+      { label: "قوانین مقررات", to: "/terms-and-conditions" },
+      { label: "حریم خصوصی", to: "/privacy-policy" },
+    ],
+  },
+]
 
-const aboutLinks: FooterLink[] = [
-  { label: "درباره ما", to: "/about-us" },
-  { label: "وبلاگ", to: "/blog/", blank: true },
-  { label: "سوالات متداول", to: "/faq" },
-  { label: "تماس با ما", to: "/contact" },
-  { label: "قوانین و مقررات", to: "/terms-and-conditions" },
-  { label: "حریم خصوصی", to: "/privacy-policy" },
-];
+const persianDigits = "۰۱۲۳۴۵۶۷۸۹"
 
-const columns = [
-  { title: "حسابدار", links: jobseekerLinks },
-  { title: "کسب و کار", links: businessLinks },
-  { title: "درباره ما", links: aboutLinks },
-];
+function toLatinDigits(value: string) {
+  return value
+    .replace(/[۰-۹]/g, (digit) => String(persianDigits.indexOf(digit)))
+    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
+}
+
+function toPersianDigits(value: string) {
+  return value.replace(/\d/g, (digit) => persianDigits[Number(digit)] ?? digit)
+}
 
 function phoneHref(phone: string) {
-  const digits = phone
-    .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
-    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
-    .replace(/[^\d+]/g, "");
+  const digits = toLatinDigits(phone).replace(/[^\d+]/g, "")
+  return `tel:${digits}`
+}
 
-  return `tel:${digits}`;
+function formatPhone(phone: string) {
+  const match = toLatinDigits(phone).match(/^(0\d{2,3})[-\s]?(\d+)$/)
+  if (!match) return toPersianDigits(toLatinDigits(phone))
+  return `${toPersianDigits(match[2])} (${toPersianDigits(match[1])})`
 }
 
 const socials = [
-  { name: "telegram", href: "https://t.me/hihesabchannel" },
-  { name: "linkedin", href: "https://www.linkedin.com/company/hihesab" },
-  { name: "instagram", href: "https://www.instagram.com/hi.hesab" },
-] as const;
+  {
+    name: "instagram",
+    label: "اینستاگرام",
+    href: "https://www.instagram.com/hi.hesab",
+    src: "/images/footer/social-instagram.svg",
+    width: 30,
+    height: 28,
+    button: true,
+  },
+  {
+    name: "linkedin",
+    label: "لینکدین",
+    href: "https://www.linkedin.com/company/hihesab",
+    src: "/images/footer/social-linkedin.svg",
+    width: 28,
+    height: 28,
+    button: true,
+  },
+  {
+    name: "telegram",
+    label: "تلگرام",
+    href: "https://t.me/hihesabchannel",
+    src: "/images/footer/social-telegram.svg",
+    width: 50,
+    height: 50,
+    button: false,
+  },
+] as const
 
-const badgeImages = [
-  { src: "/images/footer-img-1.webp", alt: "نماد اعتماد الکترونیکی" },
-  { src: "/images/footer-img-2.webp", alt: "نشان ملی ثبت رسانه‌های دیجیتال" },
-  { src: "/images/footer-img-3.webp", alt: "نماد اعتماد الکترونیکی" },
-];
-
-const mobileSections = [
-  { title: "بخش کارجویان", links: jobseekerLinks },
-  { title: "بخش کسب و کار", links: businessLinks },
-  { title: "درباره های‌حساب", links: aboutLinks },
-];
-
-const expandedIndex = ref<number | null>(null);
-
-function toggleSection(index: number) {
-  expandedIndex.value = expandedIndex.value === index ? null : index;
-}
+const badges = [
+  {
+    src: "/images/footer/badge-enamad.png",
+    alt: "نماد اعتماد الکترونیکی",
+    widthClass: "w-[85.213px]",
+    framed: false,
+  },
+  {
+    src: "/images/footer/badge-samandehi.jpg",
+    alt: "نشان ملی ثبت رسانه‌های دیجیتال",
+    widthClass: "w-[82.951px]",
+    framed: false,
+  },
+  {
+    src: "/images/footer/badge-logo.png",
+    alt: "نماد",
+    widthClass: "",
+    framed: true,
+  },
+] as const
 </script>

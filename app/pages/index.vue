@@ -95,69 +95,76 @@
     <UiSeparator class="mt-16" />
 
     <!-- [START] Services -->
-    <section
-      class="custom-pad mt-16 bg-[url('/images/bg-8.webp')] lg:bg-[url('/images/bg-7.webp')] bg-no-repeat bg-cover max-lg:pb-6 py-20"
-    >
-      <div class="grid lg:grid-cols-5 gap-12 items-center">
-        <div
-          class="lg:col-span-2 text-white flex flex-col items-center lg:items-start"
+    <section class="custom-pad mt-16 flex flex-col items-center gap-6">
+      <div
+        class="flex w-full max-w-[748px] flex-col items-center gap-2 text-center"
+      >
+        <h2
+          class="w-full font-yb-bold text-h1 leading-[1.7] text-brand-secondary"
+        >
+          های‌حساب چه خدماتی به حسابداران و کسب‌وکارها ارائه می‌دهد؟
+        </h2>
+        <p
+          class="w-full text-lg font-semibold leading-[1.7] text-brand-text-tertiary"
+        >
+          یک شبکه تخصصی برای حسابداران و کسب‌وکارها
+        </p>
+      </div>
+      <div
+        class="grid w-full max-w-[1136px] grid-cols-1 items-stretch gap-4 md:max-[1439px]:grid-cols-2 min-[1440px]:grid-cols-4"
+      >
+        <article
+          v-for="item in services"
+          :key="item.title"
+          class="group relative flex h-full flex-col items-center gap-6 overflow-hidden rounded-2xl border border-brand-primary-16 bg-brand-gray-surface px-4 py-6"
         >
           <div
-            class="text-[#002E28] font-semibold text-sm flex justify-center items-center p-2 bg-[#67EEC7] rounded-xl"
-          >
-            خدمات های‌حساب
-          </div>
-          <h2 class="font-yb-bold text-2xl mt-5 leading-10 max-lg:text-center">
-            های‌حساب چه خدماتی به حسابداران و کسب‌وکارها ارائه می‌دهد؟
-          </h2>
-          <p
-            class="text-base lg:text-[18px] font-semibold mt-6 leading-10 max-lg:text-center"
-          >
-            های‌حساب با هدف شکل‌گیری شبکه‌ای تخصصی برای جامعه حسابداری،
-            مجموعه‌ای از خدمات را برای گسترش فرصت‌های حرفه‌ای حسابداران و پاسخ
-            به نیازهای مالی کسب‌وکارها ارائه می‌دهد.
-          </p>
-        </div>
-        <div class="lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div
-            v-for="item in services"
-            class="p-6 bg-brand-gray-surface rounded-2xl border border-brand-primary-16 flex flex-col items-start"
-          >
-            <div
-              class="font-semibold text-sm flex justify-center items-center py-1 px-4 rounded-lg bg-brand-info-bg text-brand-info"
+            class="pointer-events-none absolute inset-0 bg-[linear-gradient(-50.124deg,var(--color-brand-gradient-from)_44.591%,var(--color-brand-gradient-to)_130.58%)] opacity-0 transition-opacity duration-200 ease-linear group-hover:opacity-100"
+            aria-hidden="true"
+          />
+          <div class="relative flex w-full flex-col items-start gap-1">
+            <span
+              class="inline-flex h-6 items-center rounded-lg bg-brand-info-bg px-1 text-caption font-semibold leading-[1.7] text-brand-info"
             >
-              {{ item.title1 }}
-            </div>
-            <h3 class="mt-2 font-yb-bold text-[18px] text-brand-secondary">
-              {{ item.title2 }}
+              {{ item.badge }}
+            </span>
+            <h3
+              class="font-yb-bold text-[19px] leading-[1.7] text-brand-secondary transition-colors duration-200 ease-linear group-hover:text-brand-gray-light"
+            >
+              {{ item.title }}
             </h3>
-            <p class="mt-4 text-sm text-brand-text-tertiary">
+            <p
+              class="text-caption font-semibold leading-[1.7] text-brand-text-tertiary transition-colors duration-200 ease-linear group-hover:text-brand-gray-light"
+            >
               {{ item.text }}
             </p>
-            <IntentLink
-              v-if="item.to && item.role"
-              :to="item.to"
-              :role="item.role"
-              :query="item.query"
-              class="btn mt-6 w-full text-sm border border-brand-secondary bg-transparent text-brand-secondary hover:bg-white dark:hover:bg-surface-200"
-            >
-              <Icon :name="item.icon" />
-              {{ item.btnText }}
-            </IntentLink>
-            <NuxtLink
-              v-else-if="item.to"
-              :to="item.to"
-              class="btn mt-6 w-full text-sm border border-brand-secondary bg-transparent text-brand-secondary hover:bg-white dark:hover:bg-surface-200"
-            >
-              <Icon :name="item.icon" />
-              {{ item.btnText }}
-            </NuxtLink>
-            <button v-else class="btn mt-6 w-full text-sm border border-brand-secondary bg-transparent text-brand-secondary hover:bg-white dark:hover:bg-surface-200">
-              <Icon :name="item.icon" />
-              {{ item.btnText }}
-            </button>
           </div>
-        </div>
+          <IntentLink
+            v-if="item.role"
+            :to="item.to"
+            :role="item.role"
+            :class="serviceButtonClass"
+          >
+            {{ item.btnText }}
+            <img
+              :src="item.icon"
+              alt=""
+              width="24"
+              height="24"
+              class="shrink-0"
+            />
+          </IntentLink>
+          <NuxtLink v-else :to="item.to" :class="serviceButtonClass">
+            {{ item.btnText }}
+            <img
+              :src="item.icon"
+              alt=""
+              width="24"
+              height="24"
+              class="shrink-0"
+            />
+          </NuxtLink>
+        </article>
       </div>
     </section>
     <!-- [END] Services -->
@@ -188,113 +195,173 @@
     <FaqSection
       class="mt-12"
       tone="brand"
+      :show-patterns="false"
       title="پاسخ به رایج‌ترین سوالات درباره خدمات های‌حساب"
       subtitle="برای یافتن پاسخ، می‌توانید از دسته‌بندی‌های زیر استفاده کنید"
-      :categories="faqCategories"
-      :items="faqs"
-      tabs-class="grid-cols-2 sm:grid-cols-4"
-      list-class=""
+      :categories="homeFaqCategories"
+      :items="homeFaqs"
     />
     <!-- [END] FAQ -->
 
     <UiSeparator class="mt-12" />
 
-    <section class="custom-pad mt-8 pb-8">
-      <h2
-        class="text-xl lg:text-2xl text-brand-secondary font-yb-bold text-center"
+    <section class="custom-pad mt-8 flex flex-col items-center gap-6 pb-8">
+      <div class="flex flex-col items-center gap-[9px] text-center">
+        <h2 class="font-yb-bold text-[25px] leading-[1.7] text-brand-secondary">
+          مقالات آموزشی و تخصصی حسابداری های‌حساب
+        </h2>
+        <p class="text-lg font-semibold leading-[1.7] text-brand-text-tertiary">
+          آموزشی -خبری - مسیرشغلی
+        </p>
+      </div>
+      <div
+        class="grid w-full max-w-[932px] grid-cols-1 gap-6 md:grid-cols-[450fr_458fr]"
       >
-        مقالات آموزشی و تخصصی حسابداری های‌حساب
-      </h2>
-      <p
-        class="mt-3 text-brand-text-tertiary font-semibold text-center text-sm lg:text-base"
-      >
-        آموزشی -خبری - مسیرشغلی
-      </p>
-      <div class="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div
-          v-if="posts[0]"
-          class="rounded-lg bg-brand-secondary text-white p-4 lg:p-6 flex flex-col justify-between"
-        >
-          <div>
+        <article v-if="posts[0]" class="flex min-w-0 flex-col">
+          <div class="relative h-[250px] overflow-hidden rounded-t-lg">
+            <NuxtImg
+              :src="posts[0].image"
+              :alt="posts[0].alt_text || ''"
+              class="size-full object-cover"
+            />
+            <img
+              :src="blogFeatureFade"
+              alt=""
+              width="451"
+              height="167"
+              class="pointer-events-none absolute inset-x-0 bottom-0 h-[167px] w-full"
+            />
+            <img
+              :src="blogFeatureLogo"
+              alt=""
+              width="40"
+              height="24"
+              class="pointer-events-none absolute bottom-[22px] left-1/2 -translate-x-1/2"
+            />
+          </div>
+          <div
+            class="flex flex-col gap-2 rounded-b-lg bg-brand-secondary px-3 py-4 text-right"
+          >
+            <span
+              v-if="postCategory(posts[0])"
+              class="inline-flex h-8 items-center self-start rounded-xl bg-brand-primary-8 px-2 text-sm font-semibold leading-[1.7] text-brand-primary"
+            >
+              {{ postCategory(posts[0]) }}
+            </span>
             <NuxtLink
+              v-if="posts[0].link"
               :to="posts[0].link"
               target="_blank"
-              class="font-semibold text-sm hover:opacity-80"
+              class="font-yb-bold text-lg leading-[1.7] text-white hover:opacity-80"
             >
               {{ posts[0].title }}
             </NuxtLink>
+            <p v-else class="font-yb-bold text-lg leading-[1.7] text-white">
+              {{ posts[0].title }}
+            </p>
             <p
-              class="mt-3 text-caption text-brand-gray-light line-clamp-3 lg:line-clamp-none"
-              v-html="posts[0].excerpt"
-            ></p>
-          </div>
-          <div class="mt-3">
-            <NuxtImg
-              :src="posts[0].image"
-              :alt="posts[0].alt_text"
-              class="w-full rounded-lg"
-            />
-            <div class="text-left mt-2">
-              <NuxtLink :to="posts[0].link" target="_blank">
-                <button
-                  class="btn border-none bg-transparent text-brand-primary h-8 px-6 hover:bg-[#0b8f60] active:bg-[#097a52]"
-                >
-                  ادامه مطلب
-                  <icons-arrow
-                    color="#121212"
-                    :size="16"
-                    class="mr-1 rotate-45"
-                  />
-                </button>
+              class="line-clamp-2 text-sm leading-[1.7] text-brand-gray-medium"
+            >
+              {{ postPlainText(posts[0].excerpt) }}
+            </p>
+            <div class="flex items-center justify-between gap-2">
+              <span
+                v-if="postReadingTime(posts[0])"
+                class="flex min-w-0 items-center gap-1 text-caption leading-[1.7] text-brand-gray-medium"
+              >
+                <img
+                  :src="blogTimerLight"
+                  alt=""
+                  width="16"
+                  height="16"
+                  class="shrink-0"
+                />
+                {{ postReadingTime(posts[0]) }}
+              </span>
+              <span v-else />
+              <NuxtLink
+                v-if="posts[0].link"
+                :to="posts[0].link"
+                target="_blank"
+                class="flex h-10 shrink-0 items-center gap-1 rounded-lg px-4 text-base font-semibold leading-[1.7] text-brand-primary"
+              >
+                ادامه مطلب
+                <img
+                  :src="blogChevronLg"
+                  alt=""
+                  width="24"
+                  height="24"
+                  class="shrink-0"
+                />
               </NuxtLink>
             </div>
           </div>
-        </div>
-        <div class="flex flex-col gap-4 lg:justify-between lg:gap-0">
-          <div
-            v-for="(post, i) in posts.slice(1, 4)"
-            :key="i"
-            class="bg-white rounded-lg p-4 lg:p-6 flex flex-col sm:flex-row gap-4 lg:mb-4 lg:last:mb-0"
+        </article>
+        <div class="flex min-w-0 flex-col gap-6">
+          <article
+            v-for="post in posts.slice(1, 4)"
+            :key="post.id || post.link"
+            class="flex min-h-[136px] items-center gap-2 rounded-lg bg-white p-2"
           >
             <NuxtImg
               :src="post.image || '/images/img-16.png'"
-              class="w-full sm:max-w-35 sm:w-auto aspect-2/1 object-cover rounded-lg shrink-0"
               :alt="post.alt_text || ''"
+              class="aspect-[162/119] w-[162px] max-w-[40%] shrink-0 rounded-lg object-cover"
             />
-            <div class="flex flex-col justify-between flex-1 min-w-0">
-              <div>
+            <div class="flex min-w-0 flex-1 flex-col gap-2 text-right">
+              <span
+                v-if="postCategory(post)"
+                class="inline-flex h-6 items-center self-start rounded-lg bg-brand-primary-8 px-1 text-caption font-semibold leading-[1.7] text-brand-primary"
+              >
+                {{ postCategory(post) }}
+              </span>
+              <NuxtLink
+                v-if="post.link"
+                :to="post.link"
+                target="_blank"
+                class="line-clamp-2 text-sm font-semibold leading-[1.7] text-brand-text hover:opacity-80"
+              >
+                {{ post.title }}
+              </NuxtLink>
+              <p
+                v-else
+                class="line-clamp-2 text-sm font-semibold leading-[1.7] text-brand-text"
+              >
+                {{ post.title }}
+              </p>
+              <div class="flex items-center justify-between gap-2">
+                <span
+                  v-if="postReadingTime(post)"
+                  class="flex min-w-0 items-center gap-1 text-caption leading-[1.7] text-brand-text-passive"
+                >
+                  <img
+                    :src="blogTimer"
+                    alt=""
+                    width="16"
+                    height="16"
+                    class="shrink-0"
+                  />
+                  {{ postReadingTime(post) }}
+                </span>
+                <span v-else />
                 <NuxtLink
                   v-if="post.link"
                   :to="post.link"
                   target="_blank"
-                  class="text-sm font-semibold text-brand-text hover:opacity-80"
+                  class="flex h-8 shrink-0 items-center gap-1 rounded-md px-3 text-sm font-semibold leading-[1.7] text-brand-primary"
                 >
-                  {{ post.title }}
-                </NuxtLink>
-                <p v-else class="text-sm font-semibold text-brand-text">
-                  {{ post.title }}
-                </p>
-                <p
-                  class="mt-2 lg:mt-4 text-caption text-brand-text-tertiary line-clamp-2"
-                  v-html="post.excerpt"
-                ></p>
-              </div>
-              <div class="text-left mt-2">
-                <NuxtLink :to="post.link" target="_blank" v-if="post.link">
-                  <button
-                    class="btn border-none bg-transparent text-brand-primary h-8 px-6 hover:bg-[#0b8f60] active:bg-[#097a52]"
-                  >
-                    ادامه مطلب
-                    <icons-arrow
-                      color="#121212"
-                      :size="16"
-                      class="mr-1 rotate-45"
-                    />
-                  </button>
+                  ادامه مطلب
+                  <img
+                    :src="blogChevron"
+                    alt=""
+                    width="20"
+                    height="20"
+                    class="shrink-0"
+                  />
                 </NuxtLink>
               </div>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -303,6 +370,15 @@
 
 <script setup lang="ts">
 import HomeSearchBox from "~/components/Elements/HomeSearchBox.vue";
+import blogChevron from "~/assets/images/home/blog-chevron.svg";
+import blogChevronLg from "~/assets/images/home/blog-chevron-lg.svg";
+import blogFeatureFade from "~/assets/images/home/blog-feature-fade.svg";
+import blogFeatureLogo from "~/assets/images/home/blog-feature-logo.svg";
+import blogTimer from "~/assets/images/home/blog-timer.svg";
+import blogTimerLight from "~/assets/images/home/blog-timer-light.svg";
+import serviceNotepadIcon from "~/assets/images/home/service-notepad.svg";
+import serviceUsersIcon from "~/assets/images/home/service-users.svg";
+import serviceWorkHistoryIcon from "~/assets/images/home/service-work-history.svg";
 import ItemBox from "~/components/Elements/item-box.vue";
 // import Testimonials from "~/components/Elements/Testimonials.vue";
 // import TrustBar from "../components/Elements/TrustBar.vue";
@@ -311,7 +387,7 @@ import type { AdList } from "~/types";
 import type { ApiResponse } from "~/types/api";
 import type { Opportunity } from "~/types/opportunity";
 import FaqSection from "~/components/Elements/FaqSection.vue";
-import { faqCategories, faqs } from "~/data/faqs";
+import { FAQ_TYPE, faqs } from "~/data/faqs";
 import type { AccountRole } from "~/features/account/types";
 import { paths } from "~/routes";
 import { matchesEmploymentType } from "~/utils/ad-seo";
@@ -352,50 +428,127 @@ const jobType = ref<HomeJobType>("all");
 //     avatarClass: "from-[#82E8F2] to-[#FFFFFF] p-2",
 //   },
 // ];
+const HOME_FAQ_PROJECT = 5;
+
+function faqAnswer(question: string) {
+  return faqs.find((item) => item.question === question)?.answer ?? "";
+}
+
+type HomePost = {
+  id?: number | string;
+  link?: string;
+  excerpt?: string;
+  title?: string;
+  alt_text?: string;
+  image?: string;
+  category?: string;
+  category_name?: string;
+  reading_time?: string | number;
+  read_time?: string | number;
+};
+
+function postCategory(post: HomePost) {
+  return post.category || post.category_name || "";
+}
+
+function postReadingTime(post: HomePost) {
+  const value = post.reading_time ?? post.read_time;
+  if (value == null || value === "") return "";
+  return typeof value === "number" ? `${value} دقیقه مطالعه` : String(value);
+}
+
+function postPlainText(value: unknown) {
+  return String(value ?? "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\[&hellip;\]|&hellip;/g, "…")
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const homeFaqCategories = [
+  { id: FAQ_TYPE.general, label: "عمومی" },
+  { id: FAQ_TYPE.hiring, label: "استخدام حسابدار" },
+  { id: HOME_FAQ_PROJECT, label: "پروژه حسابداری" },
+  { id: FAQ_TYPE.resume, label: "رزومه ساز" },
+];
+
+const homeFaqs = [
+  {
+    type: FAQ_TYPE.general,
+    question: "های‌حساب چیست و چه خدماتی ارائه می‌دهد ؟",
+    answer: faqAnswer("های‌حساب چیست؟"),
+  },
+  {
+    type: FAQ_TYPE.general,
+    question: "آیا استفاده از خدمات های‌حساب هزینه دارد ؟",
+    answer: faqAnswer("آیا استفاده از سایت برای کاربران هزینه دارد؟"),
+  },
+  {
+    type: FAQ_TYPE.general,
+    question: "چه کسانی می‌توانند از خدمات های‌حساب استفاده کنند؟",
+    answer: faqAnswer("چه کسانی می‌توانند از خدمات سایت استفاده کنند؟"),
+  },
+  ...faqs
+    .filter((item) => item.type === FAQ_TYPE.hiring)
+    .map((item) => ({ ...item })),
+  ...faqs
+    .filter(
+      (item) =>
+        item.type === FAQ_TYPE.hiring && item.question.includes("پروژه"),
+    )
+    .map((item) => ({ ...item, type: HOME_FAQ_PROJECT })),
+  ...faqs
+    .filter((item) => item.type === FAQ_TYPE.resume)
+    .map((item) => ({ ...item })),
+];
+
+const serviceButtonClass =
+  "btn btn-brand-secondary-outline relative mt-auto h-10 w-[206px] max-w-full group-hover:border-brand-primary! group-hover:bg-brand-primary! group-hover:text-brand-secondary!";
+
 const services: {
-  title1: string;
-  title2: string;
+  badge: string;
+  title: string;
   text: string;
   btnText: string;
-  to?: string;
+  to: string;
   icon: string;
   role?: AccountRole;
-  query?: Record<string, string>;
 }[] = [
   {
-    title1: "استخدام",
-    title2: "فرصت های شغلی حسابداری",
-    text: "جدیدترین فرصت‌های شغلی حسابداری را مشاهده کنید و برای موقعیت مناسب درخواست ارسال کنید.",
-    btnText: "فرصت های شغلی",
-    to: "/jobs",
-    icon: "lucide:briefcase",
-  },
-  {
-    title1: "آگهی",
-    title2: "ایجاد آگهی",
-    text: "آگهی استخدام حسابداری ثبت کنید و نیاز استخدامی خود را به حسابداران متخصص معرفی کنید.",
-    btnText: "ایجاد آگهی",
-    to: paths.employer.adsCreate,
-    role: "employer",
-    icon: "lucide:file-pen",
-  },
-  {
-    title1: "رزومه ساز",
-    title2: "ساخت رزومه حرفه‌ای",
-    text: "با رزومه‌ساز حسابداری، رزومه حرفه‌ای و استاندارد خود را بسازید و برای فرصت‌های شغلی اقدام کنید.",
-    btnText: "رزومه ساز",
+    badge: "رزومه ساز",
+    title: "رزومه ساز حسابداری",
+    text: "با رزومه ساز حسابداری، رزومه حرفه ای و استاندارد خود را بسازید و برای فرصت های شغلی حسابداری اقدام کنید.",
+    btnText: "ساخت رزومه",
     to: "/dashboard/cv",
     role: "job_seeker",
-    icon: "lucide:newspaper",
+    icon: serviceWorkHistoryIcon,
   },
   {
-    title1: "استخدام نیرو",
-    title2: "استخدام حسابدار",
-    text: "آگهی استخدام ثبت کنید و از میان رزومه‌های حسابداران متخصص، نیروی مناسب تیم خود را پیدا کنید.",
-    btnText: "استخدام حسابدار",
+    badge: "استخدام حسابدار",
+    title: "استخدام و جذب حسابدار",
+    text: "برای استخدام حسابدار و جذب نیرو، آگهی استخدام ثبت کنید و رزومه حسابداران متخصص را بررسی کنید.",
+    btnText: "جذب نیرو",
     to: paths.employer.adsCreate,
     role: "employer",
-    icon: "lucide:user-star",
+    icon: serviceUsersIcon,
+  },
+  {
+    badge: "فرصت های شغلی",
+    title: "فرصت های شغلی حسابداری",
+    text: "جدیدترین فرصت های شغلی حسابداری را مشاهده کنید و رزومه خود را برای شرکت ها و کسب و کارهای فعال ارسال کنید.",
+    btnText: "مشاهده فرصت ها",
+    to: "/jobs",
+    icon: serviceWorkHistoryIcon,
+  },
+  {
+    badge: "پروژه حسابداری",
+    title: "پروژه حسابداری و مالیاتی",
+    text: "پروژه حسابداری، امور مالی و اظهارنامه مالیاتی الکترونیکی خود را به مشاوران و حسابداران تایید شده بسپارید.",
+    btnText: "ایجاد پروژه",
+    to: paths.employer.projectsCreate,
+    role: "employer",
+    icon: serviceNotepadIcon,
   },
 ];
 
@@ -458,8 +611,8 @@ const { data: postsData } = useCachedAsyncData(
 );
 
 const opportunities = computed(() => opportunitiesData.value ?? []);
-const posts = computed(() =>
-  Array.isArray(postsData.value) ? postsData.value : [],
+const posts = computed<HomePost[]>(() =>
+  Array.isArray(postsData.value) ? (postsData.value as HomePost[]) : [],
 );
 
 useSeoMeta({

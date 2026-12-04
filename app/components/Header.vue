@@ -10,41 +10,19 @@
         <div class="flex items-center gap-2">
           <button
             type="button"
-            class="flex h-9 w-9 items-center justify-center rounded-lg lg:hidden"
-            :class="
-              isHome && !isScrolled ? 'text-white' : 'text-text-tertiary'
-            "
+            class="flex h-9 w-9 items-center justify-center rounded-lg text-white lg:hidden"
             aria-label="باز کردن منو"
             :aria-expanded="isDrawerOpen"
             @click="openDrawer"
           >
-            <Icon
-              name="svg:menu"
-              size="20"
-              :class="isHome && !isScrolled ? 'brightness-0 invert' : ''"
-            />
+            <Icon name="svg:menu" size="20" class="brightness-0 invert" />
           </button>
           <NuxtLink to="/" class="flex items-center">
             <NuxtImg
-              :src="
-                isHome && !isScrolled
-                  ? '/images/brand/logo-white.svg'
-                  : '/images/logo.png'
-              "
-              :alt="isHome && !isScrolled ? 'های‌حساب' : 'Logo'"
-              :class="
-                isHome && !isScrolled
-                  ? 'h-5 w-auto max-w-none shrink-0 min-[380px]:h-8'
-                  : 'lg:h-12 lg:w-10'
-              "
+              src="/images/brand/logo-white.svg"
+              alt="های‌حساب"
+              class="h-5 w-auto max-w-none shrink-0 min-[380px]:h-8"
             />
-
-            <div
-              v-if="!(isHome && !isScrolled)"
-              class="max-lg:hidden font-semibold text-text-tertiary"
-            >
-              های‌حساب
-            </div>
           </NuxtLink>
         </div>
         <div class="flex items-center gap-12 max-lg:hidden">
@@ -54,8 +32,7 @@
             :to="link.to"
             :target="link.blank ? '_blank' : undefined"
             :rel="link.blank ? 'noopener noreferrer' : undefined"
-            class="relative whitespace-nowrap text-sm hover:opacity-80"
-            :class="isHome && !isScrolled ? 'text-white' : ''"
+            class="relative whitespace-nowrap text-sm text-white hover:opacity-80"
           >
             {{ link.label }}
             <span
@@ -98,8 +75,8 @@
             <Icon
               name="svg:user-plus-white"
               size="16"
-              :mode="isHome ? 'svg' : 'css'"
-              :class="isHome ? 'text-brand-secondary [&_path]:stroke-current' : ''"
+              mode="svg"
+              class="text-brand-secondary [&_path]:stroke-current"
             />
             تکمیل ثبت‌نام
           </button>
@@ -110,8 +87,8 @@
             <Icon
               name="svg:user-plus-white"
               size="16"
-              :mode="isHome ? 'svg' : 'css'"
-              :class="isHome ? 'text-brand-secondary [&_path]:stroke-current' : ''"
+              mode="svg"
+              class="text-brand-secondary [&_path]:stroke-current"
             />
             ورود | ثبت نام
           </button>
@@ -190,8 +167,6 @@
 <script setup lang="ts">
 import { resolvePrimaryRole } from "~/utils/user-role";
 
-const SCROLL_THRESHOLD = 12;
-
 const route = useRoute();
 const { isAuthenticated } = useSanctumAuth();
 const { user } = useCurrentUser();
@@ -211,28 +186,11 @@ const navLinks: {
 ];
 
 const isDrawerOpen = ref(false);
-const isScrolled = ref(false);
-const isHome = computed(() => route.path === "/");
 
-const headerClass = computed(() => {
-  if (isScrolled.value) {
-    const scrolled =
-      "border-b border-gray-default/80 bg-white/95 shadow-[0_4px_20px_rgba(15,23,42,0.06)] backdrop-blur-md";
-    return isHome.value ? `${scrolled} bg-none` : scrolled;
-  }
-  if (isHome.value) {
-    return "border-b border-brand-border bg-[linear-gradient(91.84deg,var(--color-brand-gradient-from)_0%,var(--color-brand-gradient-to)_145.63%)]";
-  }
-  return "border-b border-transparent bg-transparent max-md:border-b-2 max-md:border-gray-default";
-});
+const headerClass =
+  "border-b border-brand-border bg-[linear-gradient(91.84deg,var(--color-brand-gradient-from)_0%,var(--color-brand-gradient-to)_145.63%)]";
 
-const authButtonClass = computed(() => {
-  if (!isHome.value) return "btn btn-primary";
-  const shape = "btn bg-white text-brand-secondary";
-  return isScrolled.value
-    ? `${shape} border-2 border-brand-secondary`
-    : `${shape} border-none`;
-});
+const authButtonClass = "btn bg-white text-brand-secondary border-none";
 
 const canAccessDashboard = computed(
   () => isAuthenticated.value && resolvePrimaryRole(user.value) !== null,
@@ -256,19 +214,6 @@ function setBodyScrollLock(lock: boolean) {
   document.body.style.overflow = lock ? "hidden" : "";
 }
 
-function getScrollTop() {
-  if (!import.meta.client) return 0;
-  return Math.max(
-    window.scrollY || 0,
-    document.documentElement.scrollTop || 0,
-    document.body.scrollTop || 0,
-  );
-}
-
-function updateScrolledState() {
-  isScrolled.value = getScrollTop() > SCROLL_THRESHOLD;
-}
-
 watch(isDrawerOpen, (open) => {
   setBodyScrollLock(open);
 });
@@ -277,23 +222,8 @@ watch(
   () => route.fullPath,
   () => {
     closeDrawer();
-    nextTick(updateScrolledState);
   },
 );
-
-onMounted(() => {
-  nextTick(updateScrolledState);
-  window.addEventListener("scroll", updateScrolledState, { passive: true });
-  document.addEventListener("scroll", updateScrolledState, {
-    passive: true,
-    capture: true,
-  });
-});
-
-onBeforeUnmount(() => {
-  window.removeEventListener("scroll", updateScrolledState);
-  document.removeEventListener("scroll", updateScrolledState, true);
-});
 
 onUnmounted(() => {
   setBodyScrollLock(false);
