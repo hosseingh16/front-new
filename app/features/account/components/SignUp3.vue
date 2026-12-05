@@ -1,58 +1,62 @@
 <template>
-  <DaisyCard class="w-full min-[1052px]:w-263">
-    <div class="flex items-center">
-      <AuthBackButton v-if="!forced" @click="goBack" />
-      <span v-else class="hidden min-[560px]:block w-6 shrink-0" />
-      <img src="/images/3-3.png" width="54" class="ms-auto min-[560px]:hidden" />
-      <span class="hidden min-[560px]:block w-6 shrink-0" />
-    </div>
+  <DaisyCard class="auth-card w-full max-w-[1052px]">
+    <AuthBrand to="/" />
 
-    <p class="mt-3 text-xl font-yb-bold">نوع درخواست جدید:</p>
+    <div class="flex w-full flex-col gap-3">
+      <div class="flex items-center">
+        <AuthBackButton v-if="!forced" @click="goBack" />
+        <span v-else class="hidden min-[560px]:block w-6 shrink-0" />
+        <img src="/images/3-3.png" width="54" class="ms-auto min-[560px]:hidden" />
+        <span class="hidden min-[560px]:block w-6 shrink-0" />
+      </div>
 
-    <div class="grid grid-cols-1 min-[1052px]:grid-cols-3 gap-4 mt-3">
-      <div
-        v-for="item in items"
-        :key="item.id"
-        class="border border-gray-default hover:border-primary-500 rounded-2xl py-4 min-[1052px]:p-6 flex h-full flex-row min-[1052px]:flex-col items-center group cursor-pointer"
-        :class="{ 'pointer-events-none opacity-60': pendingId !== null }"
-        @click="onSelect(item)"
-      >
-        <NuxtImg
-          :src="`/images/${item.image}`"
-          class="w-32 h-32 min-[1052px]:w-50 min-[1052px]:h-50 shrink-0"
-        />
-        <div class="flex min-w-0 flex-1 flex-col min-[1052px]:w-full min-[1052px]:text-center px-5">
-          <p class="min-[1052px]:-mt-10 text-lg sm:text-xl font-yb-bold">
-            {{ item.title }}
-          </p>
-          <p class="my-2 leading-7 max-[1052px]:text-sm">
-            {{ item.description }}
-          </p>
-          <button
-            type="button"
-            class="request-type-btn btn btn-soft group-hover:btn-primary mt-auto inline-flex h-10 items-center justify-center gap-1"
-            :disabled="pendingId !== null"
-            @click.stop="onSelect(item)"
-          >
-            <span
-              v-if="pendingId === item.id"
-              class="loading loading-spinner loading-sm"
-            />
-            <template v-else>
-              <Icon
-                v-if="item.icon.includes(':')"
-                :name="item.icon"
-                size="24"
-                class="size-6 shrink-0 text-inherit"
-              />
+      <h1 class="auth-title">نوع درخواست جدید:</h1>
+
+      <div class="grid grid-cols-1 gap-4 min-[1052px]:grid-cols-3">
+        <div
+          v-for="item in items"
+          :key="item.id"
+          class="auth-choice flex h-full cursor-pointer flex-row items-center py-4 min-[1052px]:flex-col min-[1052px]:p-6"
+          :class="{ 'pointer-events-none opacity-60': pendingId !== null }"
+          @click="onSelect(item)"
+        >
+          <NuxtImg
+            :src="`/images/${item.image}`"
+            class="h-32 w-32 shrink-0 min-[1052px]:h-50 min-[1052px]:w-50"
+          />
+          <div class="flex min-w-0 flex-1 flex-col px-5 min-[1052px]:w-full min-[1052px]:text-center">
+            <p class="font-yb-bold text-lg text-brand-text sm:text-xl min-[1052px]:-mt-10">
+              {{ item.title }}
+            </p>
+            <p class="my-2 leading-7 text-brand-text-tertiary max-[1052px]:text-sm">
+              {{ item.description }}
+            </p>
+            <button
+              type="button"
+              class="auth-choice-btn btn mt-auto inline-flex h-10 items-center justify-center gap-1"
+              :disabled="pendingId !== null"
+              @click.stop="onSelect(item)"
+            >
               <span
-                v-else
-                :class="`icon-${item.icon}`"
-                class="text-2xl leading-none"
-              ></span>
-              <span>{{ item.buttonText }}</span>
-            </template>
-          </button>
+                v-if="pendingId === item.id"
+                class="loading loading-spinner loading-sm"
+              />
+              <template v-else>
+                <Icon
+                  v-if="item.icon.includes(':')"
+                  :name="item.icon"
+                  size="24"
+                  class="size-6 shrink-0 text-inherit"
+                />
+                <span
+                  v-else
+                  :class="`icon-${item.icon}`"
+                  class="text-2xl leading-none text-inherit"
+                ></span>
+                <span>{{ item.buttonText }}</span>
+              </template>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -61,6 +65,7 @@
 
 <script setup lang="ts">
 import AuthBackButton from "~/features/account/components/AuthBackButton.vue";
+import AuthBrand from "~/features/account/components/AuthBrand.vue";
 import type { AccountRole, DirectionT } from "../types";
 import { paths } from "~/routes";
 import {

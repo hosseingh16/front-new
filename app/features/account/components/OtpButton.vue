@@ -3,16 +3,16 @@
     <div v-if="showResendButton" class="flex items-center">
       <button
         type="button"
-        class="btn btn-info btn-soft text-primary-500 h-8"
+        class="auth-text-btn btn h-8"
         @click="resendCode"
       >
-        <Icon name="svg:refresh" />
+        <Icon name="lucide:refresh-cw" class="text-current" />
         <span class="mr-1 text-sm">ارسال مجدد کد</span>
       </button>
     </div>
     <div
       v-else-if="showResendCountdown"
-      class="text-xs text-[#4A4A4A]"
+      class="auth-note"
       aria-live="polite"
     >
       ارسال مجدد کد تا {{ formatted }}
@@ -21,16 +21,16 @@
     <button
       v-if="showVoiceButton"
       type="button"
-      class="btn btn-ghost h-8 px-2"
+      class="auth-text-btn btn h-8 px-2"
       :class="
         isVoiceInactive
-          ? 'cursor-not-allowed text-text-passive opacity-60'
-          : 'text-primary-500'
+          ? 'cursor-not-allowed'
+          : ''
       "
       :disabled="isVoiceInactive"
       @click="emit('voice')"
     >
-      <Icon name="svg:mobile" :class="isVoiceInactive ? 'opacity-50' : 'opacity-70'" />
+      <Icon name="lucide:phone" class="text-current" />
       <span class="mr-1 text-sm">{{ voiceLabel }}</span>
     </button>
   </div>

@@ -23,7 +23,7 @@
         :autocomplete="index === 0 ? 'one-time-code' : 'off'"
         :name="index === 0 ? 'one-time-code' : undefined"
         :maxlength="index === 0 ? otpLength : 1"
-        class="otp-digit input w-12 h-12 border-gray-default text-gray-700 select-none text-2xl font-semibold leading-none outline-none focus:outline-none focus:shadow-none"
+        class="otp-digit input h-12 w-12 select-none text-2xl font-semibold leading-none outline-none focus:outline-none focus:shadow-none"
         :aria-label="`رقم ${index + 1}`"
         :value="model[index] ?? ''"
         @keydown="onKeydown($event, index)"
@@ -325,18 +325,20 @@ onUnmounted(() => {
   font-size: 1.5rem;
   padding: 0.5rem;
   text-align: center;
-  border-radius: 0.5rem;
-  color: var(--color-gray-700);
+  border: 1px solid var(--color-brand-border);
+  border-radius: var(--radius-brand-lg);
+  color: var(--color-brand-text);
   user-select: none;
   -webkit-user-select: none;
   caret-color: transparent;
 }
 .otp-digit:focus,
 .otp-digit:focus-within {
-  outline: none;
+  border-color: var(--color-brand-primary-focus);
+  outline: 2px solid var(--color-brand-primary-focus);
+  outline-offset: 1px;
   box-shadow: none;
   isolation: auto;
-  --input-color: var(--color-gray-default, var(--color-gray-300));
 }
 .otp-digit::selection {
   background: transparent;
@@ -349,7 +351,7 @@ onUnmounted(() => {
   width: 1.5px;
   height: 1rem;
   border-radius: 1px;
-  background: var(--color-gray-700);
+  background: var(--color-brand-primary);
   transform: translate(-50%, -50%);
   opacity: 0;
   pointer-events: none;

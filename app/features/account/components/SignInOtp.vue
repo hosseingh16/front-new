@@ -1,8 +1,8 @@
 <template>
   <div>
-    <p class="mt-1.5 text-xs text-gray">
+    <p class="auth-help">
       کد تایید برای شماره
-      <span>{{ mobile || '—' }}</span>
+      <span class="text-brand-text">{{ mobile || '—' }}</span>
       پیامک شد
     </p>
 

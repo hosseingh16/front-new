@@ -1,55 +1,60 @@
 <template>
-  <DaisyCard class="w-full min-[560px]:w-140">
-    <div class="flex items-center">
-      <AuthBackButton @click="goBack" />
-      <img
-        v-if="needsRegistration"
-        src="/images/1-3.png"
-        width="54"
-        class="ms-auto min-[560px]:hidden"
+  <DaisyCard class="auth-card w-full 600:w-[560px]">
+    <AuthBrand to="/" />
+
+    <div class="flex w-full flex-col gap-3">
+      <div class="flex items-center">
+        <AuthBackButton @click="goBack" />
+        <img
+          v-if="needsRegistration"
+          src="/images/1-3.png"
+          width="54"
+          class="ms-auto min-[560px]:hidden"
+        />
+        <span
+          v-if="needsRegistration"
+          class="hidden min-[560px]:block w-6 shrink-0"
+        />
+      </div>
+
+      <h1 class="auth-title">احراز هویت</h1>
+
+      <p class="auth-help">
+        کد تایید برای شماره
+        <span class="text-brand-text">{{ displayMobile }}</span>
+        پیامک شد
+      </p>
+      <OtpButton
+        :loading
+        :voice-disabled="voiceSent"
+        @resend="onResend"
+        @voice="onVoice"
       />
-      <span
-        v-if="needsRegistration"
-        class="hidden min-[560px]:block w-6 shrink-0"
-      />
+
+      <form @submit.prevent="onSubmit">
+        <OtpInput v-model="model" @complete="onSubmit" />
+
+        <button
+          type="submit"
+          class="auth-submit btn mt-3 flex h-10 w-full items-center justify-center gap-brand-2xs"
+          :class="!buttonEnabled || loading ? 'btn-disabled' : 'auth-submit-ready'"
+          :disabled="!buttonEnabled || loading"
+        >
+          <span v-if="loading" class="loading loading-spinner loading-sm" />
+          <template v-else>
+            <Icon v-if="!buttonEnabled" name="svg:user-plus" size="24" />
+            <Icon v-else name="svg:user-plus-white" size="24" />
+          </template>
+          <span>{{ loading ? "در حال تایید..." : "ادامه" }}</span>
+        </button>
+      </form>
     </div>
-
-    <p class="mt-6 text-xl font-yb-bold">احراز هویت</p>
-
-    <p class="mt-1.5 text-xs text-gray">
-      کد تایید برای شماره
-      <span>{{ displayMobile }}</span>
-      پیامک شد
-    </p>
-    <OtpButton
-      :loading
-      :voice-disabled="voiceSent"
-      @resend="onResend"
-      @voice="onVoice"
-    />
-
-    <form class="mt-3" @submit.prevent="onSubmit">
-      <OtpInput v-model="model" @complete="onSubmit" />
-
-      <button
-        type="submit"
-        class="mt-3 w-full btn flex justify-center gap-2 h-10 max-sm:w-full"
-        :class="!buttonEnabled || loading ? 'btn-disabled' : 'btn-primary'"
-        :disabled="!buttonEnabled || loading"
-      >
-        <span v-if="loading" class="loading loading-spinner loading-sm" />
-        <template v-else>
-          <Icon v-if="!buttonEnabled" name="svg:user-plus" size="24" />
-          <Icon v-else name="svg:user-plus-white" size="24" />
-        </template>
-        <span>{{ loading ? "در حال تایید..." : "ادامه" }}</span>
-      </button>
-    </form>
   </DaisyCard>
 </template>
 
 <script setup lang="ts">
 import AuthBackButton from "~/features/account/components/AuthBackButton.vue";
+import AuthBrand from "~/features/account/components/AuthBrand.vue";
 import OtpButton from "~/features/account/components/OtpButton.vue";
 import OtpInput from "~/features/account/components/OtpInput.vue";
 import type { DirectionT } from "../types";

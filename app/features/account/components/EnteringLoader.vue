@@ -7,11 +7,11 @@
   >
     <div class="relative flex h-20 w-20 items-center justify-center">
       <span
-        class="entering-loader__glow absolute inset-0 rounded-full bg-primary-100/60"
+        class="entering-loader__glow absolute inset-0 rounded-full bg-brand-primary-16"
         aria-hidden="true"
       />
       <span
-        class="entering-loader__pulse absolute inset-1 rounded-full border border-primary-200/80"
+        class="entering-loader__pulse absolute inset-1 rounded-full border border-brand-primary/30"
         aria-hidden="true"
       />
 
@@ -27,7 +27,7 @@
           r="38"
           stroke="currentColor"
           stroke-width="3"
-          class="text-primary-100"
+          class="text-brand-primary-16"
         />
         <circle
           cx="44"
@@ -36,14 +36,16 @@
           stroke="currentColor"
           stroke-width="3"
           stroke-linecap="round"
-          class="text-primary-500 entering-loader__arc"
+          class="text-brand-primary entering-loader__arc"
         />
       </svg>
 
-      <NuxtImg
-        src="/images/logo.png"
+      <img
+        src="/images/auth/logo-mark.svg"
+        width="40"
+        height="48"
         alt=""
-        class="entering-loader__logo relative h-11 w-11"
+        class="entering-loader__logo relative"
       />
     </div>
 
@@ -51,7 +53,7 @@
       <span
         v-for="index in 3"
         :key="index"
-        class="entering-loader__dot size-2 rounded-full bg-primary-500"
+        class="entering-loader__dot size-2 rounded-full bg-brand-primary"
         :style="{ animationDelay: `${(index - 1) * 0.16}s` }"
       />
     </div>

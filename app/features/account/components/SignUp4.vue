@@ -1,57 +1,67 @@
 <template>
-  <DaisyCard class="w-full min-[1052px]:w-263">
-    <div class="flex items-center">
-      <AuthBackButton @click="goBack" />
-      <img
-        src="/images/3-3.png"
-        width="54"
-        class="ms-auto min-[560px]:hidden"
-      />
-      <span class="hidden min-[560px]:block w-6 shrink-0" />
-    </div>
+  <DaisyCard class="auth-card w-full max-w-[1052px]">
+    <AuthBrand to="/" />
 
-    <p class="mt-3 text-xl font-yb-bold">نوع آگهی:</p>
-    <div class="flex gap-1 items-center mt-2">
-      <Icon name="svg:hint" />
-      <span class="text-sm text-text-passive"
-        >برای ایجاد آگهی، باید سازمان یا نماینده سازمان باشید.</span
-      >
-    </div>
-
-    <div class="grid grid-cols-1 min-[1052px]:grid-cols-3 gap-4 mt-3">
-      <div
-        v-for="item in items"
-        :key="item.employmentType"
-        class="border border-gray-default hover:border-primary-500 rounded-2xl px-1 py-4 min-[1052px]:p-6 flex flex-row min-[1052px]:flex-col items-center group cursor-pointer"
-        :class="{ 'pointer-events-none opacity-60': pendingType !== null }"
-        @click="goCreate(item.employmentType)"
-      >
-        <NuxtImg
-          :src="`/images/${item.image}`"
-          class="w-32 h-32 min-[1052px]:w-50 min-[1052px]:h-50"
+    <div class="flex w-full flex-col gap-3">
+      <div class="flex items-center">
+        <AuthBackButton @click="goBack" />
+        <img
+          src="/images/3-3.png"
+          width="54"
+          class="ms-auto min-[560px]:hidden"
         />
-        <div class="min-[1052px]:text-center">
-          <p class="min-[1052px]:-mt-10 text-lg sm:text-xl font-yb-bold">
-            {{ item.title }}
-          </p>
-          <p class="my-2 leading-7 max-[1052px]:text-sm">
-            {{ item.description }}
-          </p>
-          <button
-            type="button"
-            class="btn btn-soft group-hover:btn-primary inline-flex h-10 items-center justify-center gap-1"
-            :disabled="pendingType !== null"
-            @click.stop="goCreate(item.employmentType)"
-          >
-            <span
-              v-if="pendingType === item.employmentType"
-              class="loading loading-spinner loading-sm"
-            />
-            <template v-else>
-              <span :class="`icon-${item.icon}`" class="text-2xl"></span>
-              <span class="max-[450px]:text-xs">{{ item.buttonText }}</span>
-            </template>
-          </button>
+        <span class="hidden min-[560px]:block w-6 shrink-0" />
+      </div>
+
+      <h1 class="auth-title">نوع آگهی:</h1>
+      <div class="flex items-center gap-1">
+        <img
+          src="/images/auth/icon-hint.svg"
+          width="20"
+          height="20"
+          alt=""
+          class="shrink-0"
+        />
+        <span class="auth-note"
+          >برای ایجاد آگهی، باید سازمان یا نماینده سازمان باشید.</span
+        >
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 min-[1052px]:grid-cols-3">
+        <div
+          v-for="item in items"
+          :key="item.employmentType"
+          class="auth-choice flex cursor-pointer flex-row items-center px-1 py-4 min-[1052px]:flex-col min-[1052px]:p-6"
+          :class="{ 'pointer-events-none opacity-60': pendingType !== null }"
+          @click="goCreate(item.employmentType)"
+        >
+          <NuxtImg
+            :src="`/images/${item.image}`"
+            class="h-32 w-32 min-[1052px]:h-50 min-[1052px]:w-50"
+          />
+          <div class="min-[1052px]:text-center">
+            <p class="font-yb-bold text-lg text-brand-text sm:text-xl min-[1052px]:-mt-10">
+              {{ item.title }}
+            </p>
+            <p class="my-2 leading-7 text-brand-text-tertiary max-[1052px]:text-sm">
+              {{ item.description }}
+            </p>
+            <button
+              type="button"
+              class="auth-choice-btn btn inline-flex h-10 items-center justify-center gap-1"
+              :disabled="pendingType !== null"
+              @click.stop="goCreate(item.employmentType)"
+            >
+              <span
+                v-if="pendingType === item.employmentType"
+                class="loading loading-spinner loading-sm"
+              />
+              <template v-else>
+                <span :class="`icon-${item.icon}`" class="text-2xl text-inherit"></span>
+                <span class="max-[450px]:text-xs">{{ item.buttonText }}</span>
+              </template>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -60,6 +70,7 @@
 
 <script setup lang="ts">
 import AuthBackButton from "~/features/account/components/AuthBackButton.vue";
+import AuthBrand from "~/features/account/components/AuthBrand.vue";
 import type { DirectionT } from "../types";
 import { buildEnteringRoute } from "~/utils/entering-route";
 import { paths } from "~/routes";

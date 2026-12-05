@@ -1,54 +1,70 @@
 <template>
   <dialog ref="dialogRef" class="modal" @click="onBackdropClick">
-    <div class="modal-box w-full max-w-105 rounded-2xl p-6">
-      <div class="flex items-start justify-between gap-3">
-        <h2 class="font-yb-bold text-base leading-7 text-text-primay">
+    <div class="auth-ui modal-box w-full max-w-105 rounded-brand-2xl bg-surface-card p-6">
+      <AuthBrand />
+
+      <div class="mt-4 flex items-start justify-between gap-3">
+        <h2 class="font-yb-bold text-base leading-[1.7] text-brand-text">
           {{ stepTitle }}
         </h2>
         <button
           type="button"
-          class="shrink-0 cursor-pointer text-text-passive"
+          class="shrink-0 cursor-pointer text-brand-text-tertiary hover:text-brand-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
           aria-label="بستن"
           @click="closeModal"
         >
-          <icons-close color="#667085" class="h-7 w-7" />
+          <icons-close color="#484848" class="h-7 w-7" />
         </button>
       </div>
 
       <!-- Step 1: phone -->
       <form v-if="step === 'phone'" class="mt-4" @submit="onSubmitPhone">
-        <p class="mb-2 text-sm font-normal text-gray-400">
+        <p class="auth-help mb-2">
           لطفا شماره موبایل خود را وارد کنید
         </p>
-        <m-form-input
-          name="mobile"
-          placeholder="شماره تلفن همراه را وارد کنید"
-          english-digits
-        >
-          <template #prefix>
-            <Icon name="svg:mobile" />
-          </template>
-        </m-form-input>
+        <div class="auth-field">
+          <m-form-input
+            name="mobile"
+            placeholder="شماره تلفن همراه را وارد کنید"
+            english-digits
+          >
+            <template #prefix>
+              <img
+                src="/images/auth/icon-smartphone.svg"
+                width="24"
+                height="24"
+                alt=""
+              />
+            </template>
+          </m-form-input>
+        </div>
 
         <button
           type="submit"
-          class="btn mt-3 flex h-11 w-full justify-center gap-2"
-          :class="phoneValid && !authLoading ? 'btn-primary' : 'btn-disabled'"
+          class="auth-submit btn mt-3 flex h-10 w-full items-center justify-center gap-brand-2xs"
+          :class="phoneValid && !authLoading ? 'auth-submit-ready' : 'btn-disabled'"
           :disabled="!phoneValid || authLoading"
         >
           <span v-if="authLoading" class="loading loading-spinner loading-sm" />
-          <Icon v-else name="svg:user-1" size="24" />
+          <img
+            v-else
+            src="/images/auth/icon-user.svg"
+            width="24"
+            height="24"
+            alt=""
+            class="auth-user-icon"
+          />
           <span>ورود یا ثبت نام</span>
         </button>
       </form>
 
       <!-- Step 2: OTP -->
       <div v-else class="mt-4">
-        <p class="text-xs text-gray">
+        <p class="auth-help">
           کد تایید برای شماره
           <button
             type="button"
-            class="text-primary-500 underline underline-offset-4"
+            class="auth-link underline underline-offset-4"
             @click="goBackToPhone"
           >
             {{ displayMobile }}
@@ -63,49 +79,41 @@
             <button
               v-if="showResendButton"
               type="button"
-              class="btn btn-info btn-soft h-8 gap-1 px-3 text-primary-500"
+              class="auth-text-btn btn h-8 gap-1 px-3"
               @click="onResend"
             >
-              <Icon name="svg:refresh" />
+              <Icon name="lucide:refresh-cw" class="text-current" />
               <span class="text-sm">ارسال مجدد کد</span>
             </button>
             <div
               v-else-if="showResendCountdown"
-              class="inline-flex min-h-8 items-center gap-1 rounded-lg bg-[rgba(227,243,255,1)] px-3 py-1 text-sm leading-6 text-primary-500"
+              class="inline-flex min-h-8 items-center gap-1 rounded-brand-lg bg-brand-primary-8 px-3 py-1 text-sm leading-6 text-brand-primary"
               aria-live="polite"
             >
-              <Icon name="svg:refresh" class="shrink-0" />
+              <Icon name="lucide:refresh-cw" class="shrink-0 text-current" />
               <span>ارسال مجدد تا {{ persianRemaining }} ثانیه دیگر</span>
             </div>
 
             <button
               type="button"
-              class="btn btn-ghost h-8 px-2"
-              :class="
-                isVoiceInactive
-                  ? 'cursor-not-allowed text-text-passive opacity-60'
-                  : 'text-primary-500'
-              "
+              class="auth-text-btn btn h-8 px-2"
               :disabled="isVoiceInactive"
               @click="onVoice"
             >
-              <Icon
-                name="svg:mobile"
-                :class="isVoiceInactive ? 'opacity-50' : 'opacity-70'"
-              />
+              <Icon name="lucide:phone" class="text-current" />
               <span class="text-sm">{{ voiceLabel }}</span>
             </button>
           </div>
 
           <button
             type="submit"
-            class="btn mt-3 flex h-11 w-full justify-center gap-2"
-            :class="otpReady && !busy ? 'btn-primary' : 'btn-disabled'"
+            class="auth-submit btn mt-3 flex h-10 w-full items-center justify-center gap-brand-2xs"
+            :class="otpReady && !busy ? 'auth-submit-ready' : 'btn-disabled'"
             :disabled="!otpReady || busy"
           >
             <span v-if="busy" class="loading loading-spinner loading-sm" />
             <template v-else>
-              <Icon v-if="!otpReady" name="svg:user-1" size="24" />
+              <Icon v-if="!otpReady" name="svg:user-plus" size="24" />
               <Icon v-else name="svg:user-plus-white" size="24" />
             </template>
             <span>ورود یا ثبت نام</span>
@@ -120,6 +128,7 @@
 import { useForm } from "vee-validate";
 import * as Yup from "yup";
 import OtpInput from "~/features/account/components/OtpInput.vue";
+import AuthBrand from "~/features/account/components/AuthBrand.vue";
 import { toPersianDigits } from "~/composables/useCountUp";
 import {
   createEmptyOtpDigits,
@@ -362,3 +371,5 @@ defineExpose({
   closeModal,
 });
 </script>
+
+<style src="~/features/account/auth-ui.css"></style>

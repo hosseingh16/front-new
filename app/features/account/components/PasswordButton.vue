@@ -1,11 +1,11 @@
 <template>
   <button
     type="button"
-    class="btn btn-ghost h-10 flex items-center gap-1"
+    class="auth-text-btn btn flex h-10 items-center gap-1"
     @click="changeMode"
   >
-    <Icon name="svg:lock-blue" />
-    <span class="text-primary-500">{{
+    <Icon name="lucide:lock" class="text-current" />
+    <span>{{
       mode === 'otp' ? 'رمز ثابت' : 'رمز یک بار مصرف'
     }}</span>
   </button>

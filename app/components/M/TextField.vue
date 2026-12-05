@@ -44,10 +44,12 @@
       <input
         v-if="!multiline"
         v-model="model"
+        :id="name"
         :name="name"
         :type="type"
         :placeholder="placeholder"
         :autocomplete="autocomplete"
+        :inputmode="inputmode"
         autofocus
         class="pr-0 placeholder:text-gray-default w-full"
       />
@@ -93,6 +95,7 @@ const props = withDefaults(
     multiline?: boolean;
     clearable?: boolean;
     autocomplete?: string;
+    inputmode?: "text" | "tel" | "numeric" | "decimal" | "email" | "search" | "url" | "none";
   }>(),
   { hint: () => [] },
 );

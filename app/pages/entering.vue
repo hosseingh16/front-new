@@ -2,14 +2,14 @@
   <div class="flex w-full flex-col items-center gap-5 px-4 min-[560px]:w-140">
     <EnteringLoader v-if="!error" />
 
-    <p class="text-center font-yb-bold text-xl">{{ message }}</p>
+    <p class="text-center font-yb-bold text-xl text-brand-text">{{ message }}</p>
 
     <div v-if="error" class="space-y-4 text-center">
       <p class="text-sm text-error">{{ error }}</p>
-      <p class="text-sm text-text-tertiary">{{ supportContactHint() }}</p>
+      <p class="auth-note">{{ supportContactHint() }}</p>
       <button
         type="button"
-        class="btn btn-primary h-10"
+        class="auth-submit auth-submit-ready btn h-10"
         :disabled="resetting"
         @click="clearSessionAndGoToLogin({ notify: false })"
       >

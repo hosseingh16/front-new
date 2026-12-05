@@ -1,70 +1,76 @@
 <template>
-  <DaisyCard class="w-full min-[560px]:w-140">
-    <div class="flex items-center">
-      <AuthBackButton
-        v-if="!inline"
-        label="بازگشت به ابتدا"
-        @click="goBack"
-      />
-      <span v-else class="hidden min-[560px]:block w-6 shrink-0" />
-      <img
-        :src="`/images/2-3.png`"
-        width="54"
-        class="ms-auto min-[560px]:hidden"
-      />
-      <span class="hidden min-[560px]:block w-6 shrink-0" />
-    </div>
+  <DaisyCard class="auth-card w-full 600:w-[560px]">
+    <AuthBrand to="/" />
 
-    <p class="mt-3 text-xl font-yb-bold">تکمیل حساب کاربری</p>
-
-    <form autocomplete="off" @submit="onSubmit">
-      <div class="mt-3">
-        <m-form-input
-          name="fullName"
-          label="نام کامل:"
-          placeholder="نام کامل خود را وارد کنید"
-          required
-        ></m-form-input>
-        <m-form-input
-          name="password"
-          label="رمز عبور: (اختیاری)"
-          placeholder="حداقل ۶ کاراکتر"
-          class="mt-3"
-          :type="showPass ? 'text' : 'password'"
-          autocomplete="new-password"
-          english-digits
-        >
-          <template #prefix><Icon name="svg:lock" size="24" /></template>
-          <template #suffix>
-            <Icon
-              :name="showPass ? 'lucide:eye-off' : 'lucide:eye'"
-              size="24"
-              class="cursor-pointer text-gray"
-              @click="showPass = !showPass"
-            />
-          </template>
-        </m-form-input>
+    <div class="flex w-full flex-col gap-3">
+      <div class="flex items-center">
+        <AuthBackButton
+          v-if="!inline"
+          label="بازگشت به ابتدا"
+          @click="goBack"
+        />
+        <span v-else class="hidden min-[560px]:block w-6 shrink-0" />
+        <img
+          :src="`/images/2-3.png`"
+          width="54"
+          class="ms-auto min-[560px]:hidden"
+        />
+        <span class="hidden min-[560px]:block w-6 shrink-0" />
       </div>
 
-      <button
-        class="mt-3 w-full btn flex justify-center gap-2 h-10 max-sm:w-full"
-        :class="!buttonEnabled || loading ? 'btn-disabled' : 'btn-primary'"
-        type="submit"
-        :disabled="!buttonEnabled || loading"
-      >
-        <span v-if="loading" class="loading loading-spinner loading-sm" />
-        <template v-else>
-          <Icon v-if="!buttonEnabled" name="svg:user-plus" size="24" />
-          <Icon v-else name="svg:user-plus-white" size="24" />
-        </template>
-        <span>ثبت‌نام</span>
-      </button>
-    </form>
+      <h1 class="auth-title">تکمیل حساب کاربری</h1>
+
+      <form autocomplete="off" @submit="onSubmit">
+        <div class="auth-field">
+          <m-form-input
+            name="fullName"
+            label="نام کامل:"
+            placeholder="نام کامل خود را وارد کنید"
+            required
+          ></m-form-input>
+        </div>
+        <div class="auth-field mt-3">
+          <m-form-input
+            name="password"
+            label="رمز عبور: (اختیاری)"
+            placeholder="حداقل ۶ کاراکتر"
+            :type="showPass ? 'text' : 'password'"
+            autocomplete="new-password"
+            english-digits
+          >
+            <template #prefix><Icon name="svg:lock" size="24" /></template>
+            <template #suffix>
+              <Icon
+                :name="showPass ? 'lucide:eye-off' : 'lucide:eye'"
+                size="24"
+                class="cursor-pointer text-brand-text-tertiary"
+                @click="showPass = !showPass"
+              />
+            </template>
+          </m-form-input>
+        </div>
+
+        <button
+          class="auth-submit btn mt-3 flex h-10 w-full items-center justify-center gap-brand-2xs"
+          :class="!buttonEnabled || loading ? 'btn-disabled' : 'auth-submit-ready'"
+          type="submit"
+          :disabled="!buttonEnabled || loading"
+        >
+          <span v-if="loading" class="loading loading-spinner loading-sm" />
+          <template v-else>
+            <Icon v-if="!buttonEnabled" name="svg:user-plus" size="24" />
+            <Icon v-else name="svg:user-plus-white" size="24" />
+          </template>
+          <span>ثبت‌نام</span>
+        </button>
+      </form>
+    </div>
   </DaisyCard>
 </template>
 
 <script setup lang="ts">
 import AuthBackButton from "~/features/account/components/AuthBackButton.vue";
+import AuthBrand from "~/features/account/components/AuthBrand.vue";
 import type { DirectionT } from "../types";
 import { useForm } from "vee-validate";
 import * as Yup from "yup";

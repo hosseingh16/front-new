@@ -1,7 +1,7 @@
 <template>
   <button
     type="button"
-    class="inline-flex cursor-pointer items-center gap-1.5 bg-transparent p-0 text-sm text-gray-500 transition-colors hover:text-gray-600"
+    class="inline-flex cursor-pointer items-center gap-1.5 bg-transparent p-0 text-sm text-brand-text-tertiary transition-colors hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
     @click="emit('click')"
   >
     <Icon

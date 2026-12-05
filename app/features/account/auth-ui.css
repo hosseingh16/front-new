@@ -1,0 +1,286 @@
+/* Auth-only visuals. Every selector stays under .auth-ui so public pages,
+   dashboards, and global DaisyUI buttons are left alone. */
+
+.auth-ui .auth-flow {
+  justify-content: safe center;
+}
+
+.auth-ui .auth-card.card {
+  border: none;
+  box-shadow: none;
+  border-radius: var(--radius-brand-2xl);
+  background-color: var(--color-surface-card);
+}
+
+.auth-ui .auth-card .card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding: 16px 24px;
+}
+
+.auth-ui .auth-card--fill {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: 100%;
+}
+
+.auth-ui .auth-card--fill .card-body {
+  flex: 1 1 auto;
+  justify-content: safe center;
+}
+
+.auth-ui .auth-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: var(--radius-brand-lg);
+  text-decoration: none;
+}
+
+.auth-ui .auth-brand:focus-visible {
+  outline: 2px solid var(--color-brand-primary-focus);
+  outline-offset: 4px;
+}
+
+.auth-ui .auth-brand-slot {
+  display: grid;
+  width: 34px;
+  height: 40px;
+  place-items: center;
+}
+
+.auth-ui .auth-brand-mark {
+  display: block;
+  max-width: none;
+  transform: scale(0.85);
+  transform-origin: center;
+}
+
+.auth-ui .auth-brand-name {
+  color: var(--color-brand-text);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.auth-ui .auth-brand-tagline {
+  color: var(--color-brand-text-tertiary);
+  font-size: var(--text-caption);
+  line-height: 1.7;
+}
+
+.auth-ui .auth-title {
+  width: 100%;
+  color: var(--color-brand-text);
+  font-family: var(--font-yb-bold), sans-serif;
+  font-size: 23px;
+  line-height: 1.7;
+  text-align: start;
+}
+
+.auth-ui .auth-help {
+  color: var(--color-brand-text-tertiary);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.auth-ui .auth-note {
+  color: var(--color-brand-text-passive);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.auth-ui .auth-link {
+  color: var(--color-brand-primary);
+  text-decoration: none;
+}
+
+.auth-ui .auth-link:hover {
+  color: var(--color-brand-primary-hover);
+}
+
+.auth-ui .auth-link:focus-visible,
+.auth-ui .auth-home-link:focus-visible {
+  outline: 2px solid var(--color-brand-primary-focus);
+  outline-offset: 2px;
+}
+
+.auth-ui .auth-home-link {
+  color: var(--color-brand-text-tertiary);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.auth-ui .auth-home-link:hover {
+  color: var(--color-brand-primary);
+}
+
+.auth-ui .auth-submit.btn {
+  height: 40px;
+  min-height: 40px;
+  gap: 4px;
+  border: none;
+  box-shadow: none;
+}
+
+.auth-ui .auth-submit-ready.btn {
+  --btn-bg: var(--color-brand-primary);
+  background-color: var(--color-brand-primary);
+  background-image: none;
+  color: #fff;
+}
+
+.auth-ui .auth-submit-ready.btn:hover {
+  --btn-bg: var(--color-brand-primary-hover);
+  background-color: var(--color-brand-primary-hover);
+}
+
+.auth-ui .auth-submit-ready.btn:active,
+.auth-ui .auth-submit-ready.btn:focus-visible {
+  --btn-bg: var(--color-brand-primary-focus);
+  background-color: var(--color-brand-primary-focus);
+}
+
+.auth-ui .auth-submit-ready .auth-user-icon {
+  filter: brightness(0) invert(1);
+}
+
+.auth-ui .auth-submit.btn:focus-visible {
+  outline: 2px solid var(--color-brand-primary-focus);
+  outline-offset: 2px;
+}
+
+.auth-ui .auth-text-btn.btn {
+  height: 32px;
+  min-height: 32px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-brand-primary);
+}
+
+.auth-ui .auth-text-btn.btn:hover:not(:disabled) {
+  background-color: var(--color-brand-primary-8);
+  color: var(--color-brand-primary-hover);
+}
+
+.auth-ui .auth-text-btn.btn:focus-visible {
+  outline: 2px solid var(--color-brand-primary-focus);
+  outline-offset: 2px;
+}
+
+.auth-ui .auth-text-btn.btn:disabled {
+  color: var(--color-brand-text-passive);
+  background: transparent;
+}
+
+.auth-ui .auth-field label.input {
+  height: 40px;
+  min-height: 40px;
+  gap: 4px;
+  border: 1px solid var(--color-brand-border);
+  border-radius: var(--radius-brand-lg);
+  background: var(--color-surface-card);
+  padding-inline: 8px;
+  padding-block: 0;
+  box-shadow: none;
+}
+
+.auth-ui .auth-field label.input:hover {
+  border-color: var(--color-brand-border);
+  outline: none;
+  box-shadow: none;
+}
+
+.auth-ui .auth-field label.input:focus-within {
+  border-color: var(--color-brand-primary-focus);
+  outline: 2px solid var(--color-brand-primary-focus);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+
+.auth-ui .auth-field input,
+.auth-ui .auth-field textarea {
+  padding: 0;
+  color: var(--color-brand-text);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.auth-ui .auth-field input::placeholder,
+.auth-ui .auth-field textarea::placeholder {
+  color: #c7c7c7;
+  font-size: 16px;
+}
+
+.auth-ui .auth-field > div > .flex p,
+.auth-ui .auth-field .text-base {
+  color: var(--color-brand-text-tertiary);
+  line-height: 1.7;
+}
+
+.auth-ui .auth-choice {
+  border: 1px solid var(--color-brand-border);
+  border-radius: var(--radius-brand-2xl);
+}
+
+.auth-ui .auth-choice:hover {
+  border-color: var(--color-brand-primary);
+}
+
+.auth-ui .auth-choice-btn.btn {
+  height: 40px;
+  min-height: 40px;
+  border: none;
+  background-color: var(--color-brand-gray-surface);
+  background-image: none;
+  box-shadow: none;
+  color: var(--color-brand-text-tertiary);
+}
+
+.auth-ui .auth-choice:hover .auth-choice-btn.btn:not(:disabled) {
+  --btn-bg: var(--color-brand-primary);
+  background-color: var(--color-brand-primary);
+  color: #fff;
+}
+
+.auth-ui .auth-choice-btn.btn:focus-visible {
+  outline: 2px solid var(--color-brand-primary-focus);
+  outline-offset: 2px;
+}
+
+.auth-ui .auth-choice-btn.btn:disabled {
+  cursor: not-allowed;
+}
+
+@media (min-width: 600px) {
+  .auth-ui .auth-card .card-body {
+    padding: 32px;
+  }
+
+  .auth-ui .auth-card--fill {
+    flex: none;
+    width: 560px;
+    max-width: 100%;
+  }
+
+  .auth-ui .auth-card--fill .card-body {
+    flex: none;
+    justify-content: flex-start;
+  }
+
+  .auth-ui .auth-brand-slot {
+    width: 40px;
+    height: 48px;
+  }
+
+  .auth-ui .auth-brand-mark {
+    transform: none;
+  }
+
+  .auth-ui .auth-title {
+    font-size: var(--text-h1);
+  }
+}

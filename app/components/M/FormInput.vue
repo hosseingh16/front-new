@@ -47,6 +47,7 @@ const props = withDefaults(
     hint?: string[];
     englishDigits?: boolean;
     autocomplete?: string;
+    inputmode?: "text" | "tel" | "numeric" | "decimal" | "email" | "search" | "url" | "none";
   }>(),
   { hint: () => [] },
 );

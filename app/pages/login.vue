@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="auth-flow flex w-full min-w-0 flex-1 flex-col items-center">
     <Transition
       :name="direction === 'forward' ? 'slide-next' : 'slide-prev'"
       mode="out-in"
@@ -52,10 +52,11 @@
       />
     </Transition>
     <NuxtLink
+      v-if="step !== 1"
       to="/"
-      class="flex justify-center items-center mt-3 cursor-pointer"
+      class="auth-home-link mt-3 flex cursor-pointer items-center justify-center"
     >
-      <span class="text-sm text-gray-500">بازگشت به صفحه اصلی</span>
+      <span>بازگشت به صفحه اصلی</span>
     </NuxtLink>
   </div>
 </template>
