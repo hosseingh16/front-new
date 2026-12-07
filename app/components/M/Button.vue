@@ -18,13 +18,21 @@
 <script setup lang="ts">
 import type { RouteLocationRaw } from 'vue-router'
 
-type ButtonVariant = 'default' | 'primary' | 'secondary-outline' | 'brand-primary'
+type ButtonVariant =
+  | 'default'
+  | 'primary'
+  | 'secondary-outline'
+  | 'brand-primary'
+  | 'cyan'
+  | 'primary-outline'
 
 const VARIANT_CLASS: Record<ButtonVariant, string | undefined> = {
   default: undefined,
   primary: 'btn-brand-primary',
   'brand-primary': 'btn-brand-primary',
   'secondary-outline': 'btn-brand-secondary-outline',
+  cyan: 'btn-brand-cyan',
+  'primary-outline': 'btn-brand-primary-outline',
 }
 
 const props = withDefaults(

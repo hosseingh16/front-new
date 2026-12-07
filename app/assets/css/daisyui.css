@@ -18,6 +18,7 @@
 /* Official Hihesab website buttons. Pair `.btn` with a variant utility.
    Buttons: <m-button variant="primary|secondary-outline">
    Links:   class="btn btn-brand-primary" | class="btn btn-brand-secondary-outline"
+            | class="btn btn-brand-cyan" | class="btn btn-brand-primary-outline"
    Future outline/ghost: add a VARIANT_CLASS entry in M/Button.vue and a utility below. */
 @utility btn-brand {
   --btn-noise: none;
@@ -87,6 +88,71 @@
   &[aria-disabled="true"] {
     --btn-brand-primary-from: var(--color-surface-100);
     --btn-brand-primary-to: var(--color-surface-100);
+  }
+}
+
+/* Solid cyan CTA. Hero pair in the resume-builder Figma frame.
+   Text stays navy so it stays readable on #0FAAE2. */
+@utility btn-brand-cyan {
+  --btn-bg: var(--color-brand-gradient-to);
+  --btn-border: transparent;
+
+  @apply btn-brand border-none bg-brand-gradient-to text-brand-secondary
+    focus-visible:outline-brand-primary;
+
+  background-color: var(--color-brand-gradient-to);
+  background-image: none;
+  transition:
+    background-color 0.2s linear,
+    filter 0.2s linear,
+    outline-color 0.2s linear;
+
+  &:hover:not(:disabled):not([aria-disabled="true"]) {
+    --btn-bg: var(--color-brand-primary-hover);
+    background-color: var(--color-brand-primary-hover);
+  }
+
+  &:active:not(:disabled):not([aria-disabled="true"]) {
+    filter: brightness(0.92);
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    --btn-bg: var(--color-surface-100);
+    background-color: var(--color-surface-100);
+  }
+}
+
+/* Cyan outline. Pairs with btn-brand-cyan on the resume-builder hero. */
+@utility btn-brand-primary-outline {
+  --btn-bg: transparent;
+  --btn-border: var(--color-brand-primary);
+
+  @apply btn-brand border border-solid border-brand-primary bg-transparent
+    text-brand-primary focus-visible:outline-brand-primary;
+
+  background-color: transparent;
+  background-image: none;
+  transition:
+    background-color 0.2s linear,
+    border-color 0.2s linear,
+    filter 0.2s linear,
+    outline-color 0.2s linear;
+
+  &:hover:not(:disabled):not([aria-disabled="true"]) {
+    --btn-bg: var(--color-brand-primary-8);
+    background-color: var(--color-brand-primary-8);
+  }
+
+  &:active:not(:disabled):not([aria-disabled="true"]) {
+    filter: brightness(0.96);
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    @apply border-surface-100 text-text-muted;
+    --btn-border: var(--color-surface-100);
+    --btn-bg: transparent;
   }
 }
 

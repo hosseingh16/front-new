@@ -1,682 +1,558 @@
 <template>
-  <div class="overflow-x-clip bg-surface-50 text-text-tertiary">
-    <!-- Hero + problem. Desktop positions match the 1536px Figma frame
-         (header is outside this page, so frame Y is shifted up by 72px). -->
-    <section class="relative">
+  <div class="overflow-x-clip bg-white text-brand-text">
+    <section class="bg-brand-gradient-from">
       <div
-        class="pointer-events-none absolute inset-x-0 top-0 h-[640px] bg-black 2xl:h-[795px]"
-        :style="heroStyle"
-      />
-
-      <div class="relative mx-auto w-full 2xl:h-[1104px] 2xl:max-w-[1536px]">
-        <!-- Below 1536: stacked -->
+        class="mx-auto flex w-full max-w-[1136px] flex-col gap-8 px-5 pb-12 pt-8 xl:flex-row xl:items-start xl:gap-7 xl:px-0 xl:pb-[50px] xl:pt-[50px]"
+      >
         <div
-          class="relative flex flex-col gap-10 px-5 pb-8 pt-10 sm:px-8 2xl:hidden"
-        >
-          <div class="flex flex-col items-start text-white">
-            <span
-              class="inline-flex h-8 items-center rounded-lg bg-accent-300 px-2 text-[13px] font-semibold text-accent-500"
-            >
-              رزومه‌ساز تخصصی برای حسابداران
-            </span>
-            <h1
-              class="mt-[18px] font-yb-bold text-[28px] leading-[1.7] sm:text-[36px] sm:leading-[61px]"
-            >
-              رزومه حسابداری بساز؛
-              <br />
-              تخصصت را دقیق به کارفرما نشان بده
-            </h1>
-            <p
-              class="mt-4 max-w-[620px] text-[16px] font-semibold leading-[31px] sm:text-[18px]"
-            >
-              مهارت‌ها، نرم‌افزارها و تجربه حسابداری‌ات را در یک رزومه تخصصی ثبت
-              کن و شانس دیده‌شدنت توسط کارفرما را بیشتر کن.
-            </p>
-            <div class="mt-8 flex flex-wrap gap-[9px]">
-              <IntentLink
-                to="/dashboard/cv"
-                role="job_seeker"
-                class="btn btn-success h-10 w-[179px] px-4"
-              >
-                رایگان رزومه بساز
-              </IntentLink>
-              <IntentLink
-                to="/dashboard/my-resume"
-                role="job_seeker"
-                class="btn h-10 w-[179px] border border-[#e8e8e8] bg-transparent px-4 text-accent-500 hover:bg-white/10"
-              >
-                نمونه رزومه ببینم
-              </IntentLink>
-            </div>
-          </div>
-          <img
-            :src="heroIllustration"
-            alt="نمونه رزومه حسابداری ساخته‌شده در های‌حساب"
-            class="mx-auto w-full max-w-[548px]"
-          />
-        </div>
-
-        <div
-          class="relative z-10 mx-5 rounded-t-[20px] bg-white px-5 pb-6 pt-6 sm:mx-8 2xl:absolute 2xl:left-[201px] 2xl:top-[677px] 2xl:mx-0 2xl:h-[373px] 2xl:w-[1129px] 2xl:px-0 2xl:pb-0 2xl:pt-[55px]"
-        >
-          <div class="mx-auto w-full max-w-[764px] text-center">
-            <h2
-              class="font-yb-bold text-[20px] leading-[47px] text-text-primary sm:text-[28px]"
-            >
-              رزومه‌های عمومی همه توانایی‌های یک حسابدار را نشان نمی‌دهند
-            </h2>
-            <p
-              class="mt-2 text-[16px] font-semibold leading-[31px] text-text-tertiary sm:text-[18px] xl:mt-[8px]"
-            >
-              برای یک موقعیت حسابداری، فقط عنوان شغلی و سابقه کار کافی نیست.
-              کارفرما می‌خواهد بداند با چه نرم‌افزارهایی کار کرده‌ای، در چه
-              حوزه‌هایی تجربه داری و سطح مهارتت در هر بخش چقدر است.
-            </p>
-          </div>
-
-          <div
-            class="absolute left-[960px] top-[-69px] hidden h-[144px] w-[151px] rounded-[29px] bg-[linear-gradient(180deg,#171a46_0%,#05060f_60%,#000_100%)] 2xl:block"
-          >
-            <img
-              :src="pdfBadge"
-              alt=""
-              class="absolute left-[42px] top-[22px] h-[94px] w-[88px]"
-            />
-          </div>
-        </div>
-
-        <img
-          :src="heroIllustration"
-          alt=""
-          class="pointer-events-none absolute left-[201px] top-[77px] z-[1] hidden h-[836px] w-[548px] max-w-none 2xl:block"
-        />
-
-        <div
-          class="absolute left-[762px] top-[105px] z-20 hidden w-[620px] flex-col items-end pt-2 text-white 2xl:flex"
+          class="flex w-full min-w-0 flex-col items-stretch text-start xl:w-[561px] xl:max-w-[561px] xl:shrink-0 xl:pt-[67px]"
         >
           <span
-            class="inline-flex h-8 items-center rounded-lg bg-accent-300 px-2 text-[13px] font-semibold text-accent-500"
+            class="inline-flex h-8 w-fit items-center self-start rounded-brand-xl bg-brand-primary-8 px-2 text-sm font-semibold leading-[1.7] text-brand-primary"
           >
-            رزومه‌ساز تخصصی برای حسابداران
+            ساخت رزومه در کمتر از ۵ دقیقه
           </span>
           <h1
-            class="mt-[16px] w-[550px] text-right font-yb-bold text-[36px] leading-[61px]"
+            class="mt-4 font-yb-extraBold text-[28px] leading-normal text-brand-gray-light sm:text-[34px]"
           >
-            رزومه حسابداری بساز؛
+            با رزومه‌ساز حسابداری رایگان،
             <br />
-            تخصصت را دقیق به کارفرما نشان بده
+            <span class="text-brand-primary">مهارت‌هایت</span>
+            را کامل نشان بده
           </h1>
           <p
-            class="mt-[16px] w-full text-right text-[18px] font-semibold leading-[31px]"
+            class="mt-2 max-w-[492px] self-start text-base font-semibold leading-[1.7] text-brand-gray-medium sm:text-lg"
           >
             مهارت‌ها، نرم‌افزارها و تجربه حسابداری‌ات را در یک رزومه تخصصی ثبت
             کن و شانس دیده‌شدنت توسط کارفرما را بیشتر کن.
           </p>
+          <div
+            class="mt-8 flex w-full flex-col gap-2 sm:flex-row sm:justify-start"
+          >
+            <IntentLink
+              to="/dashboard/cv"
+              role="job_seeker"
+              class="btn btn-brand-cyan w-full sm:w-[226px]"
+            >
+              ساخت رزومه
+            </IntentLink>
+            <IntentLink
+              to="/dashboard/my-resume"
+              role="job_seeker"
+              class="btn btn-brand-primary-outline w-full sm:w-[226px]"
+            >
+              مشاهده نمونه رزومه
+            </IntentLink>
+          </div>
+          <ul
+            class="mt-6 flex flex-col gap-4 sm:flex-row sm:justify-between sm:gap-6"
+          >
+            <li
+              v-for="item in highlights"
+              :key="item.title"
+              class="text-start sm:max-w-[198px]"
+            >
+              <p
+                class="text-lg font-semibold leading-[1.7] text-brand-gray-medium"
+              >
+                {{ item.title }}
+              </p>
+              <p
+                class="text-sm font-semibold leading-[1.7] text-brand-text-passive"
+              >
+                {{ item.body }}
+              </p>
+            </li>
+          </ul>
         </div>
 
-        <div
-          class="absolute left-[1015px] top-[404px] z-20 hidden w-[367px] items-center justify-between 2xl:flex"
-        >
-          <IntentLink
-            to="/dashboard/cv"
-            role="job_seeker"
-            class="btn btn-success h-10 w-[179px] px-4"
+        <img
+          :src="heroResume"
+          alt="نمونه رزومه حسابداری ساخته‌شده در های‌حساب"
+          width="1096"
+          height="1168"
+          class="mx-auto h-auto w-full min-w-0 max-w-[548px] xl:mx-0 xl:w-[548px] xl:max-w-[548px] xl:shrink-0"
+        />
+      </div>
+    </section>
+
+    <section class="bg-white px-5 py-6 xl:px-0">
+      <div
+        class="mx-auto flex w-full max-w-[1136px] flex-col items-center gap-6 rounded-brand-3xl bg-brand-primary-8 p-6"
+      >
+        <div class="flex flex-col items-center gap-3 text-center">
+          <span
+            class="inline-flex h-8 items-center rounded-brand-xl bg-brand-secondary-8 px-2 text-sm font-semibold leading-[1.7] text-brand-secondary"
           >
-            رایگان رزومه بساز
-          </IntentLink>
-          <IntentLink
-            to="/dashboard/my-resume"
-            role="job_seeker"
-            class="btn h-10 w-[179px] border border-[#e8e8e8] bg-transparent px-4 text-accent-500 hover:bg-white/10"
-          >
-            نمونه رزومه ببینم
-          </IntentLink>
+            رزومه ساز تخصصی
+          </span>
+          <div class="flex max-w-[764px] flex-col gap-2">
+            <h2
+              class="font-yb-bold text-2xl leading-[1.7] text-brand-secondary sm:text-[28px]"
+            >
+              چرا حسابدار به رزومه تخصصی نیاز دارد ؟
+            </h2>
+            <p
+              class="text-base font-normal leading-[1.7] text-brand-text-tertiary sm:text-lg"
+            >
+              با رزومه تخصصی می‌توانید توانایی‌ها و تجربه کاری خود را بهتر
+              معرفی کنید و شانس بیشتری برای دیده‌شدن توسط کارفرمایان داشته
+              باشید
+            </p>
+          </div>
         </div>
 
-        <div
-          class="relative z-20 mx-5 mt-4 grid gap-4 sm:mx-8 lg:grid-cols-3 lg:gap-[17px] 2xl:absolute 2xl:left-[200px] 2xl:top-[895px] 2xl:mx-0 2xl:mt-0 2xl:w-[1129px] 2xl:grid-cols-3"
-        >
-          <img
-            :src="squiggleWarning"
-            alt=""
-            class="pointer-events-none absolute left-[346px] top-[18px] z-10 hidden h-[56px] w-[52px] 2xl:block"
-          />
-          <img
-            :src="squiggle"
-            alt=""
-            class="pointer-events-none absolute left-[728px] top-[18px] z-10 hidden h-[56px] w-[52px] 2xl:block"
-          />
+        <div class="grid w-full grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
           <article
-            v-for="card in problemCards"
+            v-for="card in featureCards"
             :key="card.title"
-            class="flex h-auto flex-col rounded-[22px] border px-4 pb-[13px] pt-4 2xl:h-[209px] 2xl:w-[365px] 2xl:px-4 2xl:pb-0 2xl:pt-4"
-            :class="card.shellClass"
+            class="flex flex-col items-center gap-3 rounded-brand-2xl border-[3px] border-brand-primary-16 bg-brand-gray-light p-3 text-center"
           >
+            <span
+              class="flex size-20 items-center justify-center rounded-brand-2xl border border-brand-primary-focus bg-[#e6f8fc]"
+            >
+              <img :src="card.icon" alt="" width="50" height="50" />
+            </span>
             <h3
-              class="text-center font-yb-bold text-[16px] leading-[27px]"
-              :class="card.titleClass"
+              class="font-yb-bold text-[22px] leading-[1.7] text-[#1d1f4e] sm:text-[25px]"
             >
               {{ card.title }}
             </h3>
-            <div
-              class="mt-[13px] flex flex-1 items-center justify-center rounded-[22px] bg-white px-[21px] py-4 2xl:h-[140px] 2xl:w-[337px] 2xl:flex-none 2xl:px-[21.5px]"
+            <p
+              class="max-w-[265px] text-base font-semibold leading-[1.7] text-brand-text-secondary sm:text-lg"
             >
-              <p
-                class="text-center text-[16px] font-semibold leading-[27px] text-text-tertiary"
-              >
-                {{ card.body }}
-              </p>
-            </div>
+              {{ card.body }}
+            </p>
           </article>
         </div>
       </div>
     </section>
 
-    <div class="relative">
-      <!-- Decorative grid behind carousel + steps -->
+    <section class="mx-auto mt-10 w-full max-w-[1136px] px-5 xl:mt-[86px] xl:px-0">
       <div
-        class="pointer-events-none absolute left-1/2 top-[250px] z-0 hidden h-[529px] w-[904px] -translate-x-1/2 [mask-image:radial-gradient(ellipse_at_center,#000_25%,transparent_72%)] lg:block"
-        :style="gridStyle"
-        aria-hidden="true"
-      />
-
-      <!-- Carousel -->
-      <section class="relative z-10 px-5 pt-8 lg:pt-[31px] xl:px-0">
-        <m-calc-divider />
-
-        <div
-          class="mx-auto mt-10 flex w-full max-w-[1100px] flex-col items-center gap-10 lg:mt-[54px] lg:flex-row lg:justify-between lg:gap-[93px]"
-        >
-          <div
-            class="flex w-full flex-col items-start lg:w-[396px] lg:shrink-0"
-          >
-            <span
-              class="inline-flex h-8 items-center rounded-xl bg-accent-300 px-2 text-[14px] font-semibold text-accent-500"
-            >
-              رزومه‌ساز های‌حساب
-            </span>
-            <h2
-              class="mt-4 font-yb-bold text-[24px] leading-[1.7] text-text-primary sm:text-[28px]"
-            >
-              رزومه ساز های‌حساب چطور
-              <br />
-              باعث افزایش درآمد شما می‌شود ؟
-            </h2>
-            <IntentLink
-              to="/dashboard/cv"
-              role="job_seeker"
-              class="btn btn-success mt-4 h-10 w-[179px] px-4"
-            >
-              رایگان رزومه بساز
-            </IntentLink>
-          </div>
-
-          <!-- Slide (desktop: notched card) -->
-          <div class="relative hidden h-[335px] w-[611px] shrink-0 md:block">
-            <img
-              :src="carouselCard"
-              alt=""
-              class="absolute left-0 top-[69px] h-[208px] w-[617px] max-w-none"
-            />
-            <div
-              class="absolute left-[47px] top-0 h-[123px] w-[129px]"
-              aria-hidden="true"
-            >
-              <span
-                class="absolute left-[2px] top-[28px] h-[100px] w-[102px] -rotate-[15deg] rounded-[22px] border border-dashed border-primary-300"
-              />
-              <span
-                class="absolute left-[11px] top-[12px] h-[100px] w-[102px] rounded-[22px] bg-primary-100"
-              />
-              <template v-if="activeSlide.illustration === 'resume'">
-                <img
-                  :src="carouselHandsLeft"
-                  alt=""
-                  class="absolute left-[11px] top-[28px] h-[68.5px] w-[74.5px] max-w-none"
-                />
-                <img
-                  :src="carouselHandRight"
-                  alt=""
-                  class="absolute left-[96px] top-[56px] h-[40.7px] w-[34px] max-w-none"
-                />
-                <img
-                  :src="carouselPen"
-                  alt=""
-                  class="absolute left-[94px] top-[19px] size-7 max-w-none"
-                />
-                <img
-                  :src="carouselUser"
-                  alt=""
-                  class="absolute left-[51px] top-[47px] size-[18px] max-w-none -rotate-[6deg]"
-                />
-              </template>
-              <span
-                v-else
-                class="absolute left-[11px] top-[12px] flex h-[100px] w-[102px] items-center justify-center text-primary-500"
-              >
-                <Icon :name="activeSlide.icon" size="44" />
-              </span>
-            </div>
-
-            <div
-              class="absolute left-[215px] top-[69px] h-[7px] w-[393px] rounded-[4px] bg-primary-200 bg-repeat-x"
-              :style="stripStyle"
-              aria-hidden="true"
-            />
-
-            <h3
-              class="absolute left-[128px] top-[112px] w-[461px] text-right font-yb-bold text-[21px] leading-[36px] text-primary-900"
-            >
-              {{ activeSlide.title }}
-            </h3>
-            <p
-              class="absolute left-[30px] top-[162px] w-[559px] text-justify text-[18px] font-semibold leading-[31px] text-text-passive"
-            >
-              {{ activeSlide.body }}
-            </p>
-
-            <div
-              dir="ltr"
-              class="absolute left-1/2 top-[295px] flex -translate-x-1/2 items-center gap-4"
-            >
-              <button
-                type="button"
-                class="flex size-10 items-center justify-center rounded-lg bg-[#4a4a4a14] text-text-tertiary"
-                aria-label="اسلاید قبلی"
-                @click="showPreviousSlide"
-              >
-                <Icon name="lucide:arrow-left" size="22" />
-              </button>
-              <div class="flex items-center gap-2">
-                <button
-                  v-for="(slide, index) in slides"
-                  :key="slide.title"
-                  type="button"
-                  class="h-1.5 w-1.5 rounded-[2px]"
-                  :class="
-                    index === activeSlideIndex
-                      ? 'bg-primary-500'
-                      : 'bg-text-muted'
-                  "
-                  :aria-label="`اسلاید ${index + 1}`"
-                  @click="activeSlideIndex = index"
-                />
-              </div>
-              <button
-                type="button"
-                class="flex size-10 items-center justify-center rounded-lg bg-[#4a4a4a14] text-text-tertiary"
-                aria-label="اسلاید بعدی"
-                @click="showNextSlide"
-              >
-                <Icon name="lucide:arrow-right" size="22" />
-              </button>
-            </div>
-          </div>
-
-          <!-- Slide (mobile: simple card) -->
-          <div class="flex w-full flex-col items-center gap-4 md:hidden">
-            <div
-              class="w-full rounded-[22px] bg-white p-5 shadow-[4px_4px_0_#c6d2f7]"
-            >
-              <span
-                class="mb-3 flex size-14 items-center justify-center rounded-[16px] bg-primary-100 text-primary-500"
-              >
-                <Icon :name="activeSlide.icon" size="28" />
-              </span>
-              <h3
-                class="font-yb-bold text-[19px] leading-[1.8] text-primary-900"
-              >
-                {{ activeSlide.title }}
-              </h3>
-              <p
-                class="mt-2 text-justify text-[16px] font-semibold leading-[1.9] text-text-passive"
-              >
-                {{ activeSlide.body }}
-              </p>
-            </div>
-            <div dir="ltr" class="flex items-center gap-4">
-              <button
-                type="button"
-                class="flex size-10 items-center justify-center rounded-lg bg-[#4a4a4a14]"
-                aria-label="اسلاید قبلی"
-                @click="showPreviousSlide"
-              >
-                <Icon name="lucide:arrow-left" size="22" />
-              </button>
-              <div class="flex items-center gap-2">
-                <span
-                  v-for="(slide, index) in slides"
-                  :key="slide.title"
-                  class="h-1.5 w-1.5 rounded-[2px]"
-                  :class="
-                    index === activeSlideIndex
-                      ? 'bg-primary-500'
-                      : 'bg-text-muted'
-                  "
-                />
-              </div>
-              <button
-                type="button"
-                class="flex size-10 items-center justify-center rounded-lg bg-[#4a4a4a14]"
-                aria-label="اسلاید بعدی"
-                @click="showNextSlide"
-              >
-                <Icon name="lucide:arrow-right" size="22" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Steps -->
-      <section class="relative z-10 mt-12 px-5 xl:mt-[69px] xl:px-0">
-        <BackgroundPattern position="left" side="-6.25rem" top="3%" />
-        <BackgroundPattern position="right" side="-6.25rem" top="36%" />
-        <BackgroundPattern position="left" side="-6.25rem" top="67%" />
-
-        <div
-          class="relative mx-auto flex w-full max-w-[944px] flex-col items-center"
-        >
+        class="flex flex-col items-stretch gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-[42px]"
+      >
+        <div class="flex w-full flex-col items-start gap-4 text-start lg:w-[463px] lg:shrink-0">
           <span
-            class="inline-flex h-8 items-center rounded-xl bg-[#00b0e014] px-2 text-[14px] font-semibold text-primary-500"
+            class="inline-flex h-8 items-center rounded-brand-xl bg-brand-secondary-8 px-2 text-sm font-semibold leading-[1.7] text-brand-secondary"
           >
             رزومه‌ساز های‌حساب
           </span>
           <h2
-            class="mt-4 text-center font-yb-bold text-[24px] leading-[1.7] text-text-primary sm:text-[28px]"
+            class="font-yb-bold text-2xl leading-[1.7] text-brand-secondary sm:text-[28px]"
           >
-            رزومه‌ات در چند مرحله آماده است؟
+            رزومه‌ساز های‌حساب چطور به پیدا کردن فرصت‌های شغلی بهتر کمک می‌کند؟
           </h2>
-
-          <div class="relative mt-6 flex w-full flex-col gap-8 xl:gap-[63px]">
-            <!-- timeline (desktop only) -->
-            <span
-              class="absolute left-1/2 top-[98px] hidden h-[350px] w-1 -translate-x-1/2 rounded-full bg-[#dbdbdb] xl:block"
-              aria-hidden="true"
-            />
-            <span
-              class="absolute left-1/2 top-[54px] hidden size-[35px] -translate-x-1/2 rounded-full border-[6px] border-primary-500 bg-white xl:block"
-              aria-hidden="true"
-            />
-
-            <div
-              v-for="(step, index) in steps"
-              :key="step.title"
-              class="relative flex flex-col items-center justify-center gap-4 rounded-[20px] px-5 py-6 sm:flex-row sm:gap-6 xl:gap-[176px]"
-              :class="index === 0 ? 'bg-surface-200 xl:px-20' : 'xl:py-0'"
-            >
-              <div class="flex shrink-0 items-center gap-3">
-                <span
-                  class="inline-flex h-[94px] w-7 rotate-180 items-center justify-center rounded-full text-[14px] font-semibold text-white [writing-mode:vertical-rl]"
-                  :class="index === 0 ? 'bg-primary-500' : 'bg-[#dbdbdb]'"
-                >
-                  {{ step.label }}
-                </span>
-                <span
-                  class="flex size-20 items-center justify-center rounded-[29px]"
-                  :class="
-                    index === 0
-                      ? 'bg-primary-500 shadow-[2px_-2px_0_#00115b]'
-                      : 'bg-[#ebebeb] shadow-[5px_-3px_0_#ebebeb]'
-                  "
-                >
-                  <img :src="step.icon" alt="" />
-                </span>
-              </div>
-              <div class="w-full max-w-[302px] text-start">
-                <p
-                  class="font-yb-bold text-[18px] leading-[1.7]"
-                  :class="index === 0 ? 'text-text-primary' : 'text-[#757575]'"
-                >
-                  {{ step.title }}
-                </p>
-                <p class="mt-[3px] text-[16px] leading-[1.7] text-[#757575]">
-                  {{ step.body }}
-                </p>
-              </div>
-            </div>
-          </div>
-
           <IntentLink
             to="/dashboard/cv"
             role="job_seeker"
-            class="btn btn-success mt-8 h-10 w-[179px] px-4 xl:mt-[74px]"
+            class="btn btn-brand-primary w-full sm:w-[179px]"
           >
-            ساخت رزومه را شروع کن
+            رایگان رزومه بساز
           </IntentLink>
         </div>
-      </section>
-    </div>
 
-    <!-- Quote -->
-    <section class="relative mt-12 px-5 xl:mt-[74px] xl:px-0">
-      <div class="relative mx-auto w-full max-w-[1134px]">
-        <div
-          class="pointer-events-none relative z-10 mx-auto hidden h-[182px] w-[368px] overflow-hidden sm:block"
-          aria-hidden="true"
+        <div class="flex w-full flex-col items-center gap-6 lg:w-[611px] lg:shrink-0">
+          <article class="relative w-full rounded-[22px] bg-[#eef1f8] px-6 pb-8 pt-28 sm:pt-8">
+            <div
+              class="absolute -top-2 end-6 size-[100px] sm:end-8 sm:size-[124px]"
+              aria-hidden="true"
+            >
+              <span
+                class="absolute left-0 top-7 size-[88px] -rotate-[15deg] rounded-[22px] border border-dashed border-brand-secondary sm:size-[102px]"
+              />
+              <span
+                class="absolute left-3 top-3 size-[88px] rounded-[22px] bg-brand-secondary-16 sm:size-[102px]"
+              />
+              <template v-if="activeSlide.illustration === 'resume'">
+                <img
+                  :src="carouselHands"
+                  alt=""
+                  width="74"
+                  height="68"
+                  class="absolute left-3 top-7 h-[60px] w-[66px] sm:h-[68px] sm:w-[74px]"
+                />
+                <img
+                  :src="carouselHand"
+                  alt=""
+                  width="33"
+                  height="40"
+                  class="absolute left-[78px] top-14 hidden sm:block"
+                />
+                <img
+                  :src="carouselPen"
+                  alt=""
+                  width="28"
+                  height="28"
+                  class="absolute left-[76px] top-4 size-7"
+                />
+                <img
+                  :src="carouselUser"
+                  alt=""
+                  width="18"
+                  height="18"
+                  class="absolute left-10 top-12 size-[18px] -rotate-6"
+                />
+              </template>
+              <span
+                v-else
+                class="absolute left-3 top-3 flex size-[88px] items-center justify-center text-brand-primary sm:size-[102px]"
+              >
+                <Icon :name="activeSlide.icon" size="40" />
+              </span>
+            </div>
+            <div class="text-start sm:pe-[140px]">
+              <h3
+                class="font-yb-bold text-xl leading-[1.7] text-primary-900 sm:text-[23px]"
+              >
+                {{ activeSlide.title }}
+              </h3>
+              <p
+                class="mt-2 text-justify text-base font-semibold leading-[1.7] text-brand-text-tertiary sm:text-lg"
+              >
+                {{ activeSlide.body }}
+              </p>
+            </div>
+          </article>
+
+          <div class="flex items-center gap-4">
+            <button
+              type="button"
+              class="flex size-10 items-center justify-center rounded-brand-lg bg-[#4a4a4a14] text-brand-text-tertiary"
+              aria-label="اسلاید بعدی"
+              @click="showNextSlide"
+            >
+              <Icon name="lucide:arrow-right" size="22" />
+            </button>
+            <div class="flex items-center gap-2">
+              <button
+                v-for="(slide, index) in slides"
+                :key="slide.title"
+                type="button"
+                class="size-1.5 rounded-[2px]"
+                :class="
+                  index === activeSlideIndex
+                    ? 'bg-brand-primary'
+                    : 'bg-text-muted'
+                "
+                :aria-label="`اسلاید ${index + 1}`"
+                @click="activeSlideIndex = index"
+              />
+            </div>
+            <button
+              type="button"
+              class="flex size-10 items-center justify-center rounded-brand-lg bg-[#4a4a4a14] text-brand-text-tertiary"
+              aria-label="اسلاید قبلی"
+              @click="showPreviousSlide"
+            >
+              <Icon name="lucide:arrow-left" size="22" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto mt-14 w-full max-w-[944px] px-5 xl:mt-16 xl:px-0">
+      <div class="flex flex-col items-center gap-4 text-center">
+        <span
+          class="inline-flex h-8 items-center rounded-brand-xl bg-brand-primary-8 px-2 text-sm font-semibold leading-[1.7] text-brand-primary"
         >
+          رزومه‌ساز های‌حساب
+        </span>
+        <h2 class="font-yb-bold text-2xl leading-[1.7] text-black sm:text-[28px]">
+          رزومه‌ات در چند مرحله آماده است؟
+        </h2>
+      </div>
+
+      <div class="mt-6 flex flex-col gap-8 xl:mt-6 xl:gap-[63px]">
+        <article
+          v-for="(step, index) in steps"
+          :key="step.title"
+          class="flex flex-col items-center gap-4 rounded-brand-2xl px-5 py-6 sm:flex-row sm:justify-center sm:gap-10 xl:gap-[176px] xl:px-20"
+          :class="index === 0 ? 'bg-brand-border' : ''"
+        >
+          <div class="flex items-center gap-6">
+            <span
+              class="inline-flex h-[94px] w-7 items-center justify-center rounded-full text-sm font-semibold text-white [writing-mode:vertical-rl] rotate-180"
+              :class="index === 0 ? 'bg-brand-primary' : 'bg-[#dbdbdb]'"
+            >
+              {{ step.label }}
+            </span>
+            <span class="relative size-20 shrink-0">
+              <span
+                class="absolute start-1 top-0 size-20 rounded-[29px]"
+                :class="index === 0 ? 'bg-brand-primary' : 'bg-[#ebebeb]'"
+              />
+              <span
+                class="absolute start-0 top-[3px] flex size-20 items-center justify-center rounded-[29px]"
+                :class="index === 0 ? 'bg-brand-primary' : 'bg-brand-primary-8'"
+              >
+                <img :src="step.icon" alt="" width="44" height="44" />
+              </span>
+            </span>
+          </div>
+          <div class="w-full max-w-[315px] text-start">
+            <p
+              class="font-yb-bold text-lg leading-[1.7]"
+              :class="index === 0 ? 'text-brand-text' : 'text-brand-text-passive'"
+            >
+              {{ step.title }}
+            </p>
+            <p
+              class="mt-[3px] text-base leading-[1.7]"
+              :class="
+                index === 0 ? 'text-brand-text-tertiary' : 'text-brand-text-passive'
+              "
+            >
+              {{ step.body }}
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <div class="mt-10 flex justify-center xl:mt-[63px]">
+        <IntentLink
+          to="/dashboard/cv"
+          role="job_seeker"
+          class="btn btn-brand-primary w-full sm:w-[179px]"
+        >
+          ساخت رزومه
+        </IntentLink>
+      </div>
+    </section>
+
+    <section class="mx-auto mt-12 w-full max-w-[1136px] px-5 xl:mt-[25px] xl:px-0">
+      <div
+        class="flex flex-col-reverse items-center gap-8 lg:flex-row lg:items-center lg:justify-between"
+      >
+        <div class="relative w-[200px] shrink-0 sm:w-[220px]">
           <img
             :src="phone"
-            alt=""
-            class="absolute left-[41px] top-[30px] w-[285px] max-w-none"
+            alt="نمونه رزومه حسابداری در موبایل"
+            width="1105"
+            height="1423"
+            class="h-auto w-full"
           />
-          <div class="absolute left-[35px] top-[19px] h-[118px] w-[297px]">
-            <div
-              class="absolute inset-x-0 bottom-0 top-[30px] rounded-[10px] bg-[#d5efe5]"
-            />
-            <span
-              class="absolute left-[16px] top-0 flex size-11 items-center justify-center rounded-full bg-[#006a43] text-white"
-            >
-              <Icon name="lucide:check" size="24" />
-            </span>
-            <span
-              class="absolute left-[10px] top-[74px] size-[18px] rounded-full bg-[#006a43]"
-            />
-            <span
-              class="absolute left-[26px] top-[66px] size-[26px] rounded-full bg-[#006a43]"
-            />
-            <span
-              class="absolute left-[34px] top-[86px] size-[12px] rounded-full bg-[#006a43]"
-            />
-            <span
-              class="absolute left-[8px] top-[96px] size-[14px] rounded-full bg-[#006a43]"
-            />
-            <Icon
-              name="lucide:x"
-              size="16"
-              class="absolute right-[14px] top-[48px] text-text-primary"
-            />
-            <div class="absolute right-[44px] top-[45px] w-[196px] text-right">
-              <p
-                class="font-yb-bold text-[15px] leading-[24px] text-text-primary"
-              >
-                های‌حساب
-              </p>
-              <p class="mt-[2px] text-[12px] leading-[22px] text-text-primary">
+          <div
+            class="absolute bottom-4 start-2 flex w-[190px] items-start gap-2 rounded-md bg-[#d5efe5] p-2 shadow-sm"
+          >
+            <img :src="iconSuccess" alt="" width="36" height="36" />
+            <div class="min-w-0 flex-1 text-start text-[#005033]">
+              <p class="font-yb-bold text-[12px] leading-[1.7]">های‌حساب</p>
+              <p class="text-[9px] leading-[1.7]">
                 رزومه شما توسط کارفرما تایید شد
               </p>
             </div>
+            <img :src="iconClose" alt="" width="11" height="11" class="mt-1" />
           </div>
         </div>
 
         <div
-          class="relative min-h-[233px] overflow-hidden bg-[#e0ede8] sm:-mt-[34px]"
+          class="w-full rounded-[28px] bg-[#e8eef6] px-6 py-8 text-start sm:px-10 sm:py-10 lg:max-w-[720px]"
         >
-          <div
-            v-for="tab in quoteTabs"
-            :key="tab.className"
-            class="absolute hidden h-[75px] w-20 rounded-[18px] lg:block"
-            :class="tab.className"
-            aria-hidden="true"
-          />
-          <p
-            class="relative mx-auto max-w-[940px] px-4 py-10 text-center text-[18px] font-semibold leading-[2] text-text-tertiary sm:pb-[39px] sm:pt-[50px] sm:text-[24px] sm:leading-[48px]"
+          <h2
+            class="font-yb-bold text-2xl leading-[1.7] text-brand-secondary sm:text-[28px]"
           >
-            رزومه‌ساز
-            <span class="text-primary-500">های‌حساب</span>
-            با تمرکز روی اطلاعاتی طراحی شده که برای
-            <span class="font-yb-bold text-primary-500">استخدام حسابدار</span>
-            اهمیت دارند؛ بنابراین به‌جای اینکه فقط یک قالب آماده تحویلت بدهد،
-            کمک می‌کند
-            <span class="font-yb-bold text-accent-500">تجربه و تخصصت</span>
-            را
-            <span class="font-yb-bold text-primary-500">ساختاریافته‌تر</span>
-            ثبت کنی.
+            رزومه‌ساز های‌حساب
+          </h2>
+          <p
+            class="mt-6 text-justify text-base font-semibold leading-[1.7] text-brand-text sm:text-lg"
+          >
+            با توجه به معیارهای استخدام حسابداران طراحی شده است؛ بنابراین
+            به‌جای ارائه یک قالب عمومی، به شما کمک می‌کند سوابق و تخصص‌های خود
+            را به‌شکلی ثبت کنید که کارفرمایان بتوانند توانایی‌های حرفه‌ای شما
+            را بهتر ارزیابی کنند.
           </p>
+          <IntentLink
+            to="/dashboard/cv"
+            role="job_seeker"
+            class="btn btn-brand-cyan mt-2 h-8! min-h-8! w-fit gap-1 rounded-md px-3 text-sm"
+          >
+            ساخت رزومه
+            <img :src="iconChevron" alt="" width="20" height="20" />
+          </IntentLink>
         </div>
       </div>
     </section>
 
-    <!-- Other services -->
-    <section class="px-5 pb-2 pt-12 xl:px-0 xl:pt-[74px]">
-      <div class="relative mx-auto w-full max-w-[1133px] xl:h-[320px]">
-        <span
-          class="pointer-events-none absolute right-0 top-[23px] z-10 hidden h-[274px] w-px bg-[#e8e8e8] xl:block"
-          aria-hidden="true"
-        />
-        <div
-          class="pointer-events-none absolute right-0 top-[60px] hidden size-[230px] rounded-full bg-[radial-gradient(circle,rgba(158,181,242,0.35)_0%,transparent_70%)] xl:block"
-          aria-hidden="true"
-        />
-
-        <div
-          class="relative flex h-full items-center gap-6 overflow-x-auto py-[31px] [scrollbar-width:none] xl:py-0 [&::-webkit-scrollbar]:hidden"
+    <section class="mx-auto mt-16 w-full max-w-[1136px] px-5 xl:mt-[124px] xl:px-0">
+      <div class="mx-auto flex max-w-[748px] flex-col items-center gap-2 text-center">
+        <h2
+          class="font-yb-bold text-2xl leading-[1.7] text-brand-secondary sm:text-[28px]"
         >
-          <div
-            class="flex w-[176px] shrink-0 flex-col items-start gap-2 xl:mr-4"
-          >
-            <span
-              class="inline-flex h-8 items-center rounded-xl bg-[#00b0e014] px-2 text-[14px] font-semibold text-primary-500"
-            >
-              خدمات دیگر
-            </span>
-            <h2
-              class="font-yb-bold text-[23px] leading-[1.7] text-text-primary"
-            >
-              خدمات مکمل برای کسب‌وکارها و حسابداران
-            </h2>
-          </div>
+          های‌حساب چه خدماتی به حسابداران و کسب‌وکارها ارائه می‌دهد؟
+        </h2>
+        <p class="text-base font-semibold leading-[1.7] text-brand-text-tertiary sm:text-lg">
+          یک شبکه تخصصی برای حسابداران و کسب‌وکارها
+        </p>
+      </div>
 
-          <article
-            v-for="service in services"
-            :key="service.title"
-            class="relative flex h-[258px] w-[353px] shrink-0 flex-col rounded-[18px] border border-[#e8e8e8] bg-white px-[51px] pb-[19px] pt-[44px]"
-          >
+      <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <article
+          v-for="service in services"
+          :key="service.title"
+          class="flex flex-col items-start gap-6 rounded-brand-2xl border border-brand-primary-16 px-4 py-6 text-start"
+          :class="
+            service.featured
+              ? 'bg-[linear-gradient(160deg,#2b2f44_42%,#0faae2_100%)] text-brand-gray-light'
+              : 'bg-brand-gray-surface text-brand-secondary'
+          "
+        >
+          <div class="flex w-full flex-col items-start gap-1">
             <span
-              class="inline-flex h-6 w-fit items-center rounded-lg px-1 text-[13px] font-semibold"
-              :class="service.badgeClass"
+              class="inline-flex h-6 items-center rounded-brand-lg bg-brand-info-bg px-1 text-[13px] font-semibold leading-[1.7] text-brand-info"
             >
               {{ service.badge }}
             </span>
-            <h3
-              class="mt-[4px] font-yb-bold text-[19px] leading-[32px] text-[#1d1f4e]"
-            >
+            <h3 class="font-yb-bold text-[19px] leading-[1.7]">
               {{ service.title }}
             </h3>
-            <p class="mt-4 text-[13.4px] leading-[1.7] text-text-tertiary">
+            <p
+              class="text-[13px] font-semibold leading-[1.7]"
+              :class="service.featured ? 'text-brand-gray-light' : 'text-brand-text-tertiary'"
+            >
               {{ service.body }}
             </p>
-            <IntentLink
-              v-if="service.to"
-              :to="service.to"
-              :role="service.role"
-              class="mt-auto flex h-[38px] items-center justify-center gap-1 rounded-lg bg-[#00b0e014] text-[15px] font-semibold text-primary-500"
-            >
-              {{ service.action }}
-              <img :src="externalLink" alt="" class="size-[22px]" />
-            </IntentLink>
-            <NuxtLink
-              v-else
-              :to="service.href"
-              class="mt-auto flex h-[38px] items-center justify-center gap-1 rounded-lg bg-[#00b0e014] text-[15px] font-semibold text-primary-500"
-            >
-              {{ service.action }}
-              <img :src="externalLink" alt="" class="size-[22px]" />
-            </NuxtLink>
-          </article>
-        </div>
+          </div>
+          <IntentLink
+            v-if="service.role"
+            :to="service.to"
+            :role="service.role"
+            class="btn mt-auto h-10 w-full max-w-[206px] gap-1 self-center"
+            :class="
+              service.featured
+                ? 'btn-brand-cyan'
+                : 'btn-brand-secondary-outline'
+            "
+          >
+            {{ service.action }}
+            <img :src="service.icon" alt="" width="24" height="24" />
+          </IntentLink>
+          <NuxtLink
+            v-else
+            :to="service.to"
+            class="btn btn-brand-secondary-outline mt-auto h-10 w-full max-w-[206px] gap-1 self-center"
+          >
+            {{ service.action }}
+            <img :src="service.icon" alt="" width="24" height="24" />
+          </NuxtLink>
+        </article>
       </div>
     </section>
+
+    <section class="mx-auto mt-16 w-full max-w-[1136px] px-5 xl:mt-[101px] xl:px-0">
+      <div
+        class="flex flex-col items-center gap-10 lg:flex-row lg:items-center lg:justify-between"
+      >
+        <div class="flex w-full max-w-[600px] flex-col items-start gap-6 text-start">
+          <span
+            class="inline-flex h-8 items-center rounded-brand-xl bg-brand-secondary-8 px-2 text-sm font-semibold leading-[1.7] text-brand-secondary"
+          >
+            مزیت ثبت آگهی در های‌حساب
+          </span>
+          <h2
+            class="font-yb-extraBold text-[28px] leading-normal text-brand-secondary sm:text-[34px]"
+          >
+            آگهی شما را جلوی چشم حسابدارها می‌بریم
+          </h2>
+          <p
+            class="max-w-[494px] text-base font-semibold leading-[1.7] text-brand-secondary sm:text-lg"
+          >
+            برای افزایش دیده شدن و جذب سریع حسابدار آگهی استخدام و پروژه شما در
+            شبکه‌های اجتماعی های‌حساب نیز معرفی می‌شود.
+          </p>
+          <ul class="flex w-full flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-start">
+            <li
+              v-for="channel in channels"
+              :key="channel.label"
+              class="flex h-11 w-full items-center justify-start gap-2 rounded-brand-lg bg-brand-primary-16 px-2 text-base font-semibold leading-[1.7] text-brand-secondary sm:w-[200px]"
+            >
+              {{ channel.label }}
+              <img :src="channel.icon" alt="" width="30" height="28" />
+            </li>
+          </ul>
+        </div>
+        <img
+          :src="socialPreview"
+          alt="معرفی آگهی استخدام در تلگرام، بله و های‌حساب"
+          width="512"
+          height="435"
+          class="h-auto w-full max-w-[512px]"
+        />
+      </div>
+    </section>
+
+    <FaqSection
+      class="mt-12 xl:mt-[58px]"
+      tone="brand"
+      :show-patterns="false"
+      title="سؤالات متداول درباره خدمات رزومه ساز"
+      subtitle="برای یافتن پاسخ، می‌توانید از دسته‌بندی‌های زیر استفاده کنید"
+      :categories="faqCategories"
+      :items="faqItems"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
 import type { AccountRole } from "~/features/account/types";
-import carouselCard from "~/assets/images/pages/cv-builder/carousel-card.svg";
-import carouselDot from "~/assets/images/pages/cv-builder/carousel-dot.svg";
-import carouselHandRight from "~/assets/images/pages/cv-builder/carousel-hand-right.svg";
-import carouselHandsLeft from "~/assets/images/pages/cv-builder/carousel-hands-left.svg";
-import carouselPen from "~/assets/images/pages/cv-builder/carousel-pen-front.svg";
-import carouselUser from "~/assets/images/pages/cv-builder/carousel-user-front.svg";
-import externalLink from "~/assets/images/pages/cv-builder/external-link.svg";
-import heroBg from "~/assets/images/pages/cv-builder/hero-bg.png";
-import heroIllustration from "~/assets/images/pages/cv-builder/hero-illustration.png";
-import iconResume from "~/assets/images/pages/cv-builder/icon-resume.svg";
-import iconSkills from "~/assets/images/pages/cv-builder/icon-skills.svg";
-import iconUserCheck from "~/assets/images/pages/cv-builder/icon-user-check.svg";
-import pdfBadge from "~/assets/images/pages/cv-builder/pdf.svg";
-import phone from "~/assets/images/pages/cv-builder/phone.png";
-import squiggle from "~/assets/images/pages/cv-builder/squiggle.svg";
-import squiggleWarning from "~/assets/images/pages/cv-builder/squiggle-warning.svg";
+import FaqSection from "~/components/Elements/FaqSection.vue";
+import { FAQ_TYPE, faqCategoriesByType, faqsByType } from "~/data/faqs";
+import carouselHand from "~/assets/images/pages/resume-builder/carousel-hand.svg";
+import carouselHands from "~/assets/images/pages/resume-builder/carousel-hands.svg";
+import carouselPen from "~/assets/images/pages/resume-builder/carousel-pen.svg";
+import carouselUser from "~/assets/images/pages/resume-builder/carousel-user.svg";
+import heroResume from "~/assets/images/pages/resume-builder/hero-resume.png";
+import iconChart from "~/assets/images/pages/resume-builder/icon-chart.svg";
+import iconChevron from "~/assets/images/pages/resume-builder/icon-chevron.svg";
+import iconClose from "~/assets/images/pages/resume-builder/icon-close.svg";
+import iconCompare from "~/assets/images/pages/resume-builder/icon-compare.svg";
+import iconInstagram from "~/assets/images/pages/resume-builder/icon-instagram.svg";
+import iconNotepad from "~/assets/images/pages/resume-builder/icon-notepad.svg";
+import iconResume from "~/assets/images/pages/resume-builder/icon-resume.svg";
+import iconSearch from "~/assets/images/pages/resume-builder/icon-search.svg";
+import iconSplit from "~/assets/images/pages/resume-builder/icon-split.svg";
+import iconSuccess from "~/assets/images/pages/resume-builder/icon-success.svg";
+import iconTelegram from "~/assets/images/pages/resume-builder/icon-telegram.svg";
+import iconUserCheck from "~/assets/images/pages/resume-builder/icon-user-check.svg";
+import iconUsers from "~/assets/images/pages/resume-builder/icon-users.svg";
+import iconWork from "~/assets/images/pages/resume-builder/icon-work.svg";
+import phone from "~/assets/images/pages/resume-builder/phone.png";
+import socialPreview from "~/assets/images/pages/resume-builder/social-preview.png";
 import { paths } from "~/routes";
 
 definePageMeta({ layout: "landing" });
 
-// The hero artwork fades to black towards the bottom (measured from the design).
-const heroGradient = [
-  "rgba(0,0,0,.5) 0",
-  "rgba(0,0,0,.43) 18px",
-  "rgba(0,0,0,.21) 88px",
-  "rgba(0,0,0,0) 188px",
-  "rgba(0,0,0,0) 488px",
-  "rgba(0,0,0,.19) 548px",
-  "rgba(0,0,0,.46) 608px",
-  "rgba(0,0,0,.64) 648px",
-  "rgba(0,0,0,.79) 678px",
-  "rgba(0,0,0,.93) 708px",
-  "rgba(0,0,0,.99) 748px",
-  "#000 795px",
-].join(",");
-
-const heroStyle = {
-  backgroundImage: `linear-gradient(180deg,${heroGradient}),url(${heroBg})`,
-  backgroundSize: "100% 100%, max(100%, 1536px) auto",
-  backgroundPosition: "0 0, center -103px",
-  backgroundRepeat: "no-repeat",
-};
-
-const gridTile = encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" width="102" height="102"><rect x="6" y="6" width="90" height="90" rx="14" fill="white" fill-opacity=".6"/></svg>',
-);
-
-const gridStyle = {
-  backgroundImage: `url("data:image/svg+xml,${gridTile}")`,
-  backgroundSize: "102px 102px",
-};
-
-const stripStyle = {
-  backgroundImage: `url(${carouselDot})`,
-  backgroundSize: "7px 7px",
-};
-
-const problemCards = [
+const highlights = [
   {
-    title: "مهارت‌هایت مبهم می‌مانند",
-    body: "وقتی مهارت‌ها به‌صورت کلی نوشته شوند، کارفرما نمی‌تواند تشخیص دهد تجربه اصلی تو در حسابداری مالی، مالیات، حقوق و دستمزد یا حوزه دیگری است.",
-    shellClass: "border-[#708fea] bg-primary-200",
-    titleClass: "text-[#1d1f4e]",
+    title: "ساخت و دریافت رزومه",
+    body: "بدون پرداخت هزینه",
   },
   {
-    title: "سطح تخصصت مشخص نیست",
-    body: "مهارت در اکسل، نرم‌افزارهای حسابداری، مالیات و بیمه وقتی ارزشمندتر می‌شود که دقیق و ساختاریافته نمایش داده شود",
-    shellClass: "border-accent-500 bg-[#c2f0d8]",
-    titleClass: "text-[#008f5c]",
+    title: "خروجی PDF",
+    body: "دریافت رزومه آماده ارسال",
   },
   {
-    title: "بخش مهم رزومه ممکن است دیده نشود",
-    body: "در رزومه‌های عمومی، مهارت‌های تخصصی حسابداری بین توضیحات مختلف گم می‌شوند و پیدا کردن اطلاعات مهم برای کارفرما زمان بیشتری می‌برد.",
-    shellClass: "border-[#78201b] bg-[#dcae82]",
-    titleClass: "text-[#7b3d03]",
+    title: "تخصصی",
+    body: "ویژه مهارت‌ها و سوابق حسابداران",
+  },
+];
+
+const featureCards = [
+  {
+    title: "معرفی تجربه‌های کاری",
+    body: "مسئولیت‌ها و فعالیت‌های خود را در موقعیت‌های شغلی قبلی شرح دهید",
+    icon: iconSplit,
+  },
+  {
+    title: "نمایش میزان تسلط",
+    body: "سطح تسلط خود به نرم‌افزارها و ابزارهای حسابداری را مشخص کنید",
+    icon: iconSearch,
+  },
+  {
+    title: "معرفی دقیق تخصص‌ها",
+    body: "مهارت‌های حسابداری خود را در حوزه‌های مختلف به‌صورت مشخص ثبت کنید",
+    icon: iconChart,
   },
 ];
 
@@ -736,7 +612,7 @@ const steps = [
     title: "۲. مهارت های حسابداری ات را مشخص کن",
     body: "نرم افزار ها و مهارت های تخصصی ای که در آنها تجربه داری را انتخاب کن و سطح مهارتت را مشخص کن.",
     label: "مرحله دوم",
-    icon: iconSkills,
+    icon: iconCompare,
   },
   {
     title: "۳. رزومه ات را کامل کن",
@@ -746,69 +622,62 @@ const steps = [
   },
 ];
 
-// Decorative mint tabs on both sides of the quote panel.
-const quoteTabs = [
-  {
-    className: "left-0.5 top-[0] bg-[linear-gradient(90deg,#9fe6c6,#d6e4ee)]",
-  },
-  {
-    className:
-      "left-0.5 top-[78px] bg-[linear-gradient(90deg,#a9dfd2,#c9d6f4)]",
-  },
-  {
-    className:
-      "left-0.5 top-[156px] bg-[linear-gradient(90deg,#9fe6c6,#d9e8e8)]",
-  },
-  {
-    className: "right-0 top-[0] bg-[linear-gradient(270deg,#9fe6c6,#e0ede8)]",
-  },
-  {
-    className:
-      "right-0 top-[78px] bg-[linear-gradient(270deg,#9fe6c6,#e0ede8)]",
-  },
-  {
-    className:
-      "right-0 top-[156px] bg-[linear-gradient(270deg,#9fe6c6,#e0ede8)]",
-  },
-];
-
 const services: {
   badge: string;
-  badgeClass: string;
   title: string;
   body: string;
   action: string;
-  href?: string;
-  to?: string;
+  icon: string;
+  to: string;
   role?: AccountRole;
+  featured?: boolean;
 }[] = [
   {
-    badge: "تکمیل اظهارنامه",
-    badgeClass: "bg-[#b95c0414] text-warning-500",
-    title: "تکمیل اظهارنامه مالیاتی",
-    body: "جدیدترین فرصت های شغلی حسابداری را مشاهده کنید و رزومه خود را برای شرکت ها و کسب وکارهای فعال ارسال کنید.",
-    action: "اظهارنامه",
-    href: paths.taxReturn.root,
+    badge: "پروژه حسابداری",
+    title: "پروژه حسابداری و مالیاتی",
+    body: "پروژه حسابداری، امور مالی و اظهارنامه مالیاتی الکترونیکی خود را به مشاوران و حسابداران تاییدشده بسپارید.",
+    action: "ایجاد پروژه",
+    icon: iconNotepad,
+    to: paths.employer.projectsCreate,
+    role: "employer",
   },
   {
-    badge: "رزومه ساز",
-    badgeClass: "bg-accent-300 text-accent-500",
-    title: "رزومه ساز حسابداری",
-    body: "با رزومه ساز حسابداری، رزومه حرفه ای و استاندارد خود را بسازید و برای فرصت های شغلی حسابداری اقدام کنید.",
-    action: "رزومه ساز",
-    to: "/dashboard/cv",
-    role: "job_seeker",
-  },
-  {
-    badge: "استخدام نیرو",
-    badgeClass: "bg-[#00b0e014] text-primary-500",
+    badge: "استخدام حسابدار",
     title: "استخدام و جذب حسابدار",
     body: "برای استخدام حسابدار و جذب نیرو، آگهی استخدام ثبت کنید و رزومه حسابداران متخصص را بررسی کنید.",
-    action: "استخدام حسابدار",
+    action: "جذب نیرو",
+    icon: iconUsers,
     to: paths.employer.adsCreate,
     role: "employer",
   },
+  {
+    badge: "فرصت های شغلی",
+    title: "فرصت های شغلی حسابداری",
+    body: "جدیدترین فرصت های شغلی حسابداری را مشاهده کنید و رزومه خود را برای شرکت ها و کسب وکارهای فعال ارسال کنید.",
+    action: "مشاهده فرصت ها",
+    icon: iconWork,
+    to: paths.jobs.root,
+  },
+  {
+    badge: "رزومه ساز",
+    title: "رزومه ساز حسابداری",
+    body: "با رزومه ساز حسابداری، رزومه حرفه ای و استاندارد خود را بسازید و برای فرصت های شغلی حسابداری اقدام کنید.",
+    action: "ساخت رزومه",
+    icon: iconWork,
+    to: "/dashboard/cv",
+    role: "job_seeker",
+    featured: true,
+  },
 ];
+
+const channels = [
+  { label: "پست در کانال بله", icon: iconTelegram },
+  { label: "پست در کانال تلگرام", icon: iconTelegram },
+  { label: "استوری در اینستاگرام", icon: iconInstagram },
+];
+
+const faqCategories = faqCategoriesByType(FAQ_TYPE.resume, FAQ_TYPE.general);
+const faqItems = faqsByType(FAQ_TYPE.resume, FAQ_TYPE.general);
 
 useSeoMeta({
   title: "رزومه ساز حسابداری، تخصصی و رایگان | های‌حساب",

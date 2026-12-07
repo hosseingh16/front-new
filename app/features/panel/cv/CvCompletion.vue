@@ -33,6 +33,7 @@
           <span class="text-xs text-text-passive">میزان کامل شدن</span>
         </div>
       </div>
+
     </div>
 
     <ul class="mt-4 space-y-1">
