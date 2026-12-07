@@ -258,7 +258,7 @@ const dashboardActionCards = computed(() =>
       subtitle: resolveDashboardSubtitle(action, isAdsAction, isProjectAction),
       icon: action.dashboardIcon ?? action.icon,
       to: isAdsAction
-        ? "/dashboard/ad"
+        ? "/dashboard/jobs"
         : isProjectAction
         ? "/dashboard/employer/projects/create"
         : action.disabled
