@@ -19,7 +19,8 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: {
-        // Shared direction for every Persian page. Layouts and pages inherit this.
+        // Default document direction. Pages override it with
+        // definePageMeta({ direction: "rtl" | "ltr" }); see usePageDirection.
         lang: "fa",
         dir: "rtl",
       },

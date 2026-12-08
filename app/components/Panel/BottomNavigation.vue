@@ -86,16 +86,16 @@ const menus: Array<{
   center?: boolean;
 }> = [
   {
-    key: "ads",
-    title: "آگهی‌ها",
-    to: "/dashboard/employer/ads",
-    icon: "bag-1",
+    key: "my-requests",
+    title: "درخواست‌ها",
+    to: "/dashboard/my-requests",
+    icon: "receive-briefcase",
   },
   {
-    key: "projects",
-    title: "پروژه‌ها",
-    to: "/projects",
-    icon: "projects",
+    key: "resume-builder",
+    title: "رزومه ساز",
+    to: "/dashboard/cv",
+    icon: "resume-builder",
   },
   {
     key: "dashboard",

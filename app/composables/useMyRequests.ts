@@ -24,6 +24,14 @@ function requestKey(type: MyRequestKind, id: number) {
   return `${type}-${id}`
 }
 
+function errorStatus(err: unknown) {
+  if (err && typeof err === 'object' && 'status' in err) {
+    const status = Number((err as { status?: number }).status)
+    return Number.isFinite(status) ? status : 0
+  }
+  return 0
+}
+
 export function useMyRequests(options: { immediate?: boolean } = {}) {
   const api = useApi()
   const { paginationMyRequests } = useSettings()
@@ -78,16 +86,33 @@ export function useMyRequests(options: { immediate?: boolean } = {}) {
     currentPage.value = page
   }
 
+  const cancellingKeys = new Set<string>()
+
   async function cancelRequest(request: MyRequest) {
+    const key = requestKey(request.type, request.id)
+    if (cancellingKeys.has(key)) return
+
     const endpoint =
       request.type === 'project'
         ? `/projects/requests/${request.id}`
         : `/ads/requests/${request.id}`
 
-    await api.delete(endpoint)
-    requests.value = requests.value.filter(
-      (item) => requestKey(item.type, item.id) !== requestKey(request.type, request.id),
-    )
+    cancellingKeys.add(key)
+    try {
+      try {
+        await api.delete(endpoint)
+      } catch (err: unknown) {
+        // Already removed on the server. Drop it locally instead of showing
+        // the framework "no query results" message.
+        if (errorStatus(err) !== 404) throw err
+      }
+
+      requests.value = requests.value.filter(
+        (item) => requestKey(item.type, item.id) !== key,
+      )
+    } finally {
+      cancellingKeys.delete(key)
+    }
   }
 
   function updateBookmark(

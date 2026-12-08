@@ -15,6 +15,13 @@ html {
   background-color: #fafafa;
 }
 
+@media (max-width: 599px) {
+  html:root:not(.dark),
+  html:not(.dark) body {
+    background-color: #fff;
+  }
+}
+
 * {
   letter-spacing: normal !important;
   /* line-height: 35px; */

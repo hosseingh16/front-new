@@ -44,7 +44,7 @@
             </m-button>
           </div>
         </div>
-        <HomeSearchBox />
+        <HomeSearchBox class="md:max-w-[747px]" />
       </div>
     </section>
 
@@ -63,7 +63,7 @@
       <div class="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         <template v-if="opportunitiesLoading">
           <ItemBox
-            v-for="n in 12"
+            v-for="n in HOME_OPPORTUNITIES_LIMIT"
             :key="`skeleton-${n}`"
             variant="ad"
             appearance="brand"
@@ -396,6 +396,8 @@ import { buildHomeOrganizationWebsiteSchema } from "~/utils/ad-job-posting-schem
 
 type HomeJobType = "all" | "full_time" | "part_time" | "project_based";
 
+const HOME_OPPORTUNITIES_LIMIT = 6;
+
 const HOME_JOB_TYPE_OPTIONS: Array<{ title: string; value: HomeJobType }> = [
   { title: "همه", value: "all" },
   { title: "تمام وقت", value: "full_time" },
@@ -583,10 +585,16 @@ function filterOpportunities(
 
 const { data: opportunitiesData, pending: opportunitiesLoading } =
   useCachedAsyncData(
-    () => asyncDataCacheKey("home-opportunities", { type: jobType.value }),
+    () =>
+      asyncDataCacheKey("home-opportunities", {
+        type: jobType.value,
+        count: HOME_OPPORTUNITIES_LIMIT,
+      }),
     async () => {
       const type = jobType.value;
-      const query: Record<string, string | undefined> = {};
+      const query: Record<string, string | number | undefined> = {
+        count: HOME_OPPORTUNITIES_LIMIT,
+      };
 
       if (type !== "all") {
         query.employment_type = type;
@@ -597,7 +605,10 @@ const { data: opportunitiesData, pending: opportunitiesLoading } =
         { query },
       );
 
-      return filterOpportunities(result.data ?? [], type);
+      return filterOpportunities(result.data ?? [], type).slice(
+        0,
+        HOME_OPPORTUNITIES_LIMIT,
+      );
     },
   );
 

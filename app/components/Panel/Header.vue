@@ -1,43 +1,46 @@
 <template>
-  <header
-    class="fixed right-0 left-0 z-1200 flex h-16 items-center justify-between border-gray-default bg-surface-50 px-4 shadow-sm max-md:border-b-2"
-  >
+  <header :class="headerClass">
     <div class="flex gap-12">
-      <div class="flex gap-2 items-center">
+      <div class="flex items-center gap-2">
         <NuxtLink to="/" class="flex items-center">
-          <NuxtImg src="/images/logo.png" alt="Logo" class="lg:w-10 lg:h-12" />
-
-          <h1 class="max-lg:hidden font-semibold text-text-tertiary">
-            های‌حساب
-          </h1>
+          <img
+            src="/images/brand/logo-mark-white.svg"
+            alt="های‌حساب"
+            class="h-8 w-auto lg:hidden"
+          />
+          <img
+            src="/images/brand/logo-white.svg"
+            alt="های‌حساب"
+            class="hidden h-8 w-auto max-w-none shrink-0 lg:block"
+          />
         </NuxtLink>
-        <div class="flex items-center gap-2 max-lg:hidden mr-8">
+        <div class="mr-8 flex items-center gap-2 max-lg:hidden">
           <button
             type="button"
-            class="flex items-center justify-center rounded-lg pb-1 text-text-passive transition-opacity hover:opacity-80"
+            class="header-action flex items-center justify-center rounded-lg pb-1 transition-opacity hover:opacity-80"
             :aria-label="collapsed ? 'باز کردن منو' : 'بستن منو'"
             :aria-pressed="collapsed"
             @click="toggle"
           >
-            <Icon name="svg:panel-right" size="16" />
+            <Icon name="svg:panel-right" size="16" class="header-glyph" />
           </button>
-          <span class="text-gray-default">|</span>
+          <span class="text-white/60">|</span>
           <NuxtLink to="/" class="text-sm hover:opacity-80">
-            <Icon name="svg:home" size="16" />
+            <Icon name="svg:home" size="16" class="header-glyph" />
           </NuxtLink>
           <template
             v-for="(crumb, index) in breadcrumbs"
             :key="`${crumb.label}-${index}`"
           >
-            <span class="text-gray-default">/</span>
+            <span class="text-white/60">/</span>
             <NuxtLink
               v-if="crumb.to"
               :to="crumb.to"
-              class="text-text-muted text-caption hover:opacity-80"
+              class="text-caption text-white hover:opacity-80"
             >
               {{ crumb.label }}
             </NuxtLink>
-            <span v-else class="text-text-muted text-caption">
+            <span v-else class="text-caption text-white">
               {{ crumb.label }}
             </span>
           </template>
@@ -51,10 +54,10 @@
       >
         <template #btn>
           <button
-            class="btn btn-ghost relative w-12 h-12 p-0"
+            class="btn header-action relative h-12 w-12 p-0"
             aria-label="اعلان‌ها"
           >
-            <Icon name="svg:bell" size="24" />
+            <Icon name="svg:bell" size="24" class="header-glyph" />
             <span
               v-if="unreadCount > 0"
               class="absolute top-2 left-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger-500 px-1 text-[10px] font-semibold text-white"
@@ -69,8 +72,8 @@
       </m-dropdown>
       <m-dropdown>
         <template #btn>
-          <button class="btn btn-ghost w-12 h-12 p-0 max-lg:hidden">
-            <Avatar class="w-6 h-6" />
+          <button class="btn header-action h-12 w-12 p-0 max-lg:hidden">
+            <Avatar class="h-6 w-6" />
           </button>
         </template>
         <template #content>
@@ -80,20 +83,20 @@
       <NuxtLink
         v-if="isJobSeeker"
         to="/dashboard/cv"
-        class="btn btn-ghost-primary text-sm max-lg:w-9 max-lg:h-9 max-lg:p-2"
+        class="btn header-chip text-sm max-lg:h-9 max-lg:w-9 max-lg:p-2"
         aria-label="رزومه من"
       >
         <Icon name="svg:work-history-outline" size="16" />
-        <span class="max-lg:hidden text-text-tertiary">رزومه من</span>
+        <span class="max-lg:hidden">رزومه من</span>
       </NuxtLink>
       <m-dropdown v-else>
         <template #btn>
           <button
-            class="btn btn-ghost-primary text-sm max-lg:w-9 max-lg:h-9 max-lg:p-2"
+            class="btn header-chip text-sm max-lg:h-9 max-lg:w-9 max-lg:p-2"
             tabindex="0"
           >
-            <Icon name="svg:plus-blue" size="16" />
-            <span class="max-lg:hidden text-text-tertiary">ایجاد کردن</span>
+            <Icon name="svg:plus-blue" size="16" class="header-glyph" />
+            <span class="max-lg:hidden">ایجاد کردن</span>
           </button>
         </template>
         <template #content>
@@ -115,6 +118,9 @@
 </template>
 
 <script setup lang="ts">
+const headerClass =
+  "dashboard-header fixed right-0 left-0 z-1200 flex h-16 items-center justify-between bg-[linear-gradient(91.84deg,var(--color-brand-gradient-from)_0%,var(--color-brand-gradient-to)_145.63%)] px-4";
+
 const { collapsed, toggle } = useDashboardSidebar();
 const { unreadCount, fetchNotifications } = useNotifications();
 const { breadcrumbs } = useDashboardBreadcrumbs();
@@ -152,3 +158,29 @@ const createMenuItems = [
   },
 ];
 </script>
+
+<style scoped>
+.dashboard-header :deep(.header-glyph) {
+  filter: brightness(0) invert(1);
+}
+
+.header-action {
+  border: none;
+  background-color: transparent;
+  color: white;
+}
+
+.header-action:hover {
+  background-color: rgb(255 255 255 / 0.12);
+}
+
+.header-chip {
+  border: none;
+  background-color: rgb(255 255 255 / 0.14);
+  color: white;
+}
+
+.header-chip:hover {
+  background-color: rgb(255 255 255 / 0.22);
+}
+</style>

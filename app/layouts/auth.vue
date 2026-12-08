@@ -14,7 +14,7 @@
   min-height: 100dvh;
   align-items: stretch;
   overflow-x: clip;
-  background-color: var(--color-brand-gray-surface);
+  background-color: #fff;
   padding-top: max(4px, env(safe-area-inset-top));
   padding-right: max(4px, env(safe-area-inset-right));
   padding-bottom: max(4px, env(safe-area-inset-bottom));

@@ -56,10 +56,14 @@ export function useCurrentUser() {
       | Record<string, unknown>
       | null
       | undefined;
-    const value = user.value?.name ?? personal?.name;
-    if (typeof value !== "string") return "—";
-    const trimmed = value.trim();
-    return trimmed || "—";
+    const accountName =
+      typeof user.value?.name === "string" ? user.value.name.trim() : "";
+    const resumeName =
+      typeof personal?.name === "string" ? personal.name.trim() : "";
+    // Job seekers rename themselves on the resume. The account name lags until
+    // the full profile is saved or refreshed, so the sidebar follows the resume.
+    const value = isJobSeeker.value ? resumeName || accountName : accountName;
+    return value || "—";
   });
 
   const avatar = computed(() => {

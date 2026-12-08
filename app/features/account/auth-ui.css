@@ -255,6 +255,19 @@
   cursor: not-allowed;
 }
 
+/* Phones only: the role picker stacks three cards, and the shared 48px
+   brand gap pushes «فرصت‌های شغلی» under the browser chrome. */
+@media (max-width: 599px) {
+  .auth-ui .auth-card--choices .card-body {
+    gap: 8px;
+    padding-top: 8px;
+  }
+
+  .auth-ui .auth-card--choices .auth-title {
+    line-height: 1.35;
+  }
+}
+
 @media (min-width: 600px) {
   .auth-ui .auth-card .card-body {
     padding: 32px;

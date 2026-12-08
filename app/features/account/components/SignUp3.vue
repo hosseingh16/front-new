@@ -1,5 +1,5 @@
 <template>
-  <DaisyCard class="auth-card w-full max-w-[1052px]">
+  <DaisyCard class="auth-card auth-card--choices w-full max-w-[1052px]">
     <AuthBrand to="/" />
 
     <div class="flex w-full flex-col gap-3">
@@ -12,11 +12,11 @@
 
       <h1 class="auth-title">نوع درخواست جدید:</h1>
 
-      <div class="grid grid-cols-1 gap-4 min-[1052px]:grid-cols-3">
+      <div class="grid grid-cols-1 gap-3 min-[600px]:gap-4 min-[1052px]:grid-cols-3">
         <div
           v-for="item in items"
           :key="item.id"
-          class="auth-choice flex h-full cursor-pointer flex-row items-center py-4 min-[1052px]:flex-col min-[1052px]:p-6"
+          class="auth-choice flex h-full cursor-pointer flex-row items-center py-2.5 min-[600px]:py-4 min-[1052px]:flex-col min-[1052px]:p-6"
           :class="{ 'pointer-events-none opacity-60': pendingId !== null }"
           @click="onSelect(item)"
         >
@@ -28,7 +28,7 @@
             <p class="font-yb-bold text-lg text-brand-text sm:text-xl min-[1052px]:-mt-10">
               {{ item.title }}
             </p>
-            <p class="my-2 leading-7 text-brand-text-tertiary max-[1052px]:text-sm">
+            <p class="my-1 leading-6 text-brand-text-tertiary max-[1052px]:text-sm min-[600px]:my-2 min-[600px]:leading-7">
               {{ item.description }}
             </p>
             <button

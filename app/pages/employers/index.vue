@@ -1,5 +1,5 @@
 <template>
-  <div class="w-full bg-white text-brand-text">
+  <div :dir="direction" class="w-full bg-white text-brand-text">
     <section class="pb-6 pt-6 lg:pb-8 lg:pt-9">
       <div class="custom-pad mx-auto w-full max-w-[1536px]">
       <nav class="flex items-center gap-2 text-[13px] leading-[1.7] text-brand-text-passive">
@@ -66,6 +66,7 @@
       </div>
     </section>
 
+    <!--
     <section
       class="bg-[linear-gradient(90deg,rgba(0,176,224,0.08),rgba(0,17,91,0.08))] py-6"
     >
@@ -119,6 +120,7 @@
         </div>
       </div>
     </section>
+    -->
 
     <section class="bg-brand-gray-light py-10 lg:py-16">
       <div class="custom-pad mx-auto w-full max-w-[1536px]">
@@ -151,9 +153,6 @@
                   :key="point"
                   class="flex items-center gap-2.5"
                 >
-                  <p class="min-w-0 flex-1 text-base font-semibold leading-[1.7] text-brand-text">
-                    {{ point }}
-                  </p>
                   <div class="flex w-7 shrink-0 flex-col items-center">
                     <span
                       v-if="index < card.points.length - 1"
@@ -173,6 +172,9 @@
                       aria-hidden="true"
                     />
                   </div>
+                  <p class="min-w-0 flex-1 text-start text-base font-semibold leading-[1.7] text-brand-text">
+                    {{ point }}
+                  </p>
                 </div>
               </div>
               <IntentLink
@@ -262,10 +264,10 @@
           <article
             v-for="feature in resumeFeatures"
             :key="feature.title"
-            class="rounded-lg border-r-[3px] border-brand-primary bg-white p-4"
+            class="rounded-lg border-s-[3px] border-brand-primary bg-white p-4"
           >
             <h3
-              class="flex h-8 items-center justify-center border-r-2 border-brand-primary bg-brand-primary-8 px-2 text-center text-base font-bold leading-[1.7] text-[#001926]"
+              class="flex h-8 items-center justify-center border-s-2 border-brand-primary bg-brand-primary-8 px-2 text-center text-base font-bold leading-[1.7] text-[#001926]"
             >
               {{ feature.title }}
             </h3>
@@ -301,7 +303,7 @@
               >
                 <button
                   type="button"
-                  class="flex h-16 w-full items-center justify-between gap-3 px-4 text-right"
+                  class="flex h-16 w-full items-center justify-between gap-3 px-4 text-start"
                   :class="
                     expandedProcessStep === index
                       ? 'bg-brand-secondary text-white'
@@ -369,32 +371,32 @@
     <section class="py-8 lg:py-12">
       <div class="custom-pad mx-auto w-full max-w-[1536px]">
       <div
-        class="mx-auto flex max-w-[1136px] flex-col items-center gap-8 lg:flex-row lg:items-center lg:justify-between"
+        class="mx-auto flex w-full max-w-[1136px] flex-col items-center gap-8 hd:flex-row hd:items-center hd:justify-between"
       >
-        <div class="order-1 flex w-full max-w-[600px] flex-col items-end gap-6 lg:order-1">
-          <div class="flex flex-col items-end gap-2">
+        <div class="flex w-full max-w-[616px] shrink-0 flex-col items-start gap-6">
+          <div class="flex w-full max-w-[600px] flex-col items-start gap-2">
             <span
               class="inline-flex h-8 items-center rounded-brand-xl bg-brand-secondary-8 px-2 text-sm font-semibold leading-[1.7] text-brand-secondary"
             >
               مزیت ثبت آگهی در ها‌ی‌حساب
             </span>
             <h2
-              class="font-yb-extraBold text-[28px] leading-normal text-brand-secondary lg:text-[34px]"
+              class="w-full text-start font-yb-extraBold text-[28px] leading-normal text-brand-secondary lg:text-[34px]"
             >
               آگهی شما را جلوی چشم حسابدارها می‌بریم
             </h2>
-            <p class="text-lg font-semibold leading-[1.7] text-brand-secondary">
+            <p class="max-w-[494px] text-start text-lg font-semibold leading-[1.7] text-brand-secondary">
               برای افزایش دیده شدن و جذب سریع حسابدار آگهی استخدام و پروژه شما در شبکه های اجتمائی های‌حساب نیز معرفی می‌شود.
             </p>
           </div>
-          <div class="flex w-full flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-end">
+          <div class="flex w-full flex-col gap-2 min-[680px]:flex-row min-[680px]:flex-nowrap">
             <div
               v-for="channel in channels"
               :key="channel.label"
-              class="flex h-11 w-full items-center justify-end gap-2 rounded-lg bg-brand-primary-16 px-2 py-1 sm:w-[200px]"
+              class="flex h-11 w-full shrink-0 items-center justify-start gap-2 rounded-lg bg-brand-primary-16 px-2 py-1 min-[680px]:w-[200px]"
             >
               <img :src="channel.icon" alt="" width="30" height="28" class="shrink-0" />
-              <span class="text-base font-semibold leading-[1.7] text-brand-secondary">
+              <span class="whitespace-nowrap text-start text-base font-semibold leading-[1.7] text-brand-secondary">
                 {{ channel.label }}
               </span>
             </div>
@@ -405,7 +407,7 @@
           alt="معرفی آگهی در تلگرام، بله و های‌حساب"
           width="512"
           height="435"
-          class="order-2 h-auto w-full max-w-[512px] lg:order-2"
+          class="h-auto w-full max-w-[512px] hd:min-w-0 hd:shrink"
         />
       </div>
       </div>
@@ -423,7 +425,9 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: "landing" });
+definePageMeta({ layout: "landing", direction: "rtl" });
+
+const direction = usePageDirection();
 
 import heroIllustration from "~/assets/images/employers/hero.jpg";
 import resumeBackground from "~/assets/images/employers/resume-bg.svg";
@@ -436,28 +440,28 @@ import iconWorkOrange from "~/assets/images/employers/icon-work-orange.svg";
 import iconNewspaper from "~/assets/images/employers/icon-newspaper.svg";
 import iconTelegram from "~/assets/images/employers/icon-telegram.svg";
 import iconInstagram from "~/assets/images/employers/icon-instagram.svg";
-import logoIranZamin from "~/assets/images/employers/logo-iranzamin.svg";
-import logoEghtesad from "~/assets/images/employers/logo-eghtesad.svg";
-import logoDey from "~/assets/images/employers/logo-dey.svg";
-import logoBlu from "~/assets/images/employers/logo-blu.svg";
-import logoMarkazi from "~/assets/images/employers/logo-markazi.svg";
+// import logoIranZamin from "~/assets/images/employers/logo-iranzamin.svg";
+// import logoEghtesad from "~/assets/images/employers/logo-eghtesad.svg";
+// import logoDey from "~/assets/images/employers/logo-dey.svg";
+// import logoBlu from "~/assets/images/employers/logo-blu.svg";
+// import logoMarkazi from "~/assets/images/employers/logo-markazi.svg";
 import FaqSection from "~/components/Elements/FaqSection.vue";
 import { FAQ_TYPE, faqsByType } from "~/data/faqs";
 import { paths } from "~/routes";
 
-const companies = [
-  { logo: logoIranZamin, width: 48, height: 48 },
-  { logo: logoEghtesad, width: 48, height: 48 },
-  { logo: logoDey, width: 48, height: 47 },
-  { logo: logoBlu, width: 68, height: 47 },
-  { logo: logoMarkazi, width: 48, height: 48 },
-];
+// const companies = [
+//   { logo: logoIranZamin, width: 48, height: 48 },
+//   { logo: logoEghtesad, width: 48, height: 48 },
+//   { logo: logoDey, width: 48, height: 47 },
+//   { logo: logoBlu, width: 68, height: 47 },
+//   { logo: logoMarkazi, width: 48, height: 48 },
+// ];
 
-const trustStats = [
-  { value: "+2 میلیون", label: "کسب و کار در شبکه" },
-  { value: "+24,000", label: "پروژه و آگهی" },
-  { value: "+24,000", label: "حسابدار حرفه ای" },
-];
+// const trustStats = [
+//   { value: "+2 میلیون", label: "کسب و کار در شبکه" },
+//   { value: "+24,000", label: "پروژه و آگهی" },
+//   { value: "+24,000", label: "حسابدار حرفه ای" },
+// ];
 
 const serviceCards = [
   {
@@ -554,9 +558,9 @@ const processSteps = [
 ];
 
 const channels = [
-  { label: "پست در کانال بله", icon: iconTelegram },
-  { label: "پست در کانال تلگرام", icon: iconTelegram },
   { label: "استوری در اینستاگرام", icon: iconInstagram },
+  { label: "پست در کانال تلگرام", icon: iconTelegram },
+  { label: "پست در کانال بله", icon: iconTelegram },
 ];
 
 const faqCategories = [

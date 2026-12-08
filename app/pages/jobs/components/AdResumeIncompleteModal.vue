@@ -43,17 +43,17 @@
         </div>
       </div>
 
-      <div class="mt-6 grid grid-cols-2 gap-3">
+      <div class="mt-6 flex items-center gap-3">
         <NuxtLink
           to="/dashboard/cv"
-          class="btn btn-primary flex h-10 w-full items-center justify-center"
+          class="btn btn-primary flex h-10 min-h-10 min-w-0 flex-1 items-center justify-center whitespace-nowrap px-2 text-sm sm:px-4 sm:text-base"
           @click="closeModal"
         >
           رفتن به رزومه‌ساز
         </NuxtLink>
         <button
           type="button"
-          class="btn btn-outline h-10 w-full border-gray-200 text-text-tertiary"
+          class="btn btn-outline h-10 min-h-10 flex-none whitespace-nowrap border-gray-200 px-4 text-sm text-text-tertiary sm:flex-1 sm:text-base"
           @click="closeModal"
         >
           انصراف
