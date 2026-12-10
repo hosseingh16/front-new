@@ -27,14 +27,14 @@
         <h2 :class="headingClass">
           {{ title }}
         </h2>
-        <p :class="subtitleClass">
+        <p v-if="subtitle" :class="subtitleClass">
           {{ subtitle }}
         </p>
       </div>
     </div>
 
     <div
-      v-if="isBrand"
+      v-if="isBrand && categories.length > 1"
       class="relative z-10 flex min-h-11 w-full items-center justify-center overflow-x-auto px-2.5 py-2.5"
     >
       <div
@@ -75,7 +75,7 @@
       </div>
     </div>
     <div
-      v-else
+      v-else-if="categories.length > 1"
       class="relative z-10 mx-auto mt-8 grid max-w-xl grid-cols-2 gap-2 [&>.btn]:h-10 [&>.btn]:rounded-[8px] [&>.btn]:text-sm"
       :class="tabsClass"
     >

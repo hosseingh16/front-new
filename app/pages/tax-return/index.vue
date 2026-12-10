@@ -218,9 +218,10 @@
 
     <!-- FAQ -->
     <FaqSection
-      :categories="faqCategories"
-      :items="faqs"
+      :categories="taxReturnFaqs.categories"
+      :items="taxReturnFaqs.items"
       title="سوالی درباره اظهارنامه مالیاتی دارید؟ پاسخگوی شما هستیم"
+      subtitle=""
     />
 
     <TaxReturnRequestModal ref="requestModalRef" />
@@ -238,7 +239,7 @@ import banner from "~/assets/vectors/pages/tax-return/banner.webp";
 import heroDesktop from "~/assets/vectors/pages/tax-return/hero-image.svg";
 import heroMobile from "~/assets/vectors/pages/tax-return/hero-image-mobile.svg";
 import FaqSection from "~/components/Elements/FaqSection.vue";
-import { FAQ_TYPE, faqCategoriesByType, faqsByType } from "~/data/faqs";
+import { taxReturnFaqs } from "~/data/faqs";
 import TaxReturnRequestModal from "./components/TaxReturnRequestModal.vue";
 
 const requestModalRef = ref<InstanceType<typeof TaxReturnRequestModal> | null>(
@@ -305,12 +306,6 @@ const benefits = [
       "از زمان ثبت درخواست تا انجام نهایی اظهارنامه، تیم‌های های‌حساب در کنار شماست تا فرآیند همکاری سریع‌تر و شفاف‌تر پیش برود.",
   },
 ];
-
-const faqCategories = faqCategoriesByType(
-  FAQ_TYPE.consulting,
-  FAQ_TYPE.general,
-);
-const faqs = faqsByType(FAQ_TYPE.consulting, FAQ_TYPE.general);
 
 const expandedProcessStep = ref(-1);
 

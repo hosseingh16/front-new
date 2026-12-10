@@ -180,8 +180,9 @@
 
     <FaqSection
       class="custom-pad mt-4"
-      :categories="faqCategories"
-      :items="faqs"
+      subtitle=""
+      :categories="taxReturnFaqs.categories"
+      :items="taxReturnFaqs.items"
     />
 
     <TaxReturnRequestModal
@@ -197,7 +198,7 @@ import consulting from "~/assets/vectors/illustrations/consulting.svg";
 import FaqSection from "~/components/Elements/FaqSection.vue";
 import NoResult from "~/components/Elements/NoResult.vue";
 import Pagination from "~/components/Elements/Pagination.vue";
-import { FAQ_TYPE, faqCategoriesByType, faqsByType } from "~/data/faqs";
+import { taxReturnFaqs } from "~/data/faqs";
 import TaxReturnRequestModal from "../components/TaxReturnRequestModal.vue";
 import ConsultantListCard from "./components/ConsultantListCard.vue";
 import type { TaxReturnConsultant } from "~/types/tax-return-consultant";
@@ -349,12 +350,6 @@ function onPageChange(nextPage: number) {
   page.value = nextPage;
   scrollToSection("consultants-results");
 }
-
-const faqCategories = faqCategoriesByType(
-  FAQ_TYPE.consulting,
-  FAQ_TYPE.general,
-);
-const faqs = faqsByType(FAQ_TYPE.consulting, FAQ_TYPE.general);
 
 definePageMeta({
   robots: true,

@@ -197,7 +197,6 @@
       tone="brand"
       :show-patterns="false"
       title="پاسخ به رایج‌ترین سوالات درباره خدمات های‌حساب"
-      subtitle="برای یافتن پاسخ، می‌توانید از دسته‌بندی‌های زیر استفاده کنید"
       :categories="homeFaqCategories"
       :items="homeFaqs"
     />
@@ -387,7 +386,7 @@ import type { AdList } from "~/types";
 import type { ApiResponse } from "~/types/api";
 import type { Opportunity } from "~/types/opportunity";
 import FaqSection from "~/components/Elements/FaqSection.vue";
-import { FAQ_TYPE, faqs } from "~/data/faqs";
+import { homeFaqCategories, homeFaqs } from "~/data/faqs";
 import type { AccountRole } from "~/features/account/types";
 import { paths } from "~/routes";
 import { matchesEmploymentType } from "~/utils/ad-seo";
@@ -430,12 +429,6 @@ const jobType = ref<HomeJobType>("all");
 //     avatarClass: "from-[#82E8F2] to-[#FFFFFF] p-2",
 //   },
 // ];
-const HOME_FAQ_PROJECT = 5;
-
-function faqAnswer(question: string) {
-  return faqs.find((item) => item.question === question)?.answer ?? "";
-}
-
 type HomePost = {
   id?: number | string;
   link?: string;
@@ -467,43 +460,6 @@ function postPlainText(value: unknown) {
     .replace(/\s+/g, " ")
     .trim();
 }
-
-const homeFaqCategories = [
-  { id: FAQ_TYPE.general, label: "عمومی" },
-  { id: FAQ_TYPE.hiring, label: "استخدام حسابدار" },
-  { id: HOME_FAQ_PROJECT, label: "پروژه حسابداری" },
-  { id: FAQ_TYPE.resume, label: "رزومه ساز" },
-];
-
-const homeFaqs = [
-  {
-    type: FAQ_TYPE.general,
-    question: "های‌حساب چیست و چه خدماتی ارائه می‌دهد ؟",
-    answer: faqAnswer("های‌حساب چیست؟"),
-  },
-  {
-    type: FAQ_TYPE.general,
-    question: "آیا استفاده از خدمات های‌حساب هزینه دارد ؟",
-    answer: faqAnswer("آیا استفاده از سایت برای کاربران هزینه دارد؟"),
-  },
-  {
-    type: FAQ_TYPE.general,
-    question: "چه کسانی می‌توانند از خدمات های‌حساب استفاده کنند؟",
-    answer: faqAnswer("چه کسانی می‌توانند از خدمات سایت استفاده کنند؟"),
-  },
-  ...faqs
-    .filter((item) => item.type === FAQ_TYPE.hiring)
-    .map((item) => ({ ...item })),
-  ...faqs
-    .filter(
-      (item) =>
-        item.type === FAQ_TYPE.hiring && item.question.includes("پروژه"),
-    )
-    .map((item) => ({ ...item, type: HOME_FAQ_PROJECT })),
-  ...faqs
-    .filter((item) => item.type === FAQ_TYPE.resume)
-    .map((item) => ({ ...item })),
-];
 
 const serviceButtonClass =
   "btn btn-brand-secondary-outline relative mt-auto h-10 w-[206px] max-w-full group-hover:border-brand-primary! group-hover:bg-brand-primary! group-hover:text-brand-secondary!";

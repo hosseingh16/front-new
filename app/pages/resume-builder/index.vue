@@ -487,9 +487,9 @@
       tone="brand"
       :show-patterns="false"
       title="سؤالات متداول درباره خدمات رزومه ساز"
-      subtitle="برای یافتن پاسخ، می‌توانید از دسته‌بندی‌های زیر استفاده کنید"
-      :categories="faqCategories"
-      :items="faqItems"
+      subtitle=""
+      :categories="resumeBuilderFaqs.categories"
+      :items="resumeBuilderFaqs.items"
     />
   </div>
 </template>
@@ -497,7 +497,7 @@
 <script setup lang="ts">
 import type { AccountRole } from "~/features/account/types";
 import FaqSection from "~/components/Elements/FaqSection.vue";
-import { FAQ_TYPE, faqCategoriesByType, faqsByType } from "~/data/faqs";
+import { resumeBuilderFaqs } from "~/data/faqs";
 import carouselHand from "~/assets/images/pages/resume-builder/carousel-hand.svg";
 import carouselHands from "~/assets/images/pages/resume-builder/carousel-hands.svg";
 import carouselPen from "~/assets/images/pages/resume-builder/carousel-pen.svg";
@@ -675,9 +675,6 @@ const channels = [
   { label: "پست در کانال تلگرام", icon: iconTelegram },
   { label: "استوری در اینستاگرام", icon: iconInstagram },
 ];
-
-const faqCategories = faqCategoriesByType(FAQ_TYPE.resume, FAQ_TYPE.general);
-const faqItems = faqsByType(FAQ_TYPE.resume, FAQ_TYPE.general);
 
 useSeoMeta({
   title: "رزومه ساز حسابداری، تخصصی و رایگان | های‌حساب",

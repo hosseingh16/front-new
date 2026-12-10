@@ -418,8 +418,9 @@
       tone="brand"
       :show-patterns="false"
       title="سوالی دارید ؟ ما پاسخگو هستیم"
-      :categories="faqCategories"
-      :items="faqs"
+      subtitle=""
+      :categories="employerFaqs.categories"
+      :items="employerFaqs.items"
     />
   </div>
 </template>
@@ -446,7 +447,7 @@ import iconInstagram from "~/assets/images/employers/icon-instagram.svg";
 // import logoBlu from "~/assets/images/employers/logo-blu.svg";
 // import logoMarkazi from "~/assets/images/employers/logo-markazi.svg";
 import FaqSection from "~/components/Elements/FaqSection.vue";
-import { FAQ_TYPE, faqsByType } from "~/data/faqs";
+import { employerFaqs } from "~/data/faqs";
 import { paths } from "~/routes";
 
 // const companies = [
@@ -562,12 +563,6 @@ const channels = [
   { label: "پست در کانال تلگرام", icon: iconTelegram },
   { label: "پست در کانال بله", icon: iconTelegram },
 ];
-
-const faqCategories = [
-  { id: FAQ_TYPE.hiring, label: "کارفرمایان" },
-  { id: FAQ_TYPE.general, label: "عمومی" },
-];
-const faqs = faqsByType(FAQ_TYPE.hiring, FAQ_TYPE.general);
 
 const expandedProcessStep = ref(0);
 

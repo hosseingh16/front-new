@@ -283,7 +283,11 @@
 
     <m-calc-divider class="mb-6" />
     <!-- FAQ -->
-    <FaqSection :categories="faqCategories" :items="faqs" />
+    <FaqSection
+      subtitle=""
+      :categories="projectRegisterFaqs.categories"
+      :items="projectRegisterFaqs.items"
+    />
   </div>
 </template>
 
@@ -299,7 +303,7 @@ import type { Testimonial } from "~/components/Elements/Testimonials.vue";
 import type { ApiResponse } from "~/types/api";
 import type { ProjectList } from "~/types/project";
 import FaqSection from "~/components/Elements/FaqSection.vue";
-import { FAQ_TYPE, faqCategoriesByType, faqsByType } from "~/data/faqs";
+import { projectRegisterFaqs } from "~/data/faqs";
 import type { AccountRole } from "~/features/account/types";
 import { paths } from "~/routes";
 
@@ -345,9 +349,6 @@ const testimonials: Testimonial[] = [
     avatarClass: "from-[#82E8F2] to-[#FFFFFF] p-2",
   },
 ];
-
-const faqCategories = faqCategoriesByType(FAQ_TYPE.hiring, FAQ_TYPE.general);
-const faqs = faqsByType(FAQ_TYPE.hiring, FAQ_TYPE.general);
 
 const projects = ref<ProjectList[]>([]);
 const activeProjectPage = ref(1);

@@ -95,7 +95,7 @@ import JobFiltersSidebar from "~/components/Elements/JobFiltersSidebar.vue";
 import NoResult from "~/components/Elements/NoResult.vue";
 import Pagination from "~/components/Elements/Pagination.vue";
 import FaqSection from "~/components/Elements/FaqSection.vue";
-import { FAQ_TYPE, faqCategoriesByType, faqsByType } from "~/data/faqs";
+import { jobListingFaqCategories, jobListingFaqs } from "~/data/faqs";
 import {
   areRouteQueriesEqual,
   jobFiltersToRouteQuery,
@@ -400,8 +400,8 @@ onUnmounted(() => {
   if (urlSyncTimer) clearTimeout(urlSyncTimer);
 });
 
-const faqCategories = faqCategoriesByType(FAQ_TYPE.resume, FAQ_TYPE.hiring);
-const faqs = faqsByType(FAQ_TYPE.resume, FAQ_TYPE.hiring);
+const faqCategories = jobListingFaqCategories;
+const faqs = jobListingFaqs;
 
 const selectedLocationName = useAdsListLocationLabel(jobFilters);
 
