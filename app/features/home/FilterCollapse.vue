@@ -1,24 +1,60 @@
 <template>
-  <div class="collapse join-item border-base-300 border-b">
+  <div
+    class="collapse"
+    :class="
+      appearance === 'brand'
+        ? 'listing-filters__collapse'
+        : 'join-item border-base-300 border-b'
+    "
+  >
     <input v-model="open" type="checkbox" />
     <div
-      class="collapse-title px-3 font-semibold flex justify-between items-center gap-1"
+      class="collapse-title flex items-center justify-between gap-1 font-semibold"
+      :class="appearance === 'brand' ? 'listing-filters__title' : 'px-3'"
     >
-      <div class="flex items-center gap-1">
+      <div
+        class="flex items-center gap-1"
+        :class="appearance === 'brand' ? 'min-w-0' : ''"
+      >
         <slot name="title" />
       </div>
-      <icons-chevron class="transition-all" :class="{ 'rotate-180': open }" />
+      <img
+        v-if="appearance === 'brand'"
+        class="listing-filters__chevron"
+        :src="open ? chevronUpUrl : chevronDownUrl"
+        width="24"
+        height="24"
+        alt=""
+      />
+      <icons-chevron
+        v-else
+        class="transition-all"
+        :class="{ 'rotate-180': open }"
+      />
     </div>
-    <div class="collapse-content px-3">
+    <div
+      class="collapse-content"
+      :class="appearance === 'brand' ? 'listing-filters__content' : 'px-3'"
+    >
       <slot name="content" />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{
-  expand?: boolean;
-}>();
+import type { ListingFiltersAppearance } from "~/composables/job-filters-context";
+import chevronDownUrl from "~/assets/vectors/listing-filters/chevron-down.svg?url";
+import chevronUpUrl from "~/assets/vectors/listing-filters/chevron-up.svg?url";
+
+const props = withDefaults(
+  defineProps<{
+    expand?: boolean;
+    appearance?: ListingFiltersAppearance;
+  }>(),
+  {
+    appearance: "default",
+  },
+);
 
 const open = ref(!!props.expand);
 

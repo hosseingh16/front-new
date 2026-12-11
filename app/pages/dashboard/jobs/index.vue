@@ -22,13 +22,16 @@
       </div>
     </section>
 
-    <div class="mt-4 grid min-w-0 items-start gap-4 md:grid-cols-7">
+    <div
+      class="mt-4 grid min-w-0 items-start gap-4 md:grid-cols-[302px_minmax(0,1fr)]"
+    >
       <JobFiltersSidebar
         v-model="jobFilters"
-        class="col-span-full min-w-0 md:col-span-2"
+        appearance="brand"
+        class="col-span-full min-w-0 md:col-auto md:w-[302px]"
       />
 
-      <div id="ads-results" class="col-span-full min-w-0 md:col-span-5">
+      <div id="ads-results" class="col-span-full min-w-0 md:col-auto">
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
           <template v-if="loading">
             <ItemBox
