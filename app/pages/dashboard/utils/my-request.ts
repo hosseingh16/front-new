@@ -79,7 +79,7 @@ export function getEmploymentTypeMeta(
   return {
     label: normalized || 'تمام وقت',
     icon: 'svg:briefcase',
-    className: 'bg-[rgba(72,100,225,0.08)]',
+    className: 'bg-brand-primary-8',
   }
 }
 

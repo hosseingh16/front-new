@@ -123,6 +123,15 @@
   --color-brand-info-bg: #0098e714;
   --color-brand-warning-bg: #fcf7f3;
 
+  /* Opportunity cards. Job and project washes alias the shared brand tints.
+     Company avatar green is the shared logo plate used on these cards. */
+  --color-opportunity-card: #ffffff;
+  --color-opportunity-job-surface: var(--color-brand-primary-8);
+  --color-opportunity-job-border: var(--color-brand-primary-16);
+  --color-opportunity-project-surface: var(--color-brand-warning-bg);
+  --color-opportunity-project-border: var(--color-brand-warning-bg);
+  --color-company-avatar-surface: #ecf4d9;
+
   --radius-brand-none: 0px;
   --radius-brand-md: 6px;
   --radius-brand-lg: 8px;

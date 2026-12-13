@@ -1,8 +1,7 @@
 <template>
-  <div class="bg-surface-50">
-    <section
-      class="bg-[url('/images/bg-6.png')] md:bg-[url('/images/bg-5.png')] bg-no-repeat bg-top md:bg-position-[center_-150px]"
-    >
+  <div class="relative isolate bg-surface-50">
+    <PageBackgroundPattern />
+    <section>
       <div class="custom-pad flex flex-col items-center gap-4">
         <h1
           class="font-yb-bold text-[23px] lg:text-[46px] lg:leading-[1.7] text-center text-brand-secondary mt-12 md:mt-28"
