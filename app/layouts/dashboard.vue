@@ -1,15 +1,13 @@
 <template>
   <div dir="rtl" :class="{ dark: isDark }">
     <div class="min-h-screen bg-surface-50">
+      <panel-header />
+      <panel-sidebar :sidebar-menu="sidebarMenu" />
       <div
-        class="bg-surface-50 flex flex-col justify-between max-w-384 w-full m-auto"
+        class="min-h-screen no-scrollbar mt-16 w-full py-6 pl-4 pr-4 max-lg:pb-28 transition-[padding] duration-300"
+        :class="collapsed ? 'lg:pr-4' : 'lg:pr-[calc(18rem+16px)]'"
       >
-        <panel-header />
-        <panel-sidebar :sidebar-menu="sidebarMenu" />
-        <div
-          class="min-h-screen no-scrollbar mt-16 flex-1 max-lg:pb-28 pl-4 pr-4 py-6 md-h-full transition-[padding] duration-300"
-          :class="collapsed ? 'lg:pr-4' : 'lg:pr-76'"
-        >
+        <div class="me-auto w-full max-w-384">
           <DashboardStatusAlert
             v-if="welcomeAlert"
             class="mb-5"
@@ -19,8 +17,8 @@
           />
           <slot />
         </div>
-        <panel-bottom-navigation />
       </div>
+      <panel-bottom-navigation />
     </div>
   </div>
 </template>

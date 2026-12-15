@@ -26,11 +26,20 @@ export function useJobFilters(model?: Ref<JobFiltersModel>) {
   const selectedBenefits = ref<Array<string | number>>([])
   const selectedProvinces = ref<number[]>([])
 
-  const adTypeOptions = computed(() =>
-    employmentTypes.value.filter((item) =>
-      ['full_time', 'part_time', 'project_based'].includes(String(item.value)),
-    ),
-  )
+  const adTypeOptions = computed(() => {
+    const options = employmentTypes.value.filter((item) =>
+      ['full_time', 'part_time'].includes(String(item.value)),
+    )
+    const projectOption = { value: 'project_based', label: 'پروژه' }
+    const partTimeIndex = options.findIndex(
+      (item) => String(item.value) === 'part_time',
+    )
+
+    if (partTimeIndex === -1) options.push(projectOption)
+    else options.splice(partTimeIndex + 1, 0, projectOption)
+
+    return options
+  })
 
   const contractTypeOptions = computed(() =>
     employmentTypes.value.filter((item) =>

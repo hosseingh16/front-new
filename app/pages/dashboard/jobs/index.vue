@@ -22,19 +22,22 @@
       </div>
     </section>
 
-    <div class="mt-4 grid min-w-0 items-start gap-4 md:grid-cols-7">
+    <div
+      class="mt-4 grid min-w-0 items-start gap-4 md:grid-cols-[302px_minmax(0,1fr)]"
+    >
       <JobFiltersSidebar
         v-model="jobFilters"
-        class="col-span-full min-w-0 md:col-span-2"
+        appearance="brand"
+        class="col-span-full min-w-0 md:col-auto md:w-[302px]"
       />
 
-      <div id="ads-results" class="col-span-full min-w-0 md:col-span-5">
+      <div id="ads-results" class="col-span-full min-w-0 md:col-auto">
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
           <template v-if="loading">
-            <ItemBox
+            <OpportunityCard
               v-for="n in 6"
               :key="`skeleton-${n}`"
-              variant="ad"
+              variant="job"
               loading
             />
           </template>
@@ -51,11 +54,11 @@
             wrapper-class="col-span-full"
           />
 
-          <ItemBox
+          <OpportunityCard
             v-for="opportunity in opportunities"
             v-else
             :key="`${opportunity.type}-${opportunity.item.id}`"
-            :variant="opportunity.type === 'project' ? 'project' : 'ad'"
+            :variant="opportunity.type === 'project' ? 'project' : 'job'"
             :item="opportunity.item"
           />
         </div>
@@ -73,7 +76,7 @@
 </template>
 
 <script setup lang="ts">
-import ItemBox from "~/components/Elements/item-box.vue";
+import OpportunityCard from "~/components/Elements/OpportunityCard.vue";
 import JobFiltersSidebar from "~/components/Elements/JobFiltersSidebar.vue";
 import NoResult from "~/components/Elements/NoResult.vue";
 import Pagination from "~/components/Elements/Pagination.vue";

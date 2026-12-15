@@ -86,16 +86,16 @@
 
     <section v-else>
       <div class="flex items-center justify-between gap-3">
-        <h2 class="font-yb-bold text-lg text-text-primary md:text-xl">
-          آخرین درخواست های شغلی
+        <h2 class="font-yb-bold text-lg leading-[1.7] text-text-primary">
+          درخواست‌های شغلی
         </h2>
         <NuxtLink
           to="/dashboard/my-requests"
-          class="inline-flex h-8 items-center gap-1 rounded-md bg-[rgba(72,100,225,0.08)] px-3 text-sm font-semibold text-primary-500 transition-opacity hover:opacity-80"
+          class="inline-flex h-8 items-center gap-1 rounded-md border border-brand-secondary px-3 text-sm font-semibold leading-[1.7] text-brand-secondary transition-opacity hover:opacity-80"
         >
           مشاهده همه
           <Icon
-            name="svg:receive-briefcase"
+            name="svg:chevron-left-secondary"
             size="20"
             class="size-5 shrink-0"
           />

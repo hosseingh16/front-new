@@ -119,7 +119,7 @@
 
 <script setup lang="ts">
 const headerClass =
-  "dashboard-header fixed right-0 left-0 z-1200 flex h-16 items-center justify-between bg-[linear-gradient(91.84deg,var(--color-brand-gradient-from)_0%,var(--color-brand-gradient-to)_145.63%)] px-4";
+  "dashboard-header fixed top-0 right-0 left-0 z-1200 flex h-16 items-center justify-between bg-[linear-gradient(91.84deg,var(--color-brand-gradient-from)_0%,var(--color-brand-gradient-to)_145.63%)] px-4";
 
 const { collapsed, toggle } = useDashboardSidebar();
 const { unreadCount, fetchNotifications } = useNotifications();

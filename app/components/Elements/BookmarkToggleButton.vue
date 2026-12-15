@@ -1,22 +1,31 @@
 <template>
   <button
     type="button"
-    class="flex cursor-pointer items-center justify-center gap-1 rounded-lg border-2 border-gray-default bg-surface-50 text-sm text-text-tertiary transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-60 ml-2.5 sm:ml-0"
-    :class="iconOnly ? 'h-9 w-9 p-0' : 'h-9 px-4'"
+    :class="buttonClass"
     :disabled="loading"
     :aria-label="bookmarked ? 'حذف نشان' : 'نشان کردن'"
     @click="toggleBookmark"
   >
-    <Icon
-      :name="
-        bookmarked
-          ? 'material-symbols:bookmark'
-          : 'material-symbols:bookmark-outline'
-      "
-      size="20"
-      :class="bookmarked ? 'text-primary-500' : ''"
-    />
-    <span class="sm-hidden" v-if="!iconOnly">{{ label }}</span>
+    <template v-if="appearance === 'opportunity'">
+      <img
+        :src="bookmarked ? bookmarkFilledUrl : bookmarkOutlineUrl"
+        width="20"
+        height="20"
+        alt=""
+      />
+    </template>
+    <template v-else>
+      <Icon
+        :name="
+          bookmarked
+            ? 'material-symbols:bookmark'
+            : 'material-symbols:bookmark-outline'
+        "
+        size="20"
+        :class="bookmarked ? 'text-primary-500' : ''"
+      />
+      <span class="sm-hidden" v-if="!iconOnly">{{ label }}</span>
+    </template>
   </button>
 
   <Teleport to="body">
@@ -87,6 +96,8 @@
 <script setup lang="ts">
 import type { ApiResponse } from "~/types/api";
 import { paths } from "~/routes";
+import bookmarkFilledUrl from "~/assets/opportunity/bookmark-filled.svg?url";
+import bookmarkOutlineUrl from "~/assets/opportunity/bookmark.svg?url";
 
 export type BookmarkType =
   | "users"
@@ -113,13 +124,26 @@ const props = withDefaults(
     label?: string;
     initialBookmarked?: boolean;
     iconOnly?: boolean;
+    appearance?: "default" | "opportunity";
   }>(),
   {
     label: "نشان کردن",
     initialBookmarked: false,
     iconOnly: false,
+    appearance: "default",
   },
 );
+
+const buttonClass = computed(() => {
+  if (props.appearance === "opportunity") {
+    return "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-brand-md border-none bg-transparent p-1.5 transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-60";
+  }
+
+  return [
+    "flex cursor-pointer items-center justify-center gap-1 rounded-lg border-2 border-gray-default bg-surface-50 text-sm text-text-tertiary transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-60 ml-2.5 sm:ml-0",
+    props.iconOnly ? "h-9 w-9 p-0" : "h-9 px-4",
+  ];
+});
 
 const emit = defineEmits<{
   "update:bookmarked": [value: boolean];

@@ -1,14 +1,14 @@
 <template>
-  <div class="overflow-x-auto rounded-2xl bg-surface-100 p-1">
+  <div class="flex flex-col gap-1 overflow-x-auto rounded-2xl bg-surface-100 p-1">
     <div
-      class="hidden min-w-[860px] gap-2 px-3 md:grid md:grid-cols-[minmax(140px,220px)_minmax(100px,1fr)_minmax(100px,1fr)_minmax(140px,220px)_minmax(120px,1fr)_minmax(200px,auto)]"
+      class="hidden min-w-[1120px] gap-2 px-3 md:grid md:grid-cols-[220px_minmax(0,1fr)_minmax(0,1fr)_220px_minmax(0,1fr)_240px]"
     >
       <div
         v-for="column in columns"
         :key="column.key"
-        class="flex w-full items-center justify-start gap-1 p-2 text-right text-sm whitespace-nowrap"
+        class="flex w-full items-center justify-start gap-1 p-2 text-right text-sm leading-[1.7] whitespace-nowrap"
         :class="
-          column.key === 'salary' ? 'text-text-primary' : 'text-text-tertiary'
+          column.key === 'salary' ? 'text-text-primary' : 'text-brand-text-tertiary'
         "
       >
         {{ column.label }}
@@ -16,7 +16,7 @@
           v-if="column.sortable"
           name="svg:sort"
           size="20"
-          class="size-5 shrink-0 text-text-passive"
+          class="size-5 shrink-0"
         />
       </div>
     </div>
@@ -34,14 +34,14 @@
         <div
           v-for="request in requests"
           :key="`${request.type}-${request.id}`"
-          class="flex flex-col gap-3 rounded-lg bg-surface-50 p-2 md:grid md:h-[52px] md:min-w-[860px] md:grid-cols-[minmax(140px,220px)_minmax(100px,1fr)_minmax(100px,1fr)_minmax(140px,220px)_minmax(120px,1fr)_minmax(200px,auto)] md:items-center md:gap-2 md:p-0"
+          class="flex flex-col gap-3 rounded-lg bg-surface-50 p-2 md:grid md:h-[52px] md:min-w-[1096px] md:grid-cols-[220px_minmax(0,1fr)_minmax(0,1fr)_220px_minmax(0,1fr)_240px] md:items-center md:gap-2 md:p-0"
         >
           <div
             class="flex items-center justify-between gap-2 p-2 md:justify-start"
           >
-            <span class="text-xs text-text-passive md:hidden">عنوان</span>
+            <span class="text-xs text-text-passive md:hidden">عنوان آگهی</span>
             <p
-              class="truncate text-sm font-semibold text-text-primary"
+              class="truncate text-sm font-semibold leading-[1.7] text-text-primary"
               :title="request.job_title"
             >
               {{ request.job_title }}
@@ -51,17 +51,17 @@
           <div
             class="flex items-center justify-between gap-2 p-2 md:justify-start"
           >
-            <span class="text-xs text-text-passive md:hidden">نوع</span>
+            <span class="text-xs text-text-passive md:hidden">نوع آگهی</span>
             <span
-              class="inline-flex h-8 items-center gap-1 rounded-xl px-2 text-sm text-text-secondary"
+              class="inline-flex h-8 items-center gap-1 rounded-xl px-2 text-sm leading-[1.7] text-brand-text-secondary"
               :class="employmentTypeMeta(request).className"
             >
-              {{ employmentTypeMeta(request).label }}
               <Icon
                 :name="employmentTypeMeta(request).icon"
                 size="20"
                 class="size-5 shrink-0"
               />
+              {{ employmentTypeMeta(request).label }}
             </span>
           </div>
 
@@ -70,7 +70,7 @@
           >
             <span class="text-xs text-text-passive md:hidden">نام شرکت</span>
             <p
-              class="truncate text-sm text-text-primary"
+              class="truncate text-sm leading-[1.7] text-text-primary"
               :title="request.company_name"
             >
               {{ request.company_name }}
@@ -81,7 +81,18 @@
             class="flex items-center justify-between gap-2 p-2 md:justify-start"
           >
             <span class="text-xs text-text-passive md:hidden">وضعیت</span>
-            <MyRequestStatusBadge :status="request.status" />
+            <span
+              class="inline-flex h-8 items-center gap-0.5 rounded-xl px-2 text-sm font-semibold leading-[1.7]"
+              :class="statusTone(request.status).className"
+            >
+              <span class="relative size-5 shrink-0" aria-hidden="true">
+                <span
+                  class="absolute inset-[35%] rounded-[2px]"
+                  :class="statusTone(request.status).dotClassName"
+                />
+              </span>
+              {{ statusTone(request.status).label }}
+            </span>
           </div>
 
           <div
@@ -90,30 +101,34 @@
             <span class="text-xs text-text-passive md:hidden">قیمت</span>
             <span
               v-if="request.salary"
-              class="inline-flex items-center gap-2 text-sm text-text-primary"
+              class="inline-flex items-center gap-2 text-sm leading-[1.7] whitespace-nowrap text-text-primary"
             >
               {{ request.salary }}
-              <!-- <Icon name="svg:ir" size="20" class="size-5 shrink-0" /> -->
+              <Icon name="svg:ir" size="20" class="size-5 shrink-0" />
             </span>
-            <span v-else class="text-sm text-text-passive">—</span>
+            <span v-else class="text-sm leading-[1.7] text-text-passive">—</span>
           </div>
 
           <div class="flex items-center justify-end gap-2 p-2">
             <button
               type="button"
-              class="inline-flex h-8 items-center gap-1 rounded-md bg-[rgba(72,100,225,0.08)] px-3 text-sm font-semibold text-primary-500 transition-opacity hover:opacity-80"
-              @click="emit('details', request)"
+              class="inline-flex h-8 items-center gap-1 rounded-md px-3 text-sm font-semibold leading-[1.7] whitespace-nowrap text-danger-500 transition-opacity hover:opacity-80"
+              @click="emit('cancel', request)"
             >
-              <icons-chevron class="rotate-90" color="#00115b" />
-              جزئیات
+              <Icon name="svg:x-danger" size="20" class="size-5 shrink-0" />
+              لغو درخواست
             </button>
             <button
               type="button"
-              class="inline-flex h-8 items-center gap-1 rounded-md px-3 text-sm font-semibold text-danger-500 transition-opacity hover:opacity-80"
-              @click="emit('cancel', request)"
+              class="inline-flex h-8 items-center gap-1 rounded-md bg-brand-secondary-8 px-3 text-sm font-semibold leading-[1.7] whitespace-nowrap text-brand-secondary transition-opacity hover:opacity-80"
+              @click="emit('details', request)"
             >
-              <Icon name="svg:close" class="size-5 shrink-0" />
-              لغو درخواست
+              جزئیات
+              <Icon
+                name="svg:chevron-left-secondary"
+                size="20"
+                class="size-5 shrink-0"
+              />
             </button>
           </div>
         </div>
@@ -133,10 +148,12 @@
 </template>
 
 <script setup lang="ts">
-import MyRequestStatusBadge from "~/components/Elements/MyRequestStatusBadge.vue";
 import NoResult from "~/components/Elements/NoResult.vue";
-import type { MyRequest } from "~/types/my-request";
-import { getEmploymentTypeMeta } from "~/pages/dashboard/utils/my-request";
+import type { MyRequest, MyRequestStatus } from "~/types/my-request";
+import {
+  getEmploymentTypeMeta,
+  getMyRequestStatusMeta,
+} from "~/pages/dashboard/utils/my-request";
 
 defineProps<{
   requests: MyRequest[];
@@ -150,15 +167,48 @@ const emit = defineEmits<{
 }>();
 
 const columns = [
-  { key: "title", label: "عنوان", sortable: false },
-  { key: "type", label: "نوع", sortable: true },
+  { key: "title", label: "عنوان آگهی", sortable: false },
+  { key: "type", label: "نوع آگهی", sortable: true },
   { key: "company", label: "نام شرکت", sortable: false },
   { key: "status", label: "وضعیت", sortable: true },
-  { key: "salary", label: "حقوق / بودجه", sortable: true },
+  { key: "salary", label: "قیمت", sortable: true },
   { key: "actions", label: "", sortable: false },
 ] as const;
 
+const STATUS_TONE: Record<
+  MyRequestStatus,
+  { className: string; dotClassName: string }
+> = {
+  sent: {
+    className: "bg-[#4a4a4a14] text-[#4a4a4a]",
+    dotClassName: "bg-[#4a4a4a]",
+  },
+  priority: {
+    className: "bg-brand-info-bg text-info-500",
+    dotClassName: "bg-info-500",
+  },
+  interview: {
+    className: "bg-[#009f6514] text-[#009f65]",
+    dotClassName: "bg-[#009f65]",
+  },
+  rejected: {
+    className: "bg-[#ef403514] text-danger-500",
+    dotClassName: "bg-danger-500",
+  },
+  pending: {
+    className: "bg-[#b95c0414] text-warning-500",
+    dotClassName: "bg-warning-500",
+  },
+};
+
 function employmentTypeMeta(request: MyRequest) {
   return getEmploymentTypeMeta(request.employment_type || request.ad_type);
+}
+
+function statusTone(status: MyRequestStatus) {
+  return {
+    label: getMyRequestStatusMeta(status).label,
+    ...STATUS_TONE[status],
+  };
 }
 </script>
