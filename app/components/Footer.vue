@@ -167,7 +167,7 @@ interface FooterLink {
 const { contactPhones } = useSettings()
 
 const linkClass =
-  "text-[16px] font-semibold leading-[1.7] text-brand-text-tertiary transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary md:whitespace-nowrap"
+  "text-sm font-semibold text-brand-text-tertiary transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary md:whitespace-nowrap"
 
 const columns: { title: string; links: FooterLink[] }[] = [
   {
