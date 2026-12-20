@@ -144,10 +144,12 @@ const props = withDefaults(
   defineProps<{
     adId?: string | number;
     projectId?: string | number;
+    applyOnLogin?: boolean;
   }>(),
   {
     adId: "",
     projectId: "",
+    applyOnLogin: true,
   },
 );
 
@@ -157,6 +159,7 @@ const emit = defineEmits<{
   (e: "apply-failed"): void;
   /** Logged in, but the user has no complete resume to send. */
   (e: "resume-incomplete"): void;
+  (e: "authenticated"): void;
 }>();
 
 const { otpLength, otpVoiceDelaySeconds } = useSettings();
@@ -322,6 +325,14 @@ async function onSubmitOtp(otpFromEvent?: string | Event) {
   try {
     await verifyOtp(otp);
     await loginWithMobile(undefined, false);
+
+    if (!props.applyOnLogin) {
+      closeModal();
+      resetAuth();
+      resetLocalState();
+      emit("authenticated");
+      return;
+    }
 
     let applySucceeded = true;
     let resumeIncomplete = false;

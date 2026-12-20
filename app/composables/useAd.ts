@@ -10,12 +10,25 @@ function getFetchErrorMessage(err: unknown): string {
   return 'خطا در دریافت اطلاعات آگهی'
 }
 
+function viewerCacheKey(raw: unknown) {
+  if (!raw || typeof raw !== "object") return "guest"
+  const root = raw as Record<string, unknown>
+  const data =
+    root.data && typeof root.data === "object"
+      ? (root.data as Record<string, unknown>)
+      : root
+  const id = data.id
+  return id == null || id === "" ? "guest" : String(id)
+}
+
 export function useAd(id: MaybeRef<string | number>) {
   const api = useApi()
   const idRef = toRef(id)
+  const sanctumUser = useSanctumUser<unknown>()
+  const viewerKey = computed(() => viewerCacheKey(sanctumUser.value))
 
   const { data, pending, error: fetchError, status, refresh } = useCachedAsyncData(
-    () => `ad-${idRef.value}`,
+    () => `ad-${idRef.value}-${viewerKey.value}`,
     async () => {
       try {
         const result = await api.get<ApiResponse<Ad>>(`/ads/${idRef.value}`)
@@ -34,7 +47,7 @@ export function useAd(id: MaybeRef<string | number>) {
       }
     },
     {
-      watch: [idRef],
+      watch: [idRef, viewerKey],
     },
   )
 

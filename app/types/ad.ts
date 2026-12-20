@@ -88,4 +88,9 @@ export interface Ad {
     static_hours?: number
     is_bookmarked?: boolean
     has_applied?: boolean
+    my_application?: {
+        id: number
+        resume_source?: "hihesab" | "attachment" | null
+        resume_attachment_name?: string | null
+    } | null
 }

@@ -12,7 +12,10 @@ export function useApplyToAd() {
   const { $toast } = useNuxtApp()
   const loading = ref(false)
 
-  async function applyToAd(adId: string | number) {
+  async function applyToAd(
+    adId: string | number,
+    options?: { resumeSource?: "hihesab" | "attachment" },
+  ) {
     if (!adId) {
       $toast.error('شناسه آگهی یافت نشد')
       throw new Error('ad_id missing')
@@ -20,7 +23,10 @@ export function useApplyToAd() {
 
     loading.value = true
     try {
-      await api.post(`/ads/${adId}/apply`)
+      const body = options?.resumeSource
+        ? { resume_source: options.resumeSource }
+        : undefined
+      await api.post(`/ads/${adId}/apply`, body)
       return true
     } catch (err: any) {
       if (!isResumeBasicInfoRequiredError(err)) {

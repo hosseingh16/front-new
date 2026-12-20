@@ -1,5 +1,9 @@
 import { resolveAvatarUrl } from "~/libs/utils";
 import { isDefaultCompanyLogo, resolveCompanyLogoDisplaySrc } from "~/utils/company-basic-info";
+import {
+  attachmentRevision,
+  reconcileUserPayload,
+} from "~/utils/reconcile-attachment";
 import { isEmployerUser, isJobSeekerUser } from "~/utils/user-role";
 
 /**
@@ -93,7 +97,8 @@ export function useCurrentUser() {
     return trimmed || "—";
   });
 
-  function applyUserPayload(payload: unknown) {
+  function applyUserPayload(payload: unknown, startedRevision = attachmentRevision()) {
+    payload = reconcileUserPayload(payload, startedRevision);
     if (!payload || typeof payload !== "object") return;
 
     const root = payload as Record<string, unknown>;
@@ -161,10 +166,14 @@ export function useCurrentUser() {
 
   async function refreshUser() {
     const api = useApi();
+    const startedRevision = attachmentRevision();
+    const startedId = user.value?.id ?? null;
 
     try {
       const result = await api.get<any>("/user");
-      applyUserPayload(result);
+      const currentId = user.value?.id ?? null;
+      if (String(currentId ?? "") !== String(startedId ?? "")) return;
+      applyUserPayload(result, startedRevision);
     } catch {
       // Keep the current user if refresh fails.
     }

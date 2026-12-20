@@ -5,7 +5,7 @@
       :src="patternSrc"
       alt=""
       width="1024"
-      height="475"
+      height="320"
       draggable="false"
       decoding="async"
     />
@@ -18,7 +18,7 @@ import patternSrc from "~/assets/images/patterns/page-bg-pattern.png";
 
 <style scoped>
 /*
-  One supplied tile (1024×475). Viewports narrower than the asset crop the
+  One supplied tile (1024×320). Viewports narrower than the asset crop the
   center so the mark stays the same size; wider viewports scale it up to the
   page width. The fade is already in the file.
 */

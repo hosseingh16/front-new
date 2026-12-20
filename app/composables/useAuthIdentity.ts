@@ -1,4 +1,9 @@
 import type { FetchResponse } from "ofetch";
+import {
+  attachmentRevision,
+  clearAttachmentSnapshot,
+  reconcileUserPayload,
+} from "~/utils/reconcile-attachment";
 
 export type IdentityOutcome = "auth" | "guest" | "unavailable" | "skipped";
 
@@ -88,6 +93,7 @@ export function useAuthIdentity() {
   }
 
   function noteGuestIdentity() {
+    clearAttachmentSnapshot();
     user.value = null;
     status.value = "verified-guest";
     bumpEpoch();
@@ -99,12 +105,13 @@ export function useAuthIdentity() {
     if (!endpoint) return "unavailable";
 
     const epochAtStart = currentEpoch();
+    const startedRevision = attachmentRevision();
 
     try {
       const response = await client.raw<unknown>(endpoint, {
         ignoreResponseError: true,
       });
-      return classifyIdentityResponse(response, epochAtStart);
+      return classifyIdentityResponse(response, epochAtStart, startedRevision);
     } catch {
       return "unavailable";
     }
@@ -113,12 +120,13 @@ export function useAuthIdentity() {
   function classifyIdentityResponse(
     response: FetchResponse<unknown>,
     epochAtStart: string,
+    startedRevision: number,
   ): IdentityOutcome {
     if (response.ok && response._data != null) {
       if (import.meta.client && currentEpoch() !== epochAtStart) {
         return user.value != null ? "auth" : "guest";
       }
-      user.value = response._data;
+      user.value = reconcileUserPayload(response._data, startedRevision);
       status.value = "verified-auth";
       bumpEpoch();
       writeAuthHint("1");
@@ -128,6 +136,7 @@ export function useAuthIdentity() {
     // Same split as nuxt-auth-sanctum initialIdentityLoad: only 401 and 419
     // mean "no session". Other statuses and thrown errors stay unverified.
     if (response.status === 401 || response.status === 419) {
+      clearAttachmentSnapshot();
       user.value = null;
       status.value = "verified-guest";
       // A login in another tab bumps the epoch while this request is open.

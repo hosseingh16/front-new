@@ -101,7 +101,7 @@ const emit = defineEmits<{
 }>();
 
 const { isAuthenticated } = useSanctumAuth();
-const { isEmployer } = useCurrentUser();
+const { isEmployer, user } = useCurrentUser();
 const api = useApi();
 
 const isPublicAd = computed(() => props.ad.company?.id == 1);
@@ -134,7 +134,8 @@ function readRequestItems(result: ApiResponse<JobSeekerAdsRequestApi[]>) {
 }
 
 const { data, pending } = useCachedAsyncData(
-  () => `ad-application-history-${props.ad.id}`,
+  () =>
+    `ad-application-history-${props.ad.id}-${user.value?.id ?? "guest"}-${props.ad.has_applied ? 1 : 0}`,
   async () => {
     loadError.value = null;
 
@@ -160,7 +161,13 @@ const { data, pending } = useCachedAsyncData(
     }
   },
   {
-    watch: [() => props.ad.id, isAuthenticated, isEmployer],
+    watch: [
+      () => props.ad.id,
+      () => props.ad.has_applied,
+      () => user.value?.id,
+      isAuthenticated,
+      isEmployer,
+    ],
   },
 );
 

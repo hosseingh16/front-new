@@ -133,8 +133,11 @@
 
       <template v-else-if="ad">
         <AdDetailContent
+          ref="detailRef"
           :ad="ad"
-          @resume="showResumeModal"
+          @applied="onApplied"
+          @incomplete="showIncompleteResumeModal"
+          @login="openLogin"
           @report-issue="showReportModal"
         />
         <section v-if="loadingSimilar || similarAds.length" class="mt-10">
@@ -180,10 +183,8 @@
 
     <FastLoginModal
       ref="fastLoginRef"
-      :ad-id="ad?.id ?? adId"
-      @applied="showSuccessModal"
-      @apply-failed="onApplyFailedAfterLogin"
-      @resume-incomplete="onResumeIncompleteAfterLogin"
+      :apply-on-login="false"
+      @authenticated="onAuthenticated"
     />
 
     <AdResumeIncompleteModal ref="incompleteModalRef" />
@@ -254,11 +255,6 @@ import {
   buildJobDetailSlug,
   jobDetailPath,
 } from "~/utils/job-detail-path";
-import {
-  isResumeBasicInfoComplete,
-  isResumeBasicInfoRequiredError,
-} from "~/utils/api-error";
-
 const route = useRoute();
 const adId = computed(() => String(route.params.id ?? ""));
 const routeSlug = computed(() => String(route.params.slug ?? ""));
@@ -268,9 +264,7 @@ if (!/^\d+$/.test(adId.value)) {
 }
 
 const { isAuthenticated } = useSanctumAuth();
-const { isEmployer, user, ensureFullProfile } = useCurrentUser();
-const { needsRoleSelection, ensureRoleForAction } = useRoleGate();
-const { applyToAd, loading: applyLoading } = useApplyToAd();
+const { needsRoleSelection } = useRoleGate();
 const { ad, loading, error, setHasApplied, refresh: refreshAd } = useAd(adId);
 const { similarAds, loadingSimilar } = useSimilarAds(adId);
 
@@ -291,11 +285,11 @@ const reportIssueModalRef = ref<InstanceType<typeof ReportIssueModal> | null>(
   null,
 );
 const fastLoginRef = ref<InstanceType<typeof FastLoginModal> | null>(null);
+const detailRef = ref<InstanceType<typeof AdDetailContent> | null>(null);
 const incompleteModalRef = ref<InstanceType<
   typeof AdResumeIncompleteModal
 > | null>(null);
 const successDialogRef = ref<HTMLDialogElement | null>(null);
-const applying = ref(false);
 const isMobile = ref(false);
 
 /** Dashboard chrome only when the user has completed role selection. */
@@ -370,52 +364,18 @@ function showIncompleteResumeModal() {
   incompleteModalRef.value?.showModal();
 }
 
-/** Login ok but apply failed — re-fetch ad; button updates only if has_applied is true. */
-async function onApplyFailedAfterLogin() {
-  await refreshAd();
-}
-
-async function onResumeIncompleteAfterLogin() {
-  await refreshAd();
-  showIncompleteResumeModal();
-}
-
-async function sendRequest() {
-  const id = ad.value?.id ?? adId.value;
-  if (!id || ad.value?.has_applied || isEmployer.value) return;
-
-  applying.value = true;
-  try {
-    const assigned = await ensureRoleForAction("job_seeker");
-    if (!assigned) return;
-
-    await ensureFullProfile();
-    if (!isResumeBasicInfoComplete(user.value)) {
-      showIncompleteResumeModal();
-      return;
-    }
-
-    await applyToAd(id);
-    showSuccessModal();
-  } catch (err) {
-    if (isResumeBasicInfoRequiredError(err)) {
-      showIncompleteResumeModal();
-    }
-  } finally {
-    applying.value = false;
-  }
-}
-
-async function showResumeModal() {
-  if (!import.meta.client || applyLoading.value || applying.value) return;
-  if (ad.value?.has_applied || isEmployer.value) return;
-
-  if (isAuthenticated.value) {
-    await sendRequest();
-    return;
-  }
-
+function openLogin() {
   fastLoginRef.value?.showModal();
+}
+
+async function onAuthenticated() {
+  await detailRef.value?.continueSubmit();
+}
+
+async function onApplied() {
+  setHasApplied(true);
+  showSuccessModal();
+  await refreshAd();
 }
 
 function showReportModal() {

@@ -141,7 +141,7 @@
       <AdApplicationHistory
         v-show="activeTab === 'history'"
         :ad="ad"
-        @resume="emit('resume')"
+        @resume="focusResumeSubmit"
       />
     </main>
 
@@ -180,24 +180,14 @@
           </div>
         </dl>
 
-        <div
-          v-if="ad.has_applied"
-          class="mt-6 flex items-start gap-3 rounded-xl border border-success-200 bg-success-50 p-4"
-        >
-          <div
-            class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white"
-            aria-hidden="true"
-          >
-            <Icon
-              name="lucide:circle-check"
-              size="20"
-              class="text-success-500"
-            />
-          </div>
-          <p class="text-sm font-semibold leading-7 text-text-secondary">
-            قبلا رزومه ارسال کرده‌اید
-          </p>
-        </div>
+        <AdResumeSubmit
+          v-if="!isEmployer && !isPublicAd"
+          ref="resumeSubmitRef"
+          :ad="ad"
+          @applied="emit('applied')"
+          @incomplete="emit('incomplete')"
+          @login="emit('login')"
+        />
         <div
           v-else-if="isEmployer"
           class="mt-6 flex items-center gap-3 rounded-xl border border-primary-200 bg-primary-50 p-4"
@@ -226,19 +216,6 @@
             برای ارسال رزومه با شماره تماس موجود درآگهی تماس بگیرید
           </p>
         </div>
-        <button
-          v-else
-          type="button"
-          class="btn btn-success mt-6 h-11 w-full gap-2"
-          @click="emit('resume')"
-        >
-          <Icon
-            name="material-symbols:chevron-left"
-            size="16"
-            class="text-white"
-          />
-          ارسال رزومه
-        </button>
       </div>
 
       <button
@@ -261,6 +238,7 @@ import AdSkillLevelBar from "./AdSkillLevelBar.vue";
 import AdCompanyProfile from "./AdCompanyProfile.vue";
 import AdApplicationHistory from "./AdApplicationHistory.vue";
 import AdCompanyAds from "./AdCompanyAds.vue";
+import AdResumeSubmit from "./AdResumeSubmit.vue";
 import {
   DEFAULT_PROFICIENCY_STEPS,
   getProficiencyLevel,
@@ -285,7 +263,12 @@ const props = defineProps<{
 const emit = defineEmits<{
   resume: [];
   "report-issue": [];
+  applied: [];
+  incomplete: [];
+  login: [];
 }>();
+
+const resumeSubmitRef = ref<InstanceType<typeof AdResumeSubmit> | null>(null);
 
 const { logoSrc: companyLogoSrc, onLogoError } = useCompanyLogoDisplaySrc(
   () => props.ad.company?.logo || props.ad.company_logo,
@@ -514,4 +497,14 @@ const skillItems = computed<SkillBarItem[]>(() => {
 const showSkillsSection = computed(
   () => Boolean(props.ad.company_software) || skillItems.value.length > 0,
 );
+
+function focusResumeSubmit() {
+  resumeSubmitRef.value?.focus();
+}
+
+function continueSubmit() {
+  return resumeSubmitRef.value?.continueAfterLogin();
+}
+
+defineExpose({ focusResumeSubmit, continueSubmit });
 </script>
