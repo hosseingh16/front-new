@@ -65,7 +65,6 @@
             v-for="n in HOME_OPPORTUNITIES_LIMIT"
             :key="`skeleton-${n}`"
             variant="ad"
-            appearance="brand"
             loading
           />
         </template>
@@ -73,7 +72,6 @@
           <ItemBox
             v-for="opportunity in opportunities"
             :key="`${opportunity.type}-${opportunity.item.id}`"
-            appearance="brand"
             :variant="opportunity.type === 'project' ? 'project' : 'ad'"
             :item="opportunity.item"
           />

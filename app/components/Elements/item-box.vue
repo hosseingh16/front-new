@@ -57,7 +57,7 @@
                 />
               </div>
               <div class="text-sm">
-                <p class="font-semibold" :class="titleClass">
+                <p class="font-semibold text-brand-text">
                   {{
                     variant === "project" ? `پروژه ${project.type}` : ad.title
                   }}
@@ -65,7 +65,7 @@
                 <div class="flex flex-wrap items-center mt-2">
                   <!-- <Icon name="svg:buildings-4" /> -->
                   <p
-                    :class="companyClass"
+                    class="text-brand-text-tertiary"
                     :title="companyName.length > 24 ? companyName : undefined"
                   >
                     {{ truncatedCompanyName }}
@@ -87,8 +87,7 @@
               />
               <p
                 v-if="variant === 'ad' && ad.publish_date"
-                class="text-xs"
-                :class="dateClass"
+                class="text-xs text-brand-text-passive"
               >
                 {{ formatRelativeDate(ad.publish_date) }}
               </p>
@@ -140,14 +139,16 @@
 
         <div class="flex items-center justify-between mt-2 px-2">
           <div>
-            <p class="text-sm" :class="footerLabelClass">
+            <p class="text-sm text-brand-text-secondary">
               {{ variant === "project" ? "پروژه" : ad.employment_type }}
             </p>
-            <p class="font-semibold" :class="footerValueClass">{{ footerValue }}</p>
+            <p class="font-semibold text-brand-text">{{ footerValue }}</p>
           </div>
-          <span :class="viewClass">
+          <span
+            class="btn border-none px-2 h-8 text-sm text-brand-secondary bg-brand-secondary-8"
+          >
             مشاهده
-            <icons-chevron class="rotate-90" :color="viewIconColor" />
+            <icons-chevron class="rotate-90" color="#00115b" />
           </span>
         </div>
       </NuxtLink>
@@ -176,60 +177,20 @@ const props = withDefaults(
     variant: "ad" | "project";
     item?: AdList | ProjectList;
     loading?: boolean;
-    appearance?: "default" | "brand";
   }>(),
   {
     loading: false,
-    appearance: "default",
   },
 );
 
-const isBrand = computed(() => props.appearance === "brand");
-
-const panelClass = computed(() => {
-  if (isBrand.value && props.variant === "project") {
-    return "rounded-lg p-3 bg-brand-warning-bg";
-  }
-  if (isBrand.value) {
-    return "rounded-lg p-3 bg-brand-primary-8 shadow-[inset_0_0_0_2px_var(--color-brand-primary-16)]";
-  }
-  if (props.variant === "project") {
-    return "rounded-lg p-3 bg-[#FCF7F3]";
-  }
-  return "rounded-lg p-3 bg-surface-soft";
-});
-
-const titleClass = computed(() => (isBrand.value ? "text-brand-text" : ""));
-
-const companyClass = computed(() =>
-  isBrand.value ? "text-brand-text-tertiary" : "text-[#1D1F4E]",
+const panelClass = computed(() =>
+  props.variant === "project"
+    ? "rounded-lg p-3 bg-brand-warning-bg"
+    : "rounded-lg p-3 bg-brand-primary-8 shadow-[inset_0_0_0_2px_var(--color-brand-primary-16)]",
 );
 
-const dateClass = computed(() =>
-  isBrand.value ? "text-brand-text-passive" : "text-text-passive",
-);
-
-const chipClass = computed(() =>
-  isBrand.value
-    ? "shrink-0 rounded-full border border-brand-border bg-surface-50 py-1 px-3 flex items-center gap-2 text-brand-text-secondary"
-    : "shrink-0 rounded-full border border-gray-default bg-surface-50 py-1 px-3 flex items-center gap-2 text-text-tertiary",
-);
-
-const footerLabelClass = computed(() =>
-  isBrand.value ? "text-brand-text-secondary" : "text-text-secondary",
-);
-
-const footerValueClass = computed(() =>
-  isBrand.value ? "text-brand-text" : "text-text-tertiary",
-);
-
-const viewClass = computed(() =>
-  isBrand.value
-    ? "btn border-none px-2 h-8 text-sm text-brand-secondary bg-brand-secondary-8"
-    : "btn border-none px-2 h-8 text-sm text-primary-500 bg-[#4864E114]",
-);
-
-const viewIconColor = computed(() => (isBrand.value ? "#00115b" : "#4864e1"));
+const chipClass =
+  "shrink-0 rounded-full border border-brand-border bg-surface-50 py-1 px-3 flex items-center gap-2 text-brand-text-secondary";
 
 const emit = defineEmits<{
   bookmarkChange: [id: number | string, bookmarked: boolean];
