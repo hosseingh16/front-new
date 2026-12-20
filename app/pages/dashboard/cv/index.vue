@@ -6,8 +6,15 @@
       @dismiss="dismissCvIncompleteBanner"
     />
 
-    <div class="flex justify-between items-center">
+    <div class="flex justify-between items-center gap-3">
       <p class="font-yb-bold text-2xl">رزومه من</p>
+      <NuxtLink
+        to="/dashboard/cv/import"
+        class="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl border border-gray-default bg-white px-4 text-sm font-semibold text-primary-500 transition-opacity hover:opacity-80"
+      >
+        <Icon name="lucide:file-up" size="18" />
+        وارد کردن PDF
+      </NuxtLink>
     </div>
     <div class="grid lg:grid-cols-8 gap-4 mt-5">
       <div class="lg:col-span-6">
