@@ -2,7 +2,6 @@ export type AttachmentSnapshot = {
   userId: string
   revision: number
   resume_attachment: string | null
-  resume_attachment_name: string | null
 }
 
 let snapshot: AttachmentSnapshot | null = null
@@ -45,7 +44,6 @@ export function clearAttachmentSnapshot(): void {
 export function commitLocalAttachment(
   userId: string | number,
   resumeAttachment: string | null,
-  resumeAttachmentName: string | null,
 ): AttachmentSnapshot {
   const id = String(userId)
   const revision = snapshot?.userId === id ? snapshot.revision + 1 : 1
@@ -53,15 +51,15 @@ export function commitLocalAttachment(
     userId: id,
     revision,
     resume_attachment: resumeAttachment,
-    resume_attachment_name: resumeAttachmentName,
   }
   return { ...snapshot }
 }
 
 /**
  * Keep a newer local attachment when an older profile response arrives,
- * and keep the known attachment when an identity payload omits those fields.
+ * and keep the known attachment when an identity payload omits that field.
  * A different user id drops the previous snapshot.
+ * Attachment existence is the private-path URL in `resume_attachment`.
  */
 export function reconcileUserPayload(
   incoming: unknown,
@@ -75,49 +73,45 @@ export function reconcileUserPayload(
     snapshot = null
   }
 
-  const hasKeys =
-    Object.prototype.hasOwnProperty.call(record, "resume_attachment") ||
-    Object.prototype.hasOwnProperty.call(record, "resume_attachment_name")
+  const hasAttachmentKey = Object.prototype.hasOwnProperty.call(
+    record,
+    "resume_attachment",
+  )
 
   if (
     snapshot &&
     snapshot.userId === userId &&
-    (!hasKeys || startedRevision < snapshot.revision)
+    (!hasAttachmentKey || startedRevision < snapshot.revision)
   ) {
     record.resume_attachment = snapshot.resume_attachment
-    record.resume_attachment_name = snapshot.resume_attachment_name
+    delete record.resume_attachment_name
     return incoming
   }
 
-  if (hasKeys) {
+  if (hasAttachmentKey) {
     snapshot = {
       userId,
       revision: snapshot?.userId === userId ? snapshot.revision : 0,
       resume_attachment: nullableString(record.resume_attachment),
-      resume_attachment_name: nullableString(record.resume_attachment_name),
     }
   }
 
+  delete record.resume_attachment_name
   return incoming
 }
 
 export function attachmentFromPayload(payload: unknown): {
   present: boolean
   resume_attachment: string | null
-  resume_attachment_name: string | null
 } | null {
   const record = unwrapUserRecord(payload)
   if (!record) return null
-  if (
-    !Object.prototype.hasOwnProperty.call(record, "resume_attachment") &&
-    !Object.prototype.hasOwnProperty.call(record, "resume_attachment_name")
-  ) {
+  if (!Object.prototype.hasOwnProperty.call(record, "resume_attachment")) {
     return null
   }
 
   return {
     present: true,
     resume_attachment: nullableString(record.resume_attachment),
-    resume_attachment_name: nullableString(record.resume_attachment_name),
   }
 }

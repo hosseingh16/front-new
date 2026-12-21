@@ -74,7 +74,7 @@
           <Icon name="lucide:trash-2" size="16" />
         </button>
         <span class="flex min-w-0 flex-1 items-center justify-end gap-0.5 text-[13px] leading-[1.7] text-[#484848]">
-          <span class="truncate">{{ attachmentName || "resume.pdf" }}</span>
+          <span class="truncate">{{ attachmentName }}</span>
           <Icon name="lucide:file-check" size="16" class="shrink-0" />
         </span>
       </div>

@@ -9,6 +9,7 @@ import {
 import {
   classifyResumeFile,
   classifyUploadFailure,
+  PERSONAL_RESUME_FILENAME,
   resumeFileErrorMessage,
   type ResumeFileProblem,
 } from "~/utils/resume-file"
@@ -25,7 +26,6 @@ export class ResumeUploadCancelled extends Error {
 
 type UploadPayload = {
   resume_attachment?: string | null
-  resume_attachment_name?: string | null
 }
 
 export type ResumeUploadErrorKind = ResumeFileProblem | "failure"
@@ -62,26 +62,27 @@ export function useResumeAttachment() {
     return typeof value === "string" && value.trim() ? value.trim() : null
   })
 
-  const attachmentName = computed(() => {
-    const value = user.value?.resume_attachment_name
-    return typeof value === "string" && value.trim() ? value.trim() : null
-  })
-
   const hasAttachment = computed(() => Boolean(attachmentUrl.value))
+
+  const attachmentName = computed(() =>
+    hasAttachment.value ? PERSONAL_RESUME_FILENAME : null,
+  )
 
   function currentUserId() {
     const id = user.value?.id
     return typeof id === "number" || typeof id === "string" ? id : null
   }
 
-  function publishAttachment(url: string | null, name: string | null) {
+  function publishAttachment(url: string | null) {
     const id = currentUserId()
     if (id == null) return
-    commitLocalAttachment(id, url, name)
+    commitLocalAttachment(id, url)
     patchUser({
       resume_attachment: url,
-      resume_attachment_name: name,
     })
+    if (user.value && "resume_attachment_name" in user.value) {
+      delete user.value.resume_attachment_name
+    }
   }
 
   async function ensureCsrfCookie() {
@@ -156,10 +157,7 @@ export function useResumeAttachment() {
     })
   }
 
-  async function reconcileCancelledUpload(
-    baseline: { url: string | null; name: string | null },
-    generation: number,
-  ) {
+  async function reconcileCancelledUpload(baselineUrl: string | null, generation: number) {
     const startedRevision = attachmentRevision()
     const waits = [0, 400, 900]
     let failures = 0
@@ -178,16 +176,11 @@ export function useResumeAttachment() {
           continue
         }
 
-        const changed =
-          attachment.resume_attachment !== baseline.url ||
-          attachment.resume_attachment_name !== baseline.name
-        const empty = !attachment.resume_attachment && !attachment.resume_attachment_name
+        const changed = attachment.resume_attachment !== baselineUrl
+        const empty = !attachment.resume_attachment
 
         if (changed && !empty) {
-          publishAttachment(
-            attachment.resume_attachment,
-            attachment.resume_attachment_name,
-          )
+          publishAttachment(attachment.resume_attachment)
           errorKind.value = null
           return
         }
@@ -218,27 +211,20 @@ export function useResumeAttachment() {
     errorKind.value = null
     uploading.value = true
     progress.value = 0
-    pendingName.value = file.name
-    const baseline = {
-      url: attachmentUrl.value,
-      name: attachmentName.value,
-    }
+    pendingName.value = PERSONAL_RESUME_FILENAME
+    const baselineUrl = attachmentUrl.value
 
     try {
       const saved = await sendFile(file, generation)
       if (generation !== uploadGeneration) return
-      publishAttachment(
-        typeof saved.resume_attachment === "string" ? saved.resume_attachment : null,
-        typeof saved.resume_attachment_name === "string" && saved.resume_attachment_name.trim()
-          ? saved.resume_attachment_name
-          : file.name,
-      )
+      const savedUrl = saved.resume_attachment
+      publishAttachment(typeof savedUrl === "string" && savedUrl.trim() ? savedUrl.trim() : null)
       errorKind.value = null
       $toast.success("فایل ضمیمه بارگزاری شد")
     } catch (error) {
       if (generation !== uploadGeneration) return
       if (error instanceof ResumeUploadCancelled) {
-        if (error.sent) await reconcileCancelledUpload(baseline, generation)
+        if (error.sent) await reconcileCancelledUpload(baselineUrl, generation)
         return
       }
 
@@ -269,7 +255,7 @@ export function useResumeAttachment() {
   async function remove() {
     try {
       await api.delete("/cv/resume-attachment")
-      publishAttachment(null, null)
+      publishAttachment(null)
       errorKind.value = null
     } catch (error) {
       $toast.error(getApiErrorMessage(error, "حذف فایل ناموفق بود"))

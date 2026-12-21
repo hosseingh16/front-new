@@ -125,6 +125,7 @@ import sentArt from "~/assets/images/jobs/resume-sent.svg?url"
 import ResumeAttachmentField from "~/components/resume/ResumeAttachmentField.vue"
 import { useResumeAttachment } from "~/composables/useResumeAttachment"
 import { isResumeBasicInfoComplete, isResumeBasicInfoRequiredError } from "~/utils/api-error"
+import { PERSONAL_RESUME_FILENAME } from "~/utils/resume-file"
 
 const props = defineProps<{
   ad: Ad
@@ -150,7 +151,7 @@ const submitted = computed(() => Boolean(props.ad.has_applied))
 const hihesabReady = computed(() => isResumeBasicInfoComplete(user.value))
 const submittedName = computed(() => {
   if (props.ad.my_application?.resume_source === "attachment") {
-    return props.ad.my_application.resume_attachment_name || "resume.pdf"
+    return PERSONAL_RESUME_FILENAME
   }
   return "رزومه های‌حساب"
 })

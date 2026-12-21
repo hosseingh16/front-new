@@ -1,5 +1,7 @@
 export const RESUME_ATTACHMENT_MAX_BYTES = 20 * 1024 * 1024
 
+export const PERSONAL_RESUME_FILENAME = "رزومه من.pdf"
+
 export type ResumeFileProblem = "format" | "size"
 
 export function classifyResumeFile(file: File): ResumeFileProblem | null {

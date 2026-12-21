@@ -91,6 +91,5 @@ export interface Ad {
     my_application?: {
         id: number
         resume_source?: "hihesab" | "attachment" | null
-        resume_attachment_name?: string | null
     } | null
 }
