@@ -144,7 +144,7 @@
           :disabled="cancelling || !applicationId"
           @click="cancel"
         >
-          {{ cancelling ? "در حال لغو" : "لغو رزومه" }}
+          {{ cancelling ? "در حال لغو" : "لغو ارسال رزومه" }}
           <Icon name="svg:x-danger" :size="isCompact ? 20 : 24" />
         </button>
 
