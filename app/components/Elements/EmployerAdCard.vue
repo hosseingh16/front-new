@@ -91,6 +91,16 @@
               </li>
               <li>
                 <NuxtLink
+                  :to="`/dashboard/employer/resumes`"
+                  target="_blank"
+                  class="flex w-full items-center gap-2 px-4 py-2 text-sm text-text-secondary hover:bg-surface-100"
+                >
+                  <Icon name="material-symbols:book-outline" size="16" />
+                  بانک رزومه
+                </NuxtLink>
+              </li>
+              <li>
+                <NuxtLink
                   :to="`/dashboard/employer/ads/create?copy=${ad.id}`"
                   class="flex w-full items-center gap-2 px-4 py-2 text-sm text-text-secondary hover:bg-surface-100"
                 >

@@ -53,36 +53,17 @@
       </div>
 
       <div class="mt-3 flex gap-1 overflow-x-auto text-sm no-scrollbar">
-        <template v-for="item in displayItems" :key="item.key">
-          <button
-            v-if="item.copyable"
-            type="button"
-            class="flex shrink-0 cursor-pointer items-center gap-2 rounded-full border border-gray-default bg-surface-50 px-3 py-1 transition-opacity hover:opacity-80"
-            title="کپی شماره تماس"
-            @click="copyPhone(item.label)"
-          >
-            <Icon
-              :name="item.icon"
-              class="ma-auto shrink-0 text-text-passive"
-            />
-            <span class="text-text-tertiary">{{ item.label }}</span>
-            <Icon
-              name="svg:copy"
-              size="14"
-              class="shrink-0 text-text-passive"
-            />
-          </button>
-          <div
-            v-else
-            class="flex shrink-0 items-center gap-2 rounded-full border border-gray-default bg-surface-50 px-3 py-1"
-          >
-            <Icon
-              :name="item.icon"
-              class="ma-auto shrink-0 text-text-passive"
-            />
-            <span class="text-text-tertiary">{{ item.label }}</span>
-          </div>
-        </template>
+        <div
+          v-for="item in displayItems"
+          :key="item.key"
+          class="flex shrink-0 items-center gap-2 rounded-full border border-gray-default bg-surface-50 px-3 py-1"
+        >
+          <Icon
+            :name="item.icon"
+            class="ma-auto shrink-0 text-text-passive"
+          />
+          <span class="text-text-tertiary">{{ item.label }}</span>
+        </div>
       </div>
     </div>
   </article>
@@ -110,7 +91,6 @@ const emit = defineEmits<{
   bookmarkChange: [value: boolean];
 }>();
 
-const { $toast } = useNuxtApp();
 const config = useRuntimeConfig();
 
 const request = computed(() => resumeBankUserAsRequest(props.user));
@@ -121,18 +101,9 @@ const avatarSrc = computed(() =>
 const jobTitle = computed(() =>
   getAdRequestJobTitle(request.value, jobTitleOptions.value),
 );
-const displayItems = computed(() => getAdRequestDisplayItems(request.value));
-
-async function copyPhone(value: string) {
-  if (!import.meta.client || !value) return;
-
-  try {
-    await navigator.clipboard.writeText(value);
-    $toast.success("شماره تماس کپی شد");
-  } catch {
-    $toast.error("کپی شماره تماس انجام نشد");
-  }
-}
+const displayItems = computed(() =>
+  getAdRequestDisplayItems(request.value).filter((item) => item.key !== "phone"),
+);
 
 function onBookmarkChange(value: boolean) {
   props.user.is_bookmarked = value;
