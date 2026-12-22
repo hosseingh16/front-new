@@ -3,10 +3,13 @@
     <div v-if="submitted" class="rounded-lg bg-[#F7F7F7] p-2">
       <div class="flex items-center justify-between gap-2">
         <div class="min-w-0 text-right">
-          <p class="truncate text-sm leading-[1.7] text-text-secondary">
+          <p
+            v-if="submittedName"
+            class="truncate text-sm leading-[1.7] text-text-secondary"
+          >
             {{ submittedName }}
           </p>
-          <p class="text-sm leading-[1.7] text-text-secondary">رزومه ارسال شده است</p>
+          <p class="text-sm leading-[1.7] text-text-secondary">رزومه شما ارسال شده است</p>
         </div>
         <img :src="sentArt" alt="" class="size-12 shrink-0" />
       </div>
@@ -105,17 +108,61 @@
           />
         </div>
       </div>
-
-      <button
-        type="button"
-        class="btn btn-brand-primary mt-4 w-full"
-        :disabled="submitDisabled"
-        @click="submit"
-      >
-        {{ submitting ? "در حال ارسال" : "ارسال رزومه" }}
-        <Icon name="lucide:chevron-left" size="24" />
-      </button>
     </template>
+
+    <Teleport to="body" :disabled="!isCompact">
+      <div
+        :class="
+          isCompact
+            ? [
+                'fixed inset-x-0 z-40 border-t border-gray-default bg-white px-4 py-4',
+                aboveBottomNav ? 'bottom-18' : 'bottom-0',
+              ]
+            : 'mt-4'
+        "
+      >
+        <button
+          v-if="!submitted"
+          type="button"
+          class="btn btn-brand-primary w-full"
+          :disabled="submitDisabled"
+          @click="submit"
+        >
+          {{ submitting ? "در حال ارسال" : "ارسال رزومه" }}
+          <Icon name="lucide:chevron-left" size="24" />
+        </button>
+
+        <button
+          v-else-if="canCancel"
+          type="button"
+          class="flex w-full cursor-pointer items-center justify-center gap-1 bg-[#EF403514] font-semibold leading-[1.7] text-[#EF4035] disabled:cursor-not-allowed disabled:opacity-60"
+          :class="
+            isCompact
+              ? 'h-8 rounded-md px-3 text-sm'
+              : 'h-10 rounded-lg px-4 text-base'
+          "
+          :disabled="cancelling || !applicationId"
+          @click="cancel"
+        >
+          {{ cancelling ? "در حال لغو" : "لغو رزومه" }}
+          <Icon name="svg:x-danger" :size="isCompact ? 20 : 24" />
+        </button>
+
+        <div
+          v-else
+          class="flex w-full items-center justify-center gap-1 px-4"
+          :class="isCompact ? 'h-8 rounded-lg' : 'h-10 rounded-lg'"
+        >
+          <p
+            class="font-semibold leading-[1.7] text-[#484848]"
+            :class="isCompact ? 'text-sm' : 'text-base'"
+          >
+            قبلا رزومه ارسال کرده اید
+          </p>
+          <Icon name="svg:badge-info" :size="isCompact ? 20 : 24" />
+        </div>
+      </div>
+    </Teleport>
   </div>
 </template>
 
@@ -125,38 +172,50 @@ import sentArt from "~/assets/images/jobs/resume-sent.svg?url"
 import ResumeAttachmentField from "~/components/resume/ResumeAttachmentField.vue"
 import { useResumeAttachment } from "~/composables/useResumeAttachment"
 import { isResumeBasicInfoComplete, isResumeBasicInfoRequiredError } from "~/utils/api-error"
-import { PERSONAL_RESUME_FILENAME } from "~/utils/resume-file"
+
+const CANCEL_WINDOW_MS = 5 * 60 * 1000
 
 const props = defineProps<{
   ad: Ad
 }>()
 
 const emit = defineEmits<{
-  applied: []
+  applied: [application: Ad["my_application"]]
+  cancelled: []
   incomplete: []
   login: []
 }>()
 
 const { isAuthenticated } = useSanctumAuth()
 const { user, ensureFullProfile } = useCurrentUser()
-const { ensureRoleForAction } = useRoleGate()
-const { applyToAd, loading: submitting } = useApplyToAd()
+const { ensureRoleForAction, needsRoleSelection } = useRoleGate()
+const { applyToAd, cancelApplication, loading: submitting, cancelling } = useApplyToAd()
 const { hasAttachment, uploading, ensureKnown } = useResumeAttachment()
 
 const rootRef = ref<HTMLElement | null>(null)
 const source = ref<"hihesab" | "attachment">("hihesab")
 const resumeAfterLogin = ref(false)
+const isCompact = ref(false)
+const now = ref(Date.now())
+const localApplication = ref<Ad["my_application"]>(null)
 
 const submitted = computed(() => Boolean(props.ad.has_applied))
 const hihesabReady = computed(() => isResumeBasicInfoComplete(user.value))
+const aboveBottomNav = computed(
+  () => isAuthenticated.value && !needsRoleSelection.value,
+)
+const application = computed(
+  () => props.ad.my_application ?? localApplication.value ?? null,
+)
+const applicationId = computed(() => application.value?.id ?? null)
 const submittedName = computed(() => {
-  if (props.ad.my_application?.resume_source === "attachment") {
-    return PERSONAL_RESUME_FILENAME
+  if (application.value?.resume_source === "attachment") {
+    return null
   }
   return "رزومه های‌حساب"
 })
 const submittedHref = computed(() => {
-  if (props.ad.my_application?.resume_source === "attachment") {
+  if (application.value?.resume_source === "attachment") {
     const url = user.value?.resume_attachment
     return typeof url === "string" && url.trim() ? url : null
   }
@@ -168,17 +227,55 @@ const submitDisabled = computed(
     uploading.value ||
     (source.value === "attachment" && !hasAttachment.value),
 )
+const appliedAtMs = computed(() => {
+  const raw = application.value?.requested_at
+  if (!raw) return null
+  const parsed = Date.parse(raw)
+  return Number.isNaN(parsed) ? null : parsed
+})
+const canCancel = computed(() => {
+  if (!submitted.value || appliedAtMs.value == null) return false
+  return now.value - appliedAtMs.value < CANCEL_WINDOW_MS
+})
 
 watch(
   () => props.ad.id,
   () => {
     source.value = "hihesab"
+    localApplication.value = null
   },
 )
 
+watch(
+  () => props.ad.my_application,
+  (value) => {
+    if (value) localApplication.value = value
+    if (!props.ad.has_applied) localApplication.value = null
+  },
+)
+
+let clock: ReturnType<typeof setInterval> | null = null
+let compactQuery: MediaQueryList | null = null
+
+function syncCompact() {
+  isCompact.value = Boolean(compactQuery?.matches)
+}
+
 onMounted(() => {
+  compactQuery = window.matchMedia("(max-width: 1023px)")
+  syncCompact()
+  compactQuery.addEventListener("change", syncCompact)
+  clock = setInterval(() => {
+    now.value = Date.now()
+  }, 1000)
+
   if (!isAuthenticated.value) return
   void ensureKnown()
+})
+
+onUnmounted(() => {
+  compactQuery?.removeEventListener("change", syncCompact)
+  if (clock) clearInterval(clock)
 })
 
 watch(isAuthenticated, (authenticated) => {
@@ -217,12 +314,39 @@ async function submit() {
     }
     if (source.value === "attachment" && !hasAttachment.value) return
 
-    await applyToAd(props.ad.id, { resumeSource: source.value })
-    emit("applied")
+    const created = await applyToAd(props.ad.id, { resumeSource: source.value })
+    const requestedAt =
+      created?.requested_at || created?.created_at || new Date().toISOString()
+    localApplication.value = created
+      ? {
+          id: created.id,
+          resume_source: created.resume_source ?? source.value,
+          resume_attachment_name: created.resume_attachment_name ?? null,
+          requested_at: requestedAt,
+        }
+      : {
+          id: 0,
+          resume_source: source.value,
+          requested_at: requestedAt,
+        }
+    now.value = Date.now()
+    emit("applied", localApplication.value)
   } catch (error) {
     if (source.value === "hihesab" && isResumeBasicInfoRequiredError(error)) {
       emit("incomplete")
     }
+  }
+}
+
+async function cancel() {
+  if (!canCancel.value || cancelling.value || !applicationId.value) return
+
+  try {
+    await cancelApplication(applicationId.value)
+    localApplication.value = null
+    emit("cancelled")
+  } catch {
+    // Toast is handled in the composable.
   }
 }
 

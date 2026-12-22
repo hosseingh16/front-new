@@ -184,7 +184,8 @@
           v-if="!isEmployer && !isPublicAd"
           ref="resumeSubmitRef"
           :ad="ad"
-          @applied="emit('applied')"
+          @applied="emit('applied', $event)"
+          @cancelled="emit('cancelled')"
           @incomplete="emit('incomplete')"
           @login="emit('login')"
         />
@@ -263,7 +264,8 @@ const props = defineProps<{
 const emit = defineEmits<{
   resume: [];
   "report-issue": [];
-  applied: [];
+  applied: [application: Ad["my_application"]];
+  cancelled: [];
   incomplete: [];
   login: [];
 }>();

@@ -1,5 +1,10 @@
 <template>
-  <div :class="embedded ? 'pb-10' : 'bg-surface-50 pb-12'">
+  <div
+    :class="[
+      embedded ? 'pb-10' : 'bg-surface-50 pb-12',
+      showMobileResumeBar ? 'max-lg:pb-28' : '',
+    ]"
+  >
     <section
       class="relative"
       :class="embedded ? 'overflow-hidden rounded-2xl' : ''"
@@ -136,6 +141,7 @@
           ref="detailRef"
           :ad="ad"
           @applied="onApplied"
+          @cancelled="onCancelled"
           @incomplete="showIncompleteResumeModal"
           @login="openLogin"
           @report-issue="showReportModal"
@@ -246,6 +252,7 @@ import AdDetailContent from "../components/AdDetailContent.vue";
 import ReportIssueModal from "../components/ReportIssueModal.vue";
 import AdResumeIncompleteModal from "~/pages/jobs/components/AdResumeIncompleteModal.vue";
 import { useAd, useSimilarAds } from "~/composables/useAd";
+import type { Ad } from "~/types/ad";
 import { formatJalaliDate } from "~/utils/format-jalali-date";
 import { getAdDetailSeoMeta } from "~/utils/ad-seo";
 import { buildAdJobPostingSchema } from "~/utils/ad-job-posting-schema";
@@ -265,7 +272,9 @@ if (!/^\d+$/.test(adId.value)) {
 
 const { isAuthenticated } = useSanctumAuth();
 const { needsRoleSelection } = useRoleGate();
-const { ad, loading, error, setHasApplied, refresh: refreshAd } = useAd(adId);
+const { ad, loading, error, setHasApplied, setMyApplication, refresh: refreshAd } =
+  useAd(adId);
+const { isEmployer } = useCurrentUser();
 const { similarAds, loadingSimilar } = useSimilarAds(adId);
 
 watch(
@@ -298,6 +307,9 @@ const embedded = computed(
 );
 const adsListPath = computed(() =>
   embedded.value ? "/dashboard/jobs" : paths.jobs.root,
+);
+const showMobileResumeBar = computed(
+  () => Boolean(ad.value) && !isEmployer.value && ad.value?.company?.id != 1,
 );
 
 function syncLayout(useDashboard: boolean) {
@@ -372,9 +384,15 @@ async function onAuthenticated() {
   await detailRef.value?.continueSubmit();
 }
 
-async function onApplied() {
-  setHasApplied(true);
+async function onApplied(application: Ad["my_application"]) {
+  if (application) setMyApplication(application);
+  else setHasApplied(true);
   showSuccessModal();
+  await refreshAd();
+}
+
+async function onCancelled() {
+  setHasApplied(false);
   await refreshAd();
 }
 

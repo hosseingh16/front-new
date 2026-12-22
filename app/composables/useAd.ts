@@ -63,7 +63,20 @@ export function useAd(id: MaybeRef<string | number>) {
 
   function setHasApplied(value: boolean) {
     if (!data.value) return
-    data.value = { ...data.value, has_applied: value }
+    data.value = {
+      ...data.value,
+      has_applied: value,
+      my_application: value ? data.value.my_application : null,
+    }
+  }
+
+  function setMyApplication(application: Ad['my_application']) {
+    if (!data.value) return
+    data.value = {
+      ...data.value,
+      has_applied: Boolean(application),
+      my_application: application ?? null,
+    }
   }
 
   return {
@@ -72,6 +85,7 @@ export function useAd(id: MaybeRef<string | number>) {
     initialized,
     error,
     setHasApplied,
+    setMyApplication,
     refresh,
   }
 }
