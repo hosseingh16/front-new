@@ -26,6 +26,7 @@
         v-else
         :user="user"
         :loading="loading"
+        :hide-contact="hideContact"
       />
     </div>
   </div>
@@ -36,8 +37,12 @@ import UserResumeDetailContent from './components/UserResumeDetailContent.vue'
 
 const route = useRoute()
 const userId = computed(() => String(route.params.id ?? ''))
+const { user: currentUser } = useCurrentUser()
 
 const { user, loading, error } = useUser(userId)
+const hideContact = computed(
+  () => Number(currentUser.value?.id) !== Number(user.value?.id),
+)
 
 useSeoMeta({
   title: () => (user.value?.name ? `رزومه | ${user.value.name}` : 'رزومه کارجو'),

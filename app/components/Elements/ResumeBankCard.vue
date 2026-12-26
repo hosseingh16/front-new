@@ -65,6 +65,14 @@
           <span class="text-text-tertiary">{{ item.label }}</span>
         </div>
       </div>
+
+      <button
+        type="button"
+        class="btn btn-primary mt-3 h-10 w-full gap-2 text-sm font-semibold"
+        @click="emit('invite')"
+      >
+        ارسال درخواست همکاری
+      </button>
     </div>
   </article>
 </template>
@@ -88,6 +96,7 @@ const jobTitleOptions = lookupItems("job_titles");
 
 const emit = defineEmits<{
   view: [];
+  invite: [];
   bookmarkChange: [value: boolean];
 }>();
 

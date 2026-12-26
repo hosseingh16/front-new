@@ -353,6 +353,7 @@ const props = withDefaults(
     embedded?: boolean;
     showBookmark?: boolean;
     showFullContact?: boolean;
+    hideContact?: boolean;
     showShare?: boolean;
   }>(),
   {
@@ -497,6 +498,8 @@ const visiblePersonalSidebarItems = computed(() =>
 );
 
 const contactSidebarItems = computed<SidebarItem[]>(() => {
+  if (props.hideContact) return [];
+
   const phone = displayResumeValue(
     personal.value?.cellphone || props.user?.phone,
   );
@@ -521,7 +524,9 @@ const contactSidebarItems = computed<SidebarItem[]>(() => {
 });
 
 const visibleContactSidebarItems = computed(() =>
-  contactSidebarItems.value.filter((item) => hasResumeValue(item.value)),
+  contactSidebarItems.value.filter(
+    (item) => hasResumeValue(item.value) && item.value !== "***",
+  ),
 );
 
 const salarySidebarItems = computed<SidebarItem[]>(() => [

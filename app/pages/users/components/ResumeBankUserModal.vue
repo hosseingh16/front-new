@@ -62,6 +62,14 @@
                   <span class="hidden sm:inline">دانلود رزومه</span>
                 </button>
 
+                <button
+                  type="button"
+                  class="btn btn-primary hidden h-9 px-3 text-sm font-semibold sm:inline-flex"
+                  @click="emit('invite')"
+                >
+                  ارسال درخواست همکاری
+                </button>
+
                 <BookmarkToggleButton
                   v-if="userId"
                   :target-id="userId"
@@ -95,9 +103,20 @@
                 v-else
                 :user="user"
                 :loading="userLoading"
+                hide-contact
                 embedded
               />
             </div>
+          </div>
+
+          <div class="border-t border-gray-default p-4 sm:hidden">
+            <button
+              type="button"
+              class="btn btn-primary h-11 w-full text-sm font-semibold"
+              @click="emit('invite')"
+            >
+              ارسال درخواست همکاری
+            </button>
           </div>
         </div>
       </div>
@@ -121,6 +140,7 @@ const emit = defineEmits<{
   "update:open": [value: boolean];
   "update:user": [value: ResumeBankUser];
   bookmarkChange: [userId: number, bookmarked: boolean];
+  invite: [];
 }>();
 
 const { $toast } = useNuxtApp();

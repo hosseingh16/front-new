@@ -153,6 +153,7 @@
             :key="resumeUser.id"
             :user="resumeUser"
             @view="handleViewUser(resumeUser)"
+            @invite="openInviteModal(resumeUser)"
             @bookmark-change="
               (bookmarked) => onUserBookmarkChange(resumeUser.id, bookmarked)
             "
@@ -183,6 +184,12 @@
       :users="filteredUsers"
       @update:user="activeUser = $event"
       @bookmark-change="onUserBookmarkChange"
+      @invite="openInviteModal(activeUser)"
+    />
+
+    <ResumeBankInviteModal
+      v-model:open="showInviteModal"
+      :user="inviteUser"
     />
   </div>
 </template>
@@ -192,6 +199,7 @@ import NoResult from "~/components/Elements/NoResult.vue";
 import Pagination from "~/components/Elements/Pagination.vue";
 import ResumeBankCard from "~/components/Elements/ResumeBankCard.vue";
 import ResumeBankFiltersSidebar from "~/components/Elements/ResumeBankFiltersSidebar.vue";
+import ResumeBankInviteModal from "~/components/Elements/ResumeBankInviteModal.vue";
 import ResumeBankUserModal from "~/pages/users/components/ResumeBankUserModal.vue";
 import { toPersianDigits } from "~/composables/useCountUp";
 import type { ResumeBankTab, ResumeBankUser } from "~/types/resume-bank";
@@ -216,7 +224,9 @@ const searchQuery = ref("");
 const showSearch = ref(false);
 const showMobileTabModal = ref(false);
 const showResumeModal = ref(false);
+const showInviteModal = ref(false);
 const activeUser = ref<ResumeBankUser | null>(null);
+const inviteUser = ref<ResumeBankUser | null>(null);
 
 const { users, lastPage, total, loading, initialized, error, refresh } =
   useResumeBank(resumeFilters, page, activeTab);
@@ -252,13 +262,11 @@ const filteredUsers = computed(() => {
 
   return users.value.filter((resumeUser) => {
     const name = resumeUser.name?.toLowerCase() ?? "";
-    const phone = resumeUser.phone?.toLowerCase() ?? "";
     const jobTitle = resumeUser.personal?.job_title?.toLowerCase() ?? "";
     const wantedJob = resumeUser.personal?.wanted_job?.toLowerCase() ?? "";
 
     return (
       name.includes(query) ||
-      phone.includes(query) ||
       jobTitle.includes(query) ||
       wantedJob.includes(query)
     );
@@ -340,6 +348,12 @@ function onPageChange(nextPage: number) {
 function handleViewUser(resumeUser: ResumeBankUser) {
   activeUser.value = resumeUser;
   showResumeModal.value = true;
+}
+
+function openInviteModal(resumeUser: ResumeBankUser | null) {
+  if (!resumeUser) return;
+  inviteUser.value = resumeUser;
+  showInviteModal.value = true;
 }
 
 async function onUserBookmarkChange(userId: number, bookmarked: boolean) {
